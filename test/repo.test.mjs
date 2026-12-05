@@ -91,3 +91,13 @@ test("G9 fails on a workflow shot without evidence, a missing file or a line pas
   assert.equal(g9.ok, false);
   assert.equal(g9.problems.length, 3);
 });
+
+test("a skill folder named build is scanned, and skills under test fixtures are not counted", () => {
+  const root = mkdtempSync(join(tmpdir(), "showcase-repo-"));
+  const put = (file, text) => { mkdirSync(join(root, file, ".."), { recursive: true }); writeFileSync(join(root, file), text); };
+  put("skills/build/SKILL.md", "---\nname: build\ndescription: builds\n---\n\n# build\n");
+  put("tests/fixtures/skills/fake/SKILL.md", "---\nname: fake\ndescription: fixture\n---\n\n# fake\n");
+  put("build/out.md", "generated");
+  const names = scanRepo(root).skills.map((k) => k.name);
+  assert.deepEqual(names, ["build"]);
+});

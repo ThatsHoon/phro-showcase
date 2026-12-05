@@ -158,3 +158,107 @@ test("G1 judges mobile shots against the mobile size and their own aspect", () =
   const small = checkRun(writeRun(spec)).find((r) => r.gate === "G1");
   assert.match(small.problems.join("\n"), /03-move: 780px wide, needs 1170px/);
 });
+
+const g11 = (spec) => checkRun(writeRun(spec)).find((r) => r.gate === "G11");
+
+test("G11 fails without an appeal analysis or with fewer than two core points", () => {
+  const none = baseline();
+  delete none.appeal;
+  assert.match(g11(none).problems.join(" "), /appeal\.json/);
+  const thin = baseline();
+  thin.appeal.points[1].kind = "support";
+  assert.match(g11(thin).problems.join(" "), /core/);
+});
+
+test("G11 fails on a core point with no by-hand cost, payoff or proof", () => {
+  const spec = baseline();
+  spec.appeal.points[0].by_hand = "";
+  assert.match(g11(spec).problems.join(" "), /board: no by_hand/);
+});
+
+test("G11 fails when the hero or the first workflow shot shows a supporting point", () => {
+  const spec = baseline();
+  spec.storyboard.shots[1].appeal = "move";
+  spec.storyboard.shots[2].appeal = "board";
+  spec.storyboard.shots[2].actions = [{ click: "#a" }];
+  assert.match(g11(spec).problems.join(" "), /02-add: the first workflow shot/);
+});
+
+test("G11 fails on a shot with no point, an unknown point, or a core point no shot shows", () => {
+  const spec = baseline();
+  delete spec.storyboard.shots[1].appeal;
+  spec.storyboard.shots[3].appeal = "nope";
+  const text = g11(spec).problems.join(" ");
+  assert.match(text, /02-add: names no appeal point/);
+  assert.match(text, /04-done: unknown appeal point nope/);
+  assert.match(text, /summary: no shot shows this core point/);
+});
+
+test("G11 fails on a core point photographed without operating the service", () => {
+  const spec = baseline();
+  delete spec.storyboard.shots[3].actions;
+  assert.match(g11(spec).problems.join(" "), /04-done: shows a core point but has no actions/);
+  spec.appeal.points[1].static = "요약 화면은 주소만으로 완성된 상태가 열림";
+  assert.equal(g11(spec).ok, true);
+});
+
+test("G11 fails when supporting points take more than a third of the workflow", () => {
+  const spec = baseline();
+  spec.storyboard.shots[3].appeal = "move";
+  spec.storyboard.shots.push({ ...spec.storyboard.shots[1], id: "05-sum", appeal: "summary" });
+  spec.images["05-sum"] = [2880, 1800];
+  assert.match(g11(spec).problems.join(" "), /supporting/);
+});
+
+test("G1 fails on a part that was not captured, is too small, or when a shot has more than four", () => {
+  const g1 = (spec) => checkRun(writeRun(spec)).find((r) => r.gate === "G1");
+  const ok = baseline();
+  ok.storyboard.shots[1].parts = [{ id: "a", crop: "#a" }];
+  ok.parts = { "02-add": [["a", 900, 600]] };
+  assert.equal(g1(ok).ok, true, g1(ok).problems.join(" "));
+  const missing = baseline();
+  missing.storyboard.shots[1].parts = [{ id: "a", crop: "#a" }, { id: "b", crop: "#b" }];
+  missing.parts = { "02-add": [["a", 300, 200]] };
+  const text = g1(missing).problems.join(" ");
+  assert.match(text, /02-add: part b not captured/);
+  assert.match(text, /02-add: part a is 300px wide/);
+  const many = baseline();
+  many.storyboard.shots[1].parts = ["a", "b", "c", "d", "e"].map((id) => ({ id, crop: `#${id}` }));
+  many.parts = { "02-add": ["a", "b", "c", "d", "e"].map((id) => [id, 900, 600]) };
+  assert.match(g1(many).problems.join(" "), /02-add: 5 parts/);
+});
+
+const g12 = (spec) => checkRun(writeRun(spec)).find((r) => r.gate === "G12");
+
+test("G12 passes when the copy was reviewed as it stands and nothing is left open", () => {
+  assert.equal(g12(baseline()).ok, true, g12(baseline()).problems.join(" "));
+});
+
+test("G12 fails without a review, after the text changed, or with a finding left open", () => {
+  const none = baseline();
+  none.review = false;
+  assert.match(g12(none).problems.join(" "), /copy-review\.json/);
+  const stale = baseline();
+  stale.review = { hash: "0000", rounds: [{ findings: 2, fixed: 2 }], open: [] };
+  assert.match(g12(stale).problems.join(" "), /changed since the review/);
+  const open = baseline();
+  open.review = { rounds: [{ findings: 1, fixed: 0 }], open: [{ key: "tagline", why: "번역투" }] };
+  assert.match(g12(open).problems.join(" "), /tagline/);
+  const kept = baseline();
+  kept.review = { rounds: [{ findings: 1, fixed: 0 }], open: [{ key: "tagline", why: "번역투", kept: "서비스가 쓰는 문구 그대로" }] };
+  assert.equal(g12(kept).ok, true);
+});
+
+test("G3 fails without the reason it was made, without its source, or when it runs long", () => {
+  const g3 = (spec) => checkRun(writeRun(spec)).find((r) => r.gate === "G3");
+  assert.equal(g3(baseline()).ok, true, g3(baseline()).problems.join(" "));
+  const none = baseline();
+  delete none.case.origin;
+  assert.match(g3(none).problems.join(" "), /origin/);
+  const unsourced = baseline();
+  unsourced.case.origin.source = "";
+  assert.match(g3(unsourced).problems.join(" "), /origin: no source/);
+  const long = baseline();
+  long.case.origin.body = ["가", "나", "다", "라", "마", "바"];
+  assert.match(g3(long).problems.join(" "), /origin: 6 paragraphs/);
+});

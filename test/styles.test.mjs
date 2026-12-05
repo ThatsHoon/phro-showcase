@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { existsSync, mkdtempSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { applyStyle, contrast, pickStyles, proofPage, rankStyles, themeOf } from "../scripts/styles.mjs";
+import { applyStyle, contrast, motionOf, pickStyles, proofPage, rankStyles, textureOf, themeOf } from "../scripts/styles.mjs";
 
 const style = (slug, over = {}) => ({
   slug, name: slug, category: "test", path: `styles/${slug}/STYLE.md`, summary: `${slug} look`,
@@ -102,4 +102,33 @@ test("when screenshots are the subject, a style that cannot carry flat UI ranks 
   const brief = { ground: "dark", register: ["technical"], energy: "lively", materials: [] };
   assert.equal(rankStyles(styles, { ...brief, subject: "screens" }).fit[0].slug, "carrier");
   assert.equal(rankStyles(styles, { ...brief, subject: "concept" }).fit[0].slug, "sculpture");
+});
+
+test("texture and motion presets come from the style's own words and ignore what it rules out", () => {
+  assert.equal(textureOf(style("a", { texture: "paper tooth and fibres, light grain" })), "paper");
+  assert.equal(textureOf(style("b", { texture: "flat opaque vector, no grain or blur" })), "flat");
+  assert.equal(textureOf(style("c", { texture: "phosphor glow, scanlines" })), "scanlines");
+  assert.equal(textureOf(style("d", { texture: "halftone dots on newsprint" })), "halftone");
+  assert.equal(textureOf(style("e", { texture: "clean package layer, film grain" })), "grain");
+  assert.equal(motionOf(style("a", { motion: "puppets on twos with camera slides on ones" })), "twos");
+  assert.equal(motionOf(style("b", { motion: "pieces dropping with damped overshoot and squash" })), "spring");
+  assert.equal(motionOf(style("c", { motion: "hard cuts on a half-beat grid, stamp slams" })), "cut");
+  assert.equal(motionOf(style("d", { motion: "smooth glides across the table, held pauses" })), "glide");
+  assert.equal(motionOf(style("e", { motion: "wiped labels" })), "ease");
+});
+
+test("apply carries the style's texture, motion and its full document into the run", () => {
+  const dir = run({ ground: "dark", register: ["technical"], energy: "lively" });
+  const library = mkdtempSync(join(tmpdir(), "styles-lib-"));
+  mkdirSync(join(library, "blueprint"));
+  writeFileSync(join(library, "blueprint", "STYLE.md"), "# Blueprint" + String.fromCharCode(10) + "## 8. Native moves");
+  const idx = { ...index, styles: [style("blueprint", { texture: "drafting grid, light grain", motion: "hard cuts" })] };
+  applyStyle(dir, "blueprint", { index: idx, library });
+  const css = readFileSync(join(dir, "scenes", "theme.css"), "utf8");
+  assert.match(css, /--motion:\s*cut/);
+  assert.match(css, /\.stage::after/);
+  const saved = JSON.parse(readFileSync(join(dir, "style.json"), "utf8"));
+  assert.equal(saved.texture, "grid");
+  assert.equal(saved.motion, "cut");
+  assert.match(readFileSync(join(dir, "styles", "STYLE.md"), "utf8"), /Native moves/);
 });

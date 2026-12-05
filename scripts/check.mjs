@@ -1,9 +1,10 @@
 import { readFileSync, existsSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
+import { copyOf } from "./copy.mjs";
 import {
   DISPLAY_WIDTH, MIN_SCALE, MAX_ANNOTATIONS, MAX_CAPTION_CHARS,
-  MIN_WORKFLOW_SHOTS, PASSING_GRADES, STRONG_VISUALS, JOINERS, PLACEHOLDERS, MOBILE_WIDTH, MOBILE_SCALE } from "./spec.mjs";
+  MIN_WORKFLOW_SHOTS, PASSING_GRADES, STRONG_VISUALS, JOINERS, PLACEHOLDERS, MOBILE_WIDTH, MOBILE_SCALE, MAX_PARTS, MIN_PART_WIDTH, MAX_ORIGIN_PARAGRAPHS } from "./spec.mjs";
 
 export function imageSize(buf) {
   if (buf.length >= 24 && buf.readUInt32BE(0) === 0x89504e47) {
@@ -93,6 +94,61 @@ function evidence(dir, board) {
   return problems;
 }
 
+function appeal(dir, shots) {
+  const path = join(dir, "appeal.json");
+  if (!existsSync(path)) return ["no appeal.json: decide what persuades the viewer before the storyboard"];
+  let data;
+  try {
+    data = JSON.parse(readFileSync(path, "utf8"));
+  } catch (err) {
+    return [`cannot read appeal.json: ${err.message}`];
+  }
+  const problems = [];
+  for (const key of ["viewer", "job"]) if (!String(data[key] ?? "").trim()) problems.push(`appeal.json: no ${key}`);
+  const points = new Map((data.points ?? []).map((p) => [p.id, p]));
+  const core = [...points.values()].filter((p) => p.kind === "core");
+  if (core.length < 2) problems.push(`${core.length} core points, needs at least 2`);
+  for (const p of core) {
+    for (const key of ["by_hand", "payoff", "proof"]) if (!String(p[key] ?? "").trim()) problems.push(`${p.id}: no ${key}`);
+  }
+  const story = shots.filter((s) => s.section === "hero" || s.section === "workflow");
+  const flow = story.filter((s) => s.section === "workflow");
+  const shown = new Set();
+  for (const shot of story) {
+    if (!shot.appeal) { problems.push(`${shot.id}: names no appeal point`); continue; }
+    const point = points.get(shot.appeal);
+    if (!point) { problems.push(`${shot.id}: unknown appeal point ${shot.appeal}`); continue; }
+    shown.add(point.id);
+    const lead = shot.section === "hero" || shot === flow[0];
+    if (lead && point.kind !== "core") problems.push(`${shot.id}: the ${shot.section === "hero" ? "hero" : "first workflow shot"} shows a supporting point, lead with a core one`);
+    if (point.kind === "core" && shot.url && !shot.scene && !(shot.actions ?? []).length && !String(point.static ?? "").trim()) {
+      problems.push(`${shot.id}: shows a core point but has no actions; operate the service to the finished result, or give the point a "static" reason`);
+    }
+  }
+  for (const p of core) if (!shown.has(p.id)) problems.push(`${p.id}: no shot shows this core point`);
+  const support = flow.filter((s) => points.get(s.appeal)?.kind === "support").length;
+  if (flow.length && support * 3 > flow.length) problems.push(`${support} of ${flow.length} workflow shots show supporting points, at most a third may`);
+  return problems;
+}
+
+function copyReview(dir) {
+  const path = join(dir, "copy-review.json");
+  if (!existsSync(path)) return ["no copy-review.json: have a reviewer with no context read copy.md, fix what it finds, then record the review"];
+  let data;
+  try {
+    data = JSON.parse(readFileSync(path, "utf8"));
+  } catch (err) {
+    return [`cannot read copy-review.json: ${err.message}`];
+  }
+  const problems = [];
+  if (!(data.rounds ?? []).length) problems.push("copy-review.json: no review round recorded");
+  if (data.hash !== copyOf(dir).hash) problems.push("the text changed since the review: run copy.mjs again and have the changed lines reviewed");
+  for (const item of data.open ?? []) {
+    if (!String(item.kept ?? "").trim()) problems.push(`${item.key}: finding left open (${item.why ?? "no reason"}); fix it or give "kept" a reason`);
+  }
+  return problems;
+}
+
 export function checkRun(dir) {
   let caseData, board, manifest;
   try {
@@ -104,6 +160,7 @@ export function checkRun(dir) {
   }
   const shots = board.shots ?? [];
   const files = new Map((manifest.shots ?? []).map((s) => [s.id, s.file]));
+  const entries = new Map((manifest.shots ?? []).map((s) => [s.id, s]));
 
   const g1 = [];
   if (shots.length === 0) g1.push("no shots in storyboard");
@@ -118,6 +175,15 @@ export function checkRun(dir) {
     const need = mobile ? MOBILE_WIDTH * MOBILE_SCALE : DISPLAY_WIDTH * MIN_SCALE;
     if (size.width < need) g1.push(`${shot.id}: ${size.width}px wide, needs ${need}px`);
     ratios.push([shot.id, size.width / size.height, mobile]);
+    const declared = shot.parts ?? [];
+    if (declared.length > MAX_PARTS) g1.push(`${shot.id}: ${declared.length} parts, at most ${MAX_PARTS} fit one frame`);
+    const captured = new Map((entries.get(shot.id)?.parts ?? []).map((p) => [p.id, p.file]));
+    for (const part of declared) {
+      const partPath = captured.has(part.id) && join(dir, captured.get(part.id));
+      if (!partPath || !existsSync(partPath)) { g1.push(`${shot.id}: part ${part.id} not captured`); continue; }
+      const partSize = imageSize(readFileSync(partPath));
+      if (!partSize || partSize.width < MIN_PART_WIDTH) g1.push(`${shot.id}: part ${part.id} is ${partSize?.width ?? 0}px wide, needs ${MIN_PART_WIDTH}px`);
+    }
   }
   for (const group of [ratios.filter((r) => !r[2]), ratios.filter((r) => r[2])]) {
     if (group.length < 2) continue;
@@ -153,6 +219,14 @@ export function checkRun(dir) {
     if ((shot.annotations ?? []).length > MAX_ANNOTATIONS) g3.push(`${shot.id}: more than ${MAX_ANNOTATIONS} annotations`);
   }
 
+  const origin = caseData.origin;
+  const why = Array.isArray(origin?.body) ? origin.body.filter((p) => String(p).trim()) : [];
+  if (why.length === 0) g3.push("no origin: ask the maker why this was made and put their words in case.json origin.body");
+  else {
+    if (why.length > MAX_ORIGIN_PARAGRAPHS) g3.push(`origin: ${why.length} paragraphs, at most ${MAX_ORIGIN_PARAGRAPHS}`);
+    if (!String(origin.source ?? "").trim()) g3.push("origin: no source; say who said it and when, or cite the file and line it comes from");
+  }
+
   const g4 = [];
   for (const [i, o] of (caseData.outcomes ?? []).entries()) {
     if (!String(o.source ?? "").trim()) g4.push(`outcome ${i + 1} (${o.label}): no source`);
@@ -166,7 +240,7 @@ export function checkRun(dir) {
     g8 = [`cannot read features.md: ${err.message}`];
   }
 
-  return [gate("G1", g1), gate("G2", g2), gate("G3", g3), gate("G4", g4), gate("G8", g8), gate("G9", evidence(dir, board))];
+  return [gate("G1", g1), gate("G2", g2), gate("G3", g3), gate("G4", g4), gate("G8", g8), gate("G9", evidence(dir, board)), gate("G11", appeal(dir, shots)), gate("G12", copyReview(dir))];
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {

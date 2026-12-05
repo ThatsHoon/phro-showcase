@@ -28,10 +28,11 @@ One sentence a stranger could repeat: who it is for, what it does, what makes it
 
 4 to 6 beats. One row each:
 
-| # | id | claim (one sentence) | what is on screen | what moves | evidence `path:line` | seconds |
-|---|----|----------------------|-------------------|------------|----------------------|---------|
+| # | id | appeal point | claim (one sentence) | what is on screen | what moves | evidence `path:line` | seconds |
+|---|----|--------------|----------------------|-------------------|------------|----------------------|---------|
 
-- Beat 1 is the hero: the name, the logline, and the few numbers that size the tool (from `inventory.json`).
+- Beat 1 is the hero: the strongest core point from `appeal.json` in its finished state, what the user holds after one request. It does not repeat the page's title and tagline, and inventory counts are not a hero.
+- Beat 2 is the need: the same job done by hand, in the user's words, with its cost.
 - The beats between follow the chosen structure.
 - The last beat is what the user holds at the end.
 - Seconds come from the text: a line of text needs `1.5 s + Korean or CJK characters / 4.5 + other characters / 15`, and never less than 1.5 s. Add the motion time on top.

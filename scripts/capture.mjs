@@ -110,8 +110,10 @@ function readyScript() {
     };
     const blocker = () => {
       if (document.readyState !== "complete") return "document still loading";
-      if (ready && !visible(document.querySelector(ready))) return `ready element ${ready} not visible`;
       const text = document.body?.innerText ?? "";
+      if (ready && typeof ready === "object") {
+        if (!text.includes(ready.text)) return `ready text "${ready.text}" not on the page`;
+      } else if (ready && !visible(document.querySelector(ready))) return `ready element ${ready} not visible`;
       const phrase = loading.find((p) => text.includes(p));
       if (phrase) return `loading text "${phrase}"`;
       const busy = [...document.querySelectorAll('[class*="skeleton" i],[class*="animate-pulse"],[aria-busy="true"]')].find(inView);
@@ -148,8 +150,10 @@ function actionScript() {
       target.scrollIntoView({ block: "center" });
       target.click();
     } else if (action.click_text) {
-      const target = [...document.querySelectorAll("button,a,[role=button],[role=radio],[role=tab]")]
-        .find((n) => n.textContent.trim().includes(action.click_text));
+      const scope = action.within ? el(action.within) : document;
+      const all = [...scope.querySelectorAll("button,a,[role=button],[role=radio],[role=tab]")];
+      const label = (n) => n.textContent.trim();
+      const target = all.find((n) => label(n) === action.click_text) ?? all.find((n) => label(n).startsWith(action.click_text)) ?? all.find((n) => label(n).includes(action.click_text));
       if (!target) throw new Error(`no clickable text ${action.click_text}`);
       target.scrollIntoView({ block: "center" });
       target.click();
@@ -162,6 +166,10 @@ function actionScript() {
       input.dispatchEvent(new Event("change", { bubbles: true }));
     } else if (action.scroll_to) {
       el(action.scroll_to).scrollIntoView({ block: "start" });
+    } else if (action.scroll_text) {
+      const hits = [...document.querySelectorAll("h1,h2,h3,h4,h5,[role=heading],summary,legend")].filter((n) => n.textContent.trim().startsWith(action.scroll_text));
+      if (!hits.length) throw new Error(`no heading text ${action.scroll_text}`);
+      scrollTo(0, hits[0].getBoundingClientRect().top + scrollY - (action.offset ?? 96));
     } else if (action.wait) {
       await new Promise((r) => setTimeout(r, action.wait));
     }
@@ -297,7 +305,21 @@ async function shoot(cdp, session, shot, board) {
       params.clip = { ...rect, scale: 1 };
     }
     const { data } = await cdp.send("Page.captureScreenshot", params, session);
-    return { data, readyMs, finalUrl: where.href, text: where.text };
+    const parts = [];
+    for (const part of shot.parts ?? []) {
+      const rect = await evaluate(cdp, session, async (sel) => {
+        const node = document.querySelector(sel);
+        if (!node) return null;
+        node.scrollIntoView({ block: "center" });
+        await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+        const r = node.getBoundingClientRect();
+        return { x: r.left + scrollX, y: r.top + scrollY, width: r.width, height: r.height };
+      }, part.crop);
+      if (!rect || rect.width < 1 || rect.height < 1) throw new Error(`no part element ${part.crop}`);
+      const shotPart = await cdp.send("Page.captureScreenshot", { format: "png", fromSurface: true, captureBeyondViewport: true, clip: { ...rect, scale: 1 } }, session);
+      parts.push({ id: part.id, data: shotPart.data });
+    }
+    return { data, parts, readyMs, finalUrl: where.href, text: where.text };
   } finally {
     await unprepare();
   }
@@ -315,6 +337,8 @@ export async function captureRun(dir, { only = null } = {}) {
     return result;
   }
   mkdirSync(join(dir, "shots"), { recursive: true });
+  const stylePath = join(dir, "style.json");
+  const ground = existsSync(stylePath) ? JSON.parse(readFileSync(stylePath, "utf8")).theme?.ground ?? "light" : "light";
   let browser = null;
   let sessionId = null;
   try {
@@ -339,13 +363,18 @@ export async function captureRun(dir, { only = null } = {}) {
         if (shot.scene) {
           const page = join(dir, shot.scene);
           if (!existsSync(page)) throw new Error(`no scene file ${shot.scene}`);
-          target = { ...shot, url: `${pathToFileURL(page).href}?t=${shot.at ?? "poster"}&theme=${shot.theme ?? "light"}`, ready: "html[data-ready]" };
+          target = { ...shot, url: `${pathToFileURL(page).href}?t=${shot.at ?? "poster"}&theme=${shot.theme ?? ground}`, ready: "html[data-ready]" };
         }
         const shotResult = await shoot(browser.cdp, sessionId, target, board);
         writeFileSync(join(dir, file), Buffer.from(shotResult.data, "base64"));
         entries.set(shot.id, {
           id: shot.id, file, ...(shot.scene ? { scene: shot.scene, at: shot.at ?? "poster" } : { url: shot.url, final_url: shotResult.finalUrl }),
           theme: shot.theme ?? "light", captured_at: new Date().toISOString(), ready_ms: shotResult.readyMs, text_sample: shotResult.text,
+          ...(shotResult.parts.length ? { parts: shotResult.parts.map((p) => {
+            const partFile = `shots/${shot.id}--${p.id}.png`;
+            writeFileSync(join(dir, partFile), Buffer.from(p.data, "base64"));
+            return { id: p.id, file: partFile };
+          }) } : {}),
         });
         result.ok.push(shot.id);
       } catch (err) {

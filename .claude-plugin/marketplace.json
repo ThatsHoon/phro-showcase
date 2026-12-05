@@ -1,0 +1,12 @@
+{
+  "name": "phro-showcase",
+  "description": "Portfolio showcase pages for live services and AI-tool repositories.",
+  "owner": { "name": "thatshoon" },
+  "plugins": [
+    {
+      "name": "phro-showcase",
+      "source": "./",
+      "description": "Turns a live service or an AI-tool repository into a portfolio showcase page."
+    }
+  ]
+}

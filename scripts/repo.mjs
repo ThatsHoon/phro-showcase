@@ -3,7 +3,8 @@ import { existsSync, readFileSync, readdirSync, statSync, writeFileSync, mkdirSy
 import { basename, dirname, join, relative, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
-const SKIP_DIRS = new Set([".git", "node_modules", ".venv", "venv", "dist", "build", "__pycache__", ".next", "target"]);
+const SKIP_DIRS = new Set([".git", "node_modules", ".venv", "venv", "__pycache__", ".next"]);
+const SKIP_AT_ROOT = new Set(["dist", "build", "target"]);
 const SCRIPT_EXT = /\.(mjs|cjs|js|ts|py|sh|ps1|rb|go|rs)$/i;
 const TEST_PATH = /(^|\/)(tests?|__tests__|spec|evals?|hooktests)\//i;
 const TEST_NAME = /(^test_.*|.*\.test\.[a-z]+|.*_test\.[a-z]+|.*\.spec\.[a-z]+)$/i;
@@ -11,7 +12,7 @@ const TEST_NAME = /(^test_.*|.*\.test\.[a-z]+|.*_test\.[a-z]+|.*\.spec\.[a-z]+)$
 function walk(root, dir = root, out = []) {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
     if (entry.isDirectory()) {
-      if (!SKIP_DIRS.has(entry.name)) walk(root, join(dir, entry.name), out);
+      if (!SKIP_DIRS.has(entry.name) && !(dir === root && SKIP_AT_ROOT.has(entry.name))) walk(root, join(dir, entry.name), out);
     } else if (entry.isFile()) {
       out.push(relative(root, join(dir, entry.name)).replaceAll("\\", "/"));
     }
@@ -73,7 +74,7 @@ export function scanRepo(root) {
   const manifestFile = files.find((f) => f.endsWith(".claude-plugin/plugin.json"));
   const manifest = manifestFile ? { ...readJson(join(root, manifestFile)), file: manifestFile } : null;
 
-  const skills = files.filter((f) => basename(f) === "SKILL.md").map((file) => {
+  const skills = files.filter((f) => basename(f) === "SKILL.md" && !TEST_PATH.test(f)).map((file) => {
     const text = read(file);
     const { meta } = frontmatter(text);
     const dir = dirname(file);
@@ -87,7 +88,7 @@ export function scanRepo(root) {
     };
   });
 
-  const inFolder = (folder) => files.filter((f) => new RegExp(`(^|/)${folder}/[^/]+\\.md$`).test(f) && !/readme\.md$/i.test(f));
+  const inFolder = (folder) => files.filter((f) => new RegExp(`(^|/)${folder}/[^/]+\\.md$`).test(f) && !/readme\.md$/i.test(f) && !TEST_PATH.test(f));
   const agents = inFolder("agents").map((file) => {
     const { meta } = frontmatter(read(file));
     return { name: meta.name ?? basename(file, ".md"), description: meta.description ?? "", tools: meta.tools ?? null, model: meta.model ?? null, file };

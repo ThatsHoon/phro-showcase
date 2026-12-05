@@ -13,6 +13,9 @@ let server, base, otherBase, other;
 const slowPage = `<!doctype html><html><body><main id="app">불러오는 중…</main>
 <script>setTimeout(() => { document.getElementById("app").innerHTML = '<h1 id="ready">Board</h1><button id="go" onclick="document.body.dataset.clicked=1;document.getElementById(\\'ready\\').textContent=\\'Clicked\\'">Go</button>'; document.getElementById("ready").addEventListener("pointerdown", (e) => { e.currentTarget.textContent = "Pressed"; }); }, 700);</script></body></html>`;
 
+const resultPage = `<!doctype html><html><body><nav><button onclick="document.body.dataset.nav=1">계산기</button></nav>
+<main><button onclick="setTimeout(() => { document.getElementById('out').textContent = '계산 결과 7,538'; }, 600)">계산 쿨다운</button><p id="out">대기</p><div style="height:3000px"></div><h2>계산 분석</h2></main></body></html>`;
+
 before(async () => {
   other = createServer((req, res) => res.end("<!doctype html><h1>elsewhere</h1>"));
   await new Promise((r) => other.listen(0, "localhost", r));
@@ -20,7 +23,7 @@ before(async () => {
   server = createServer((req, res) => {
     if (req.url.startsWith("/away")) { res.writeHead(302, { Location: `${otherBase}/` }); return res.end(); }
     res.setHeader("content-type", "text/html; charset=utf-8");
-    res.end(slowPage);
+    res.end(req.url.startsWith("/calc") ? resultPage : slowPage);
   });
   await new Promise((r) => server.listen(0, "127.0.0.1", r));
   base = `http://127.0.0.1:${server.address().port}`;
@@ -65,4 +68,32 @@ test("a shot whose ready selector never appears fails instead of capturing", { s
   const result = await captureRun(dir);
   assert.equal(result.failed.length, 1);
   assert.match(result.failed[0].reason, /ready/);
+});
+
+test("an action can click by text inside a scope, wait for a result text and scroll to a heading", { skip: !browser && "no Chrome or Edge" }, async () => {
+  const dir = run([{ id: "01-calc", url: `${base}/calc`, actions: [{ click_text: "계산", within: "main", ready: { text: "계산 결과" } }, { scroll_text: "계산 분석" }] }]);
+  const result = await captureRun(dir);
+  assert.equal(result.failed.length, 0, JSON.stringify(result.failed));
+  const entry = JSON.parse(readFileSync(join(dir, "manifest.json"), "utf8")).shots[0];
+  assert.ok(entry.text_sample.includes("계산 결과 7,538"));
+  const late = run([{ id: "02-never", url: `${base}/calc`, timeout_ms: 1500, actions: [{ click_text: "계산", within: "nav", ready: { text: "계산 결과" } }] }]);
+  const failed = await captureRun(late);
+  assert.equal(failed.failed.length, 1);
+  assert.match(failed.failed[0].error ?? JSON.stringify(failed.failed[0]), /not ready/);
+});
+
+test("a shot can also capture parts of the screen as separate images", { skip: !browser && "no Chrome or Edge" }, async () => {
+  const dir = run([{ id: "01-calc", url: `${base}/calc`, actions: [{ click_text: "계산", within: "main", ready: { text: "계산 결과" } }], parts: [{ id: "out", crop: "#out", label: "결과" }, { id: "head", crop: "main h2" }] }]);
+  const result = await captureRun(dir);
+  assert.equal(result.failed.length, 0, JSON.stringify(result.failed));
+  const entry = JSON.parse(readFileSync(join(dir, "manifest.json"), "utf8")).shots[0];
+  assert.deepEqual(entry.parts.map((p) => p.id), ["out", "head"]);
+  const whole = imageSize(readFileSync(join(dir, entry.file)));
+  for (const part of entry.parts) {
+    const size = imageSize(readFileSync(join(dir, part.file)));
+    assert.ok(size.width > 0 && size.height < whole.height, JSON.stringify(size));
+  }
+  const missing = run([{ id: "02-none", url: `${base}/calc`, parts: [{ id: "x", crop: "#nope" }] }]);
+  const failed = await captureRun(missing);
+  assert.match(failed.failed[0].reason, /no part element #nope/);
 });

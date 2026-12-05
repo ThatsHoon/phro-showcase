@@ -8,6 +8,14 @@
     inOut: (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2),
     back: (x) => 1 + 2.2 * Math.pow(x - 1, 3) + 1.2 * Math.pow(x - 1, 2),
   };
+  const MOTION = {
+    ease: { fn: ease.out, fps: 0 },
+    glide: { fn: ease.inOut, fps: 0 },
+    cut: { fn: (x) => 1 - Math.pow(1 - x, 6), fps: 0 },
+    spring: { fn: ease.back, fps: 0 },
+    twos: { fn: ease.out, fps: 12 },
+  };
+  let motion = MOTION.ease;
   const W = 1440, H = 900;
   let stage = null;
 
@@ -29,7 +37,7 @@
 
   const Scene = {
     clamp, lerp, ease,
-    seg(t, a, b, fn = ease.out) {
+    seg(t, a, b, fn = motion.fn) {
       return fn(clamp((t - a) / (b - a)));
     },
     between(t, a, b, fade = 0.4) {
@@ -57,11 +65,13 @@
       const $$ = (sel) => [...stage.querySelectorAll(sel)];
       window.DUR = spec.duration;
       window.POSTER = spec.poster ?? spec.duration * 0.8;
-      window.render = (t) => spec.render(Math.min(Math.max(t, 0), spec.duration), $, $$);
+      motion = MOTION[getComputedStyle(document.documentElement).getPropertyValue("--motion").trim()] ?? MOTION.ease;
+      const held = (t) => (motion.fps ? Math.floor(t * motion.fps + 1e-6) / motion.fps : t);
+      window.render = (t) => spec.render(held(Math.min(Math.max(t, 0), spec.duration)), $, $$);
       window.TEXTS = (t) => {
         window.render(t);
         const frame = stage.getBoundingClientRect();
-        return $$("[data-read]").filter((el) => opacityOf(el) >= 0.9).map((el, i) => {
+        return $$("[data-read]").map((el, i) => [el, i]).filter(([el]) => opacityOf(el) >= 0.9).map(([el, i]) => {
           const r = el.getBoundingClientRect();
           return { id: el.id || `text-${i}`, text: (el.dataset.read || el.textContent).trim(), x0: r.left - frame.left, y0: r.top - frame.top, x1: r.right - frame.left, y1: r.bottom - frame.top };
         });

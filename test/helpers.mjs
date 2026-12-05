@@ -1,3 +1,4 @@
+import { copyOf } from "../scripts/copy.mjs";
 import { mkdtempSync, mkdirSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -36,13 +37,24 @@ export function baseline() {
       ],
       outcomes: [{ value: "1,200", label: "등록된 작업", source: "운영 DB 집계 2026-11" }],
       takeaways: ["첫째 요점", "둘째 요점", "셋째 요점"],
+      origin: { title: "회의가 길어져서 만들었습니다", body: ["회의 때마다 누가 뭘 하는지 다시 물었습니다.", "그래서 보드 한 장에 다 올려 두기로 했습니다."], by: "만든 사람", source: "사용자 답변 2026-12-05" },
+      origin: { title: "회의가 길어져서 만들었습니다", body: ["회의 때마다 누가 뭘 하는지 다시 물었습니다.", "그래서 보드 한 장에 다 올려 두기로 했습니다."], by: "만든 사람", source: "사용자 답변 2026-12-05" },
     },
     storyboard: {
       shots: [
-        { id: "01-hero", section: "hero", claim: "보드 전체가 한눈에 보임", caption: "모든 작업을 한 보드에", url: "https://example.test/", theme: "light", annotations: [], qa: { grade: "Great", visual: "board" } },
-        { id: "02-add", section: "workflow", claim: "작업 추가가 한 번에 끝남", caption: "작업 추가", body: "이름만 넣으면 바로 보드에 올라감", url: "https://example.test/new", theme: "light", annotations: [{ x: 10, y: 10, w: 20, h: 10, label: "추가 버튼" }], qa: { grade: "Great", visual: "board" } },
-        { id: "03-move", section: "workflow", claim: "상태 이동이 drag 한 번", caption: "상태 옮기기", body: "카드를 끌어 다음 단계로 보냄", url: "https://example.test/", theme: "light", annotations: [], qa: { grade: "Usable", visual: "card-grid" } },
-        { id: "04-done", section: "workflow", claim: "완료 작업이 주간 요약으로 모임", caption: "주간 요약", body: "끝난 작업이 요약 화면에 모임", url: "https://example.test/summary", theme: "light", annotations: [], qa: { grade: "Great", visual: "board" } },
+        { id: "01-hero", section: "hero", appeal: "board", actions: [{ click: "#all" }], claim: "보드 전체가 한눈에 보임", caption: "모든 작업을 한 보드에", url: "https://example.test/", theme: "light", annotations: [], qa: { grade: "Great", visual: "board" } },
+        { id: "02-add", section: "workflow", appeal: "board", actions: [{ click: "#add" }], claim: "작업 추가가 한 번에 끝남", caption: "작업 추가", body: "이름만 넣으면 바로 보드에 올라감", url: "https://example.test/new", theme: "light", annotations: [{ x: 10, y: 10, w: 20, h: 10, label: "추가 버튼" }], qa: { grade: "Great", visual: "board" } },
+        { id: "03-move", section: "workflow", appeal: "move", claim: "상태 이동이 drag 한 번", caption: "상태 옮기기", body: "카드를 끌어 다음 단계로 보냄", url: "https://example.test/", theme: "light", annotations: [], qa: { grade: "Usable", visual: "card-grid" } },
+        { id: "04-done", section: "workflow", appeal: "summary", actions: [{ click: "#week" }], claim: "완료 작업이 주간 요약으로 모임", caption: "주간 요약", body: "끝난 작업이 요약 화면에 모임", url: "https://example.test/summary", theme: "light", annotations: [], qa: { grade: "Great", visual: "board" } },
+      ],
+    },
+    appeal: {
+      viewer: "작업 관리 도구를 고르는 팀장",
+      job: "흩어진 작업을 한곳에서 정리한다",
+      points: [
+        { id: "board", kind: "core", title: "보드 한 장", by_hand: "시트와 메신저를 오가며 상태를 맞춘다", payoff: "모든 작업의 상태가 한 화면에 있다", proof: "칼럼마다 카드가 채워진 보드" },
+        { id: "summary", kind: "core", title: "주간 요약", by_hand: "금요일마다 끝난 일을 손으로 모은다", payoff: "끝난 작업이 자동으로 모인 요약", proof: "요약 화면의 완료 목록" },
+        { id: "move", kind: "support", title: "상태 옮기기", by_hand: "", payoff: "drag 한 번", proof: "카드 이동" },
       ],
     },
     images: { "01-hero": [2880, 1800], "02-add": [2880, 1800], "03-move": [2880, 1800], "04-done": [2880, 1800] },
@@ -58,10 +70,21 @@ export function writeRun(spec) {
     writeFileSync(join(dir, file), pngHeader(w, h));
     manifest.shots.push({ id, file, url: "https://example.test/", captured_at: "2026-12-05T00:00:00Z" });
   }
+  for (const [id, parts] of Object.entries(spec.parts ?? {})) {
+    manifest.shots.find((e) => e.id === id).parts = parts.map(([part, w, h]) => {
+      const file = `shots/${id}--${part}.png`;
+      writeFileSync(join(dir, file), pngHeader(w, h));
+      return { id: part, file };
+    });
+  }
   writeFileSync(join(dir, "case.json"), JSON.stringify(spec.case));
   writeFileSync(join(dir, "storyboard.json"), JSON.stringify(spec.storyboard));
   writeFileSync(join(dir, "manifest.json"), JSON.stringify(manifest));
   if (spec.features) writeFileSync(join(dir, "features.md"), spec.features);
+  if (spec.appeal) writeFileSync(join(dir, "appeal.json"), JSON.stringify(spec.appeal));
+  if (spec.review !== false) {
+    writeFileSync(join(dir, "copy-review.json"), JSON.stringify({ hash: copyOf(dir).hash, rounds: [{ findings: 0, fixed: 0 }], open: [], ...(spec.review ?? {}) }));
+  }
   return dir;
 }
 

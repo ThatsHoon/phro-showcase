@@ -105,9 +105,11 @@ function diffScript() {
 }
 
 export function contactScript() {
-  return async (items) => {
+  return async (arg) => {
+    const items = Array.isArray(arg) ? arg : arg.items;
+    const columns = Array.isArray(arg) ? 4 : arg.columns;
     document.body.style.cssText = "margin:0;background:#111;font:13px sans-serif;color:#eee";
-    document.body.innerHTML = `<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:8px">${items.map((it) =>
+    document.body.innerHTML = `<div style="display:grid;grid-template-columns:repeat(${columns},1fr);gap:8px;padding:8px">${items.map((it) =>
       `<figure style="margin:0"><img style="width:100%;display:block" src="data:image/jpeg;base64,${it.jpg}"><figcaption style="padding:4px 2px">${it.label.replace(/</g, "&lt;")}</figcaption></figure>`).join("")}</div>`;
     await Promise.all([...document.images].map((img) => img.decode()));
     return { width: document.documentElement.scrollWidth, height: document.documentElement.scrollHeight };

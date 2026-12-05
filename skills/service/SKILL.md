@@ -12,6 +12,7 @@ One run is one folder, `showcase/<name>/` in the user's project. Every command t
 - `case.json`: `title`, `tagline`, `url`, `accent`, `meta`, `outcomes` (each with `source`), exactly 3 `takeaways`, `workflow_title`, and `style` (see Style).
 - `features.md`, when the user attaches a feature inventory (a link, a file, pasted text): `## Section` headings and `- <ID> <text>` lines. Save it before anything else. It decides which scenes are shot and it is checked: every id is shown by a shot or listed in `skip` with a reason.
 - A fact sheet, when attached: numbers and claims go to `outcomes` and `meta` with the sheet as `source`. A number with no source does not ship.
+- `appeal.json`: who the viewer is and which points persuade them (see step 3).
 - `storyboard.json`: `loading` (text that means "still loading"), `hide` (selectors to hide), `shots`, `skip`.
 
 ## Steps
@@ -20,18 +21,22 @@ One run is one folder, `showcase/<name>/` in the user's project. Every command t
 2. Explore each page that may hold a scene:
    `node S/explore.mjs <run> --name <page> --url <url> [--ready "<selector>"] [--pre '<actions json>'] [--limit 60]`
    It presses every control with a real mouse click (canvas graph nodes included), measures how much of the screen changed, and writes `explore/<page>/contact.jpg` and `candidates.json` (`selector` or `node`, `change`, `box`, `new_text`). `NAV` lines are links to other pages: follow the ones a feature needs. Read the contact sheet; a large change is a candidate, not a scene yet.
-3. Clean the stage. Banners, ads, cookie bars and chat bubbles go into `hide` as selectors (find fixed and sticky elements on the page; an ad container is usually `:has(iframe, ins)`). Never crop them out and never leave them in.
-4. Storyboard. One `hero` and at least 3 `workflow` shots, in the order a user meets them. Each shot: `id`, `section`, `url`, `ready`, `actions`, `claim`, `caption`, `body`, `annotations`, `features`, `qa`, and optionally `viewport: "mobile"` (390x844 at 3x, shown in a phone frame), `crop`, `theme`.
-   - Actions: `click`, `click_text`, `press` (real mouse on a selector), `press_node` (graph node label), `fill`, `scroll_to`, `wait`.
-   - Choose the state, not the page: a scene shows the moment after the interaction landed (a card opened, a path highlighted), taken from explore's candidates.
+3. Appeal. Follow `${CLAUDE_PLUGIN_ROOT}/references/appeal.md` and write `appeal.json`. Decide who the viewer is, list every capability with what it costs by hand and what the user holds at the end, and sort them into core, support and drop. A lookup, a list or a detail page that restates stored data is never core; what the service works out for the user (a calculation, a simulation, a comparison, a report) is. Operate each core point to its finished result in the browser pane now and note the path. Show the table to the user and wait for their word: a point they promote or cut is final. Then the origin: ask the maker why they made it and put their words in `case.json` `origin`, as `${CLAUDE_PLUGIN_ROOT}/references/origin.md` says. Never write it for them.
+4. Clean the stage. Banners, ads, cookie bars and chat bubbles go into `hide` as selectors (find fixed and sticky elements on the page; an ad container is usually `:has(iframe, ins)`). Never crop them out and never leave them in.
+5. Storyboard. One `hero` and at least 3 `workflow` shots, ordered as `appeal.md` section 6 says: the strongest result first, then how little it takes, then the deeper results, supporting points last. Each shot: `id`, `section`, `appeal`, `url`, `ready`, `actions`, `claim`, `caption`, `body`, `annotations`, `features`, `qa` (`visual`, `grade`), and optionally `viewport: "mobile"` (390x844 at 3x, shown in a phone frame), `crop`, `theme`.
+   - Actions: `click`, `click_text` (a control by its text; `within` limits it to a region, and an exact match wins over a prefix), `press` (real mouse on a selector), `press_node` (graph node label), `fill`, `scroll_to`, `scroll_text` (a heading by its text, `offset` pixels under the top), `wait`. Any action may carry `ready`: a selector, or `{ "text": "..." }` to wait until that text is on the page, which is how a computed result is awaited.
+   - Choose the state, not the page: a core shot shows the finished result with real values in it, never an empty form or a starting screen. A service that limits how often it computes needs a `wait` before the next run.
+   - Parts: a shot need not be a whole screen. `"parts": [{ "id", "crop": "<selector>", "label" }]` (at most 4) captures those pieces of the UI after the actions ran, each as its own image, and the page composes them in one frame: the first one large, the rest beside it. Use it when the result is one panel of a busy screen, when two panels that sit far apart explain each other, or when the full screen would shrink the numbers below reading size. Keep at least the hero as a whole screen so the viewer sees the real product once.
    - Skip weak screens: plain text lists, forms, settings, login, empty states. `qa.visual` is one of the strong kinds in `S/spec.mjs`.
-   - Caption: at most 30 characters, one idea, a verb and the benefit ("용어를 지도에서 찾는다"), never a feature name alone. Body: only what the screen shows.
-   - Annotations: at most 2 per shot, in percent, taken from explore's `box` so the mark sits where the interaction landed and wraps the whole card, not a line of text.
+   - Caption: at most 30 characters, a verb and what the viewer gets, with a real value where one fits ("콤보 한 번의 DPS가 바로 나온다"). Never the name of the screen or of a feature. Body: only what the screen shows.
+   - Annotations: at most 2 per shot, in percent, with a `label`, taken from explore's `box` so the mark sits on the result and wraps the whole card, not a line of text.
    - Show the storyboard to the user and wait for approval before capture.
-5. Capture: `node S/capture.mjs <run> [--only id,id]`. A failure names what blocked it (loading text, a placeholder, an image). Open every PNG and set `qa.grade` (Great, Usable, Retake). Retake anything with clipped text, a half-loaded image or a stray hover state.
-6. Style (see below), then check: `node S/check.mjs <run>` (G1 size and aspect, G2 QA and visual strength, G3 story, G4 sources and takeaways, G8 feature coverage).
-7. Build: `node S/build.mjs <run>` writes `site/index.html`. It refuses while a gate fails.
-8. Render check: serve `site/` and run `node S/render.mjs <url> <run>/render` (G5: widths 1440, 1024, 400 in light and dark; overflow, images, script errors). Open the screenshots before reporting.
+6. Options. Offer the tilted hero, the mobile section and the SNS cards as `${CLAUDE_PLUGIN_ROOT}/references/options.md` says, each with a recommendation, in one question.
+7. Capture: `node S/capture.mjs <run> [--only id,id]`. A failure names what blocked it (loading text, a placeholder, an image, a result text that never came). Open every PNG and set `qa.grade` (Great, Usable, Retake). Retake anything with clipped text, a half-loaded image, a stray hover state or a result that is not on screen.
+8. Copy review. Follow `${CLAUDE_PLUGIN_ROOT}/references/copy-review.md`: `node S/copy.mjs <run>` lists every line a visitor reads, a clean reviewer (a fresh subagent with no context, given only the brief in that file and `copy.md`) marks the lines that read as machine-written, you rewrite them, and a new reviewer reads the result, until a round finds nothing or 3 rounds have run. Record it in `copy-review.json`. Text edited afterwards goes through the loop again.
+9. Style (see below), then check: `node S/check.mjs <run>` (G1 size, aspect and parts, G2 QA and visual strength, G3 story, G4 sources and takeaways, G8 feature coverage, G11 appeal, G12 copy review).
+10. Build: `node S/build.mjs <run>` writes `site/index.html`. It refuses while a gate fails. Then the chosen options (`node S/cards.mjs <run>`).
+11. Render check: serve the run (`python -m http.server 8765 --bind 127.0.0.1 --directory <run>/site`) and run `node S/render.mjs http://127.0.0.1:8765/ <run>/render` (G5: widths 1440, 1024, 400 in light and dark; overflow, images, script errors). Open the screenshots and scroll the page yourself in the browser pane before reporting; stop the server after.
 
 ## Style
 
@@ -40,7 +45,7 @@ A run picks its look from the style index (`${CLAUDE_PLUGIN_ROOT}/assets/styles/
 1. Put the brief in `case.json`: `"style": { "subject": "screens", "ground": "light|dark", "register": [...], "energy": "calm|measured|lively|intense", "materials": [] }`. Take `ground` from the service's own UI, `register` and `energy` from how the product speaks about itself.
 2. `node S/styles.mjs pick <run>` ranks every style and prints why. Read the `out` list too: a style left out for a material the run does have comes back by adding that material string to `materials`.
 3. `node S/styles.mjs proof <run> --shot ../shots/<hero>.png` writes `styles/proof.html`: the same title and hero in each shortlisted style. Open it and look.
-4. When two or three looks are close, show the proof to the user and let them choose. Then `node S/styles.mjs apply <run> <slug>`.
+4. When two or three looks are close, show the proof to the user and let them choose. Then `node S/styles.mjs apply <run> <slug>`: the page takes the style's accent and font (its ground stays the page's own light one; scenes take the style's full theme), and `styles/STYLE.md` holds the style's own document.
 
 ## Rules
 

@@ -2,14 +2,14 @@
   --bg: #f6f5f1; --bg-2: #ffffff; --ink: #14141a; --muted: #6b6b76; --line: #dddbd3;
   --accent: #6b3df5; --accent-soft: #ece6ff; --good: #1f8a4c; --warn: #c2410c;
   --font: "Pretendard Variable", Pretendard, "Segoe UI", "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif;
-  --mono: "JetBrains Mono", "Cascadia Code", Consolas, "D2Coding", monospace;
+  --mono: "JetBrains Mono", "Cascadia Code", Consolas, "D2Coding", "Malgun Gothic", "Apple SD Gothic Neo", monospace;
 }
 html[data-theme="dark"] {
   --bg: #0f0f14; --bg-2: #191922; --ink: #f1f0f5; --muted: #9a99a8; --line: #2c2c3a;
   --accent-soft: #2a2150; --good: #4ade80; --warn: #fb923c;
 }
 * { box-sizing: border-box; margin: 0; }
-html, body { width: 100%; height: 100%; overflow: hidden; background: var(--bg); color: var(--ink); font-family: var(--font); }
+html, body { width: 100%; height: 100%; overflow: hidden; background: var(--bg); color: var(--ink); font-family: var(--font); word-break: keep-all; }
 .stage { position: absolute; left: 50%; top: 50%; width: 1440px; height: 900px; transform-origin: center; overflow: hidden; background: var(--bg); }
 .stage > * { position: absolute; }
 .eyebrow { font: 600 20px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
@@ -18,7 +18,7 @@ html, body { width: 100%; height: 100%; overflow: hidden; background: var(--bg);
 .card { background: var(--bg-2); border: 1.5px solid var(--line); border-radius: 22px; padding: 26px 30px; box-shadow: 0 1px 0 rgb(0 0 0 / .03), 0 18px 40px -22px rgb(20 20 40 / .28); }
 .card h3 { font-size: 30px; font-weight: 750; letter-spacing: -.02em; }
 .card p { font-size: 22px; line-height: 1.45; color: var(--muted); margin-top: 8px; }
-.card.on { border-color: var(--accent); box-shadow: 0 0 0 5px var(--accent-soft), 0 18px 40px -22px rgb(60 30 160 / .45); }
+.card.on { border-color: var(--accent); box-shadow: 0 0 0 5px var(--accent-soft), 0 18px 40px -22px color-mix(in oklab, var(--accent) 45%, transparent); }
 .chip { display: inline-block; font: 600 20px/1 var(--mono); padding: 10px 16px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); white-space: nowrap; }
 .chip.plain { background: var(--bg-2); color: var(--muted); border: 1.5px solid var(--line); }
 .chip.good { background: color-mix(in oklab, var(--good) 16%, var(--bg-2)); color: var(--good); }
