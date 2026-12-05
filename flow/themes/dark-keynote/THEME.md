@@ -29,6 +29,30 @@ Fonts: `"Noto Sans KR"` for interface and display text, `Consolas` for mono. `fo
 | `toast(g, text, a)` | A caption pill at the bottom. |
 | `appIcon`, `fileIcon`, `photo`, `notif`, `badge`, `storageBar` | Small interface pieces. |
 
+## Parts (`/themes/dark-keynote/parts.js`)
+
+Ready pieces built on the engine, one look each. A flow imports them as `P` and composes them; it draws by hand only what no part covers. Colours follow `setAccent`.
+
+| Export | Use |
+|---|---|
+| `stage(g, [x, y, zoom], lx, ly)` | Opens a frame: ground, the travelling light at `lx, ly`, grid, camera. Pass the camera track's value. |
+| `finish(g, kicker)` | Closes a frame: back to screen space, vignette, the small spaced mono label at the top left. |
+| `rise(g, t, at, draw)` | Runs `draw` settling in from `at`: half dim and 24 px low to full over 0.45 s. |
+| `wire(g, path, p, lit)` | A 2 px line along `path` up to `p`. `lit` 0 is the dim wire, above 0 the glowing accent at that strength. |
+| `pulse(g, path, p)` | The point of light at `p` on `path` with its tail. Draws nothing at 0 and 1. |
+| `dot(g, x, y, on)` | A wire's end point, grey to accent with `on`. |
+| `tick(g, cx, cy, s, p, color)` | A check mark drawn to `p`; ink by default, pass the accent on a dark surface. |
+| `ring(g, x, y, w, h, r, p)` | One outline that grows 26 px off a box and fades, for the moment something lands. |
+| `block(g, x, y, w, h, r, sweep)` | A raised rounded surface for a request, a node or a chip; `sweep` 0..1 runs a light band once. |
+| `lit(g, x, y, w, h, r, on)` | The accent outline, glow and faint tint over a surface that matters now. |
+| `chip(g, x, y, w, h, r, on)` | An outlined box: a thin grey line that turns into `lit` with `on`. |
+| `slot(g, x, y, w, h, r, a)` | A dashed placeholder where something will arrive. |
+| `bar(g, x, y, w, h, a)` | A rounded bar standing for a line the viewer need not read. |
+| `rowOn(g, x, y, w, h, r, p)` | A row lighting from the left: accent tint and a 5 px accent bar. |
+| `tag(g, read, id, text, x, y, h, right)` | A small grey outlined label such as "예시"; returns its width. `right` makes `x` the right edge, `id` null leaves it unregistered. |
+| `pill(g, read, id, text, x, y, h, {pop, sweep, tick, right})` | The accent result pill with ink text: rises with `pop`, `sweep` runs the light band, `tick` adds a check drawn to that value; returns its width. |
+| `INK` | The dark text colour on an accent fill. |
+
 ## Native moves
 
 - A point of light travels a thin wire and the camera leans after it.

@@ -13,7 +13,7 @@ export function copyOf(dir) {
   add("workflow_title", data.workflow_title);
   add("mobile_title", data.mobile_title);
   (data.meta ?? []).forEach((m, i) => add(`meta.${i}`, `${m.label}: ${m.value}`));
-  (data.outcomes ?? []).forEach((o, i) => add(`outcome.${i}`, `${o.value} ${o.label}`));
+  (data.outcomes ?? []).forEach((o, i) => add(`outcome.${i}`, `${o.label}: ${o.value}`));
   add("origin.title", data.origin?.title);
   (data.origin?.body ?? []).forEach((p, i) => add(`origin.${i}`, p));
   (data.takeaways ?? []).forEach((t, i) => add(`takeaway.${i}`, t));

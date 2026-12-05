@@ -6,7 +6,8 @@
     "fits": "a developer tool or product UI: panels, terminals, files, one accent colour for the thing that matters",
     "avoid": "a physical process, a story with people, a page that must stay light",
     "engine": [
-      "themes/dark-keynote/engine.js"
+      "themes/dark-keynote/engine.js",
+      "themes/dark-keynote/parts.js"
     ],
     "from": "lemo-opuscar styles/dark-keynote"
   },

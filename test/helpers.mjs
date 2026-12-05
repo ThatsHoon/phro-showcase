@@ -1,4 +1,5 @@
 import { copyOf } from "../scripts/copy.mjs";
+import { lookOf } from "../scripts/review.mjs";
 import { mkdtempSync, mkdirSync, utimesSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -84,6 +85,10 @@ export function writeRun(spec) {
   if (spec.appeal) writeFileSync(join(dir, "appeal.json"), JSON.stringify(spec.appeal));
   if (spec.review !== false) {
     writeFileSync(join(dir, "copy-review.json"), JSON.stringify({ hash: copyOf(dir).hash, rounds: [{ findings: 0, fixed: 0 }], open: [], ...(spec.review ?? {}) }));
+  }
+  if (spec.look !== false) {
+    const { hash, items } = lookOf(dir);
+    writeFileSync(join(dir, "visual-review.json"), JSON.stringify({ hash, shots: items.map((i) => ({ id: i.id, verdict: "pass" })) }));
   }
   return dir;
 }

@@ -76,8 +76,8 @@ function runWithRepo() {
 
 const failed = (results) => results.filter((r) => !r.ok).map((r) => r.gate);
 
-test("G9 passes when every workflow shot cites a real line of the cloned repo", () => {
-  assert.deepEqual(failed(checkRun(runWithRepo().dir)), []);
+test("with real cited lines a repository run waits only for the evidence review and a real-output shot", () => {
+  assert.deepEqual(failed(checkRun(runWithRepo().dir)), ["G14", "G15"]);
 });
 
 test("G9 fails on a workflow shot without evidence, a missing file or a line past the end", () => {

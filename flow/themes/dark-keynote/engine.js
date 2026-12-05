@@ -243,8 +243,9 @@ export function windowBox(g, x, y, w, h, o = {}) {
   panel(g, x, y, w, h, { r, fill: PAL.surf, cheap, shadow: 1 });
   g.fillStyle = 'rgba(255,255,255,.025)'; rr(g, x + 1, y + 1, w - 2, bar, r); g.fill();
   g.fillStyle = PAL.line; g.fillRect(x, y + bar, w, 1);
-  appIcon(g, x + 14, y + bar / 2 - 9, 18, app);
-  g.fillStyle = PAL.dim; g.font = font(14, 500); g.textBaseline = 'middle'; g.fillText(title, x + 42, y + bar / 2 + 0.5);
+  const ic = Math.max(18, bar * 0.5);
+  appIcon(g, x + 14, y + bar / 2 - ic / 2, ic, app);
+  g.fillStyle = PAL.dim; g.font = font(Math.max(14, bar * 0.5), 500); g.textBaseline = 'middle'; g.fillText(title, x + 26 + ic, y + bar / 2 + 0.5);
   g.restore();
   return [x, y + bar + 1, w, h - bar - 1];
 }

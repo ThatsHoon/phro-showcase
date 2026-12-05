@@ -8,7 +8,7 @@ Every line a visitor reads (tagline, titles, captions, bodies, labels, takeaways
 2. Spawn a clean reviewer: a fresh subagent that inherits no conversation. Its brief is the block below and the path of `copy.md`, nothing else. Do not tell it what the product is beyond what `copy.md` says, which lines you doubt, or what you expect.
 3. Rewrite every line it flagged. Keep the facts and the numbers; change only wording. A rewrite must still pass the caption rule (30 characters, a verb and what the viewer gets).
 4. Run `copy.mjs` again and send the new `copy.md` to a new clean reviewer, not the same one: the first has seen the old text.
-5. Stop when a round returns no finding, or after 3 rounds. `findings` counts the flagged rows; a `SET:` pattern counts as one more. If the third round still found something, fix it, and add `"unreviewed": [keys]` to `copy-review.json` naming the lines changed after the last reviewer read them; say so when reporting. A finding you decide to keep (the service's own wording, a proper noun) is recorded with the reason.
+5. Stop when a round returns no finding, or after 3 rounds. `findings` counts the flagged rows; a `SET:` pattern counts as one more. If the third round still found something, fix it and send only those lines to one more reviewer; a line no reviewer has read after its last edit is listed in `"unreviewed": [keys]`, and the build stops while that list is not empty (G12). A finding you decide to keep (the service's own wording, a proper noun) is recorded with the reason.
 6. Write `copy-review.json`:
 
 ```json

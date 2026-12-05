@@ -1,6 +1,7 @@
 import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
+import { evidenceOf, lookOf } from "./review.mjs";
 import { copyOf } from "./copy.mjs";
 import {
   DISPLAY_WIDTH, MIN_SCALE, MAX_ANNOTATIONS, MAX_CAPTION_CHARS,
@@ -146,6 +147,60 @@ function copyReview(dir) {
   for (const item of data.open ?? []) {
     if (!String(item.kept ?? "").trim()) problems.push(`${item.key}: finding left open (${item.why ?? "no reason"}); fix it or give "kept" a reason`);
   }
+  const unread = data.unreviewed ?? [];
+  if (unread.length) problems.push(`${unread.length} line${unread.length > 1 ? "s" : ""} not read by a reviewer: ${unread.join(", ")}; send them through the review`);
+  return problems;
+}
+
+function verdicts(dir, name, how) {
+  const path = join(dir, name);
+  if (!existsSync(path)) return { problems: [`no ${name}: ${how}`] };
+  try {
+    const data = JSON.parse(readFileSync(path, "utf8"));
+    return { data, by: new Map((data.shots ?? []).map((s) => [s.id, s])), problems: [] };
+  } catch (err) {
+    return { problems: [`cannot read ${name}: ${err.message}`] };
+  }
+}
+
+function lookReview(dir) {
+  const { items, hash } = lookOf(dir);
+  const { data, by, problems } = verdicts(dir, "visual-review.json", "run review.mjs look, have a reviewer with no context look at every image, then record the verdicts");
+  if (!data) return problems;
+  if (data.hash !== hash) return ["an image changed since the review: run review.mjs look again and have the shots looked at again"];
+  for (const item of items) {
+    const v = by.get(item.id);
+    if (!v) problems.push(`${item.id}: no verdict`);
+    else if (v.verdict !== "pass") problems.push(`${item.id}: the reviewer did not pass it (${v.why ?? "no reason"})`);
+  }
+  return problems;
+}
+
+function evidenceReview(dir) {
+  const { items, hash } = evidenceOf(dir);
+  if (!items.length) return [];
+  const { data, by, problems } = verdicts(dir, "evidence-review.json", "run review.mjs evidence, have a reviewer with no context read each claim against its cited lines, then record the verdicts");
+  if (!data) return problems;
+  if (data.hash !== hash) return ["a claim or a cited line changed since the review: run review.mjs evidence again and have them read again"];
+  for (const item of items) {
+    const v = by.get(item.id);
+    if (!v) problems.push(`${item.id}: no verdict`);
+    else if (v.verdict !== "supports") problems.push(`${item.id}: the cited lines do not back the claim (${v.why ?? "no reason"})`);
+  }
+  return problems;
+}
+
+function realOutput(dir, board) {
+  if (!existsSync(join(dir, "repo"))) return [];
+  const real = (board.shots ?? []).filter((s) => s.output);
+  if (!real.length) return ['no shot shows real output: run the tool once, keep what it wrote under output/, and give one shot "output" and "ran"'];
+  const problems = [];
+  for (const shot of real) {
+    const path = join(dir, shot.output);
+    if (!existsSync(path) || statSync(path).size === 0) problems.push(`${shot.id}: no file at ${shot.output}`);
+    if (shot.flow) problems.push(`${shot.id}: a drawn flow is not real output; capture the output file itself`);
+    if (!String(shot.ran ?? "").trim()) problems.push(`${shot.id}: "ran" does not say what was run`);
+  }
   return problems;
 }
 
@@ -220,7 +275,7 @@ export function checkRun(dir) {
     const visible = [shot.caption, shot.body, ...(shot.annotations ?? []).map((a) => a.label)].filter(Boolean).join(" ");
     for (const p of PLACEHOLDERS) if (p.test(visible)) g2.push(`${shot.id}: placeholder text ${p}`);
   }
-  const caseText = [caseData.title, caseData.tagline, ...(caseData.takeaways ?? [])].join(" ");
+  const caseText = [caseData.title, caseData.tagline, ...(caseData.takeaways ?? []), caseData.origin?.title, ...(caseData.origin?.body ?? []), caseData.origin?.by].join(" ");
   for (const p of PLACEHOLDERS) if (p.test(caseText)) g2.push(`case: placeholder text ${p}`);
 
   const g3 = [];
@@ -258,7 +313,7 @@ export function checkRun(dir) {
     g8 = [`cannot read features.md: ${err.message}`];
   }
 
-  return [gate("G1", g1), gate("G2", g2), gate("G3", g3), gate("G4", g4), gate("G8", g8), gate("G9", evidence(dir, board)), gate("G10", drawnFlows(dir, board)), gate("G11", appeal(dir, shots)), gate("G12", copyReview(dir))];
+  return [gate("G1", g1), gate("G2", g2), gate("G3", g3), gate("G4", g4), gate("G8", g8), gate("G9", evidence(dir, board)), gate("G10", drawnFlows(dir, board)), gate("G11", appeal(dir, shots)), gate("G12", copyReview(dir)), gate("G13", lookReview(dir)), gate("G14", evidenceReview(dir)), gate("G15", realOutput(dir, board))];
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {

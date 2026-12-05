@@ -28,7 +28,10 @@
 | G8, G9 | 기능 목록 coverage, 근거 줄이 레포에 실제로 있는지 |
 | G10 | flow마다 마지막 수정 뒤에 통과한 check와 render 결과(poster, MP4)가 있는지 |
 | G11 | 어필 포인트: core 2개 이상, hero와 첫 장면은 core, core 장면은 조작해서 얻은 결과 상태, support는 workflow의 1/3 이하 |
-| G12 | 문구 review: 맥락 없는 reviewer가 지금 문구를 읽었고 남은 지적이 없음 |
+| G12 | 문구 review: 맥락 없는 reviewer가 지금 문구를 읽었고 남은 지적과 안 읽힌 줄이 없음 |
+| G13 | 시각 review: 맥락 없는 reviewer가 지금 이미지를 전부 보고 pass를 줌 (`references/visual-review.md`) |
+| G14 | 근거 review: 인용한 줄이 claim을 실제로 뒷받침한다고 reviewer가 확인함 (`references/evidence-review.md`) |
+| G15 | plugin run에 도구를 실제로 실행해 얻은 결과물 shot이 1개 이상 있음 |
 
 ## 문구 review
 
