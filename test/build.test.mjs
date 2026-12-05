@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync, existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { buildRun } from "../scripts/build.mjs";
-import { baseline, writeRun } from "./helpers.mjs";
+import { addFlow, baseline, writeRun } from "./helpers.mjs";
 
 function built(spec = baseline()) {
   const dir = writeRun(spec);
@@ -65,24 +65,6 @@ test("build refuses a run that fails the gates", () => {
   assert.throws(() => buildRun(writeRun(spec)), /G4/);
 });
 
-test("a scene shot plays in a frame over its poster and its files ship with the site", () => {
-  const spec = baseline();
-  const dir = writeRun(spec);
-  mkdirSync(join(dir, "scenes"));
-  for (const name of ["flow.html", "kit.js", "kit.css"]) writeFileSync(join(dir, "scenes", name), name);
-  const board = JSON.parse(readFileSync(join(dir, "storyboard.json"), "utf8"));
-  delete board.shots[1].url;
-  board.shots[1].scene = "scenes/flow.html";
-  board.shots[1].label = "설치 흐름";
-  writeFileSync(join(dir, "storyboard.json"), JSON.stringify(board));
-  const html = readFileSync(buildRun(dir), "utf8");
-  for (const name of ["flow.html", "kit.js", "kit.css"]) assert.ok(existsSync(join(dir, "site", "scenes", name)), name);
-  assert.match(html, /<iframe[^>]+data-scene="scenes\/flow\.html"/);
-  assert.ok(!/<iframe[^>]+\ssrc=/.test(html), "the frame loads only when it scrolls into view");
-  assert.ok(html.includes("shots/02-add.png"), "poster stays as the fallback");
-  assert.ok(html.includes("설치 흐름"));
-  assert.match(html, /prefers-reduced-motion/);
-});
 
 test("a mobile shot sits in a phone frame at its own size", () => {
   const spec = baseline();
@@ -150,34 +132,34 @@ test("a shot with parts is composed from its parts and not shown as one screensh
   assert.ok(existsSync(join(dir, "site", "shots", "02-add--chart.png")));
 });
 
-function sceneRun(play, withGif = true) {
+function flowRun(play, opts) {
   const spec = baseline();
-  spec.storyboard.shots[1].scene = "scenes/flow.html";
+  spec.storyboard.shots[1].flow = "flows/02-add";
   if (play) spec.storyboard.shots[1].play = play;
   const dir = writeRun(spec);
-  mkdirSync(join(dir, "scenes", "out"), { recursive: true });
-  for (const name of ["flow.html", "kit.js", "kit.css"]) writeFileSync(join(dir, "scenes", name), name);
-  if (withGif) writeFileSync(join(dir, "scenes", "out", "flow.gif"), "GIF89a");
+  addFlow(dir, "02-add", opts);
   return dir;
 }
 
-test("a scene shot with play gif shows the GIF over its poster and ships no live frame", () => {
-  const dir = sceneRun("gif");
+test("a flow shot loops its video over the poster and the video ships with the site", () => {
+  const dir = flowRun();
   const html = readFileSync(buildRun(dir), "utf8");
-  assert.match(html, /<img class="scene-gif" src="scenes\/out\/flow\.gif"/);
-  assert.doesNotMatch(html, /<iframe[^>]+data-scene="scenes\/flow\.html"/);
-  assert.ok(existsSync(join(dir, "site", "scenes", "out", "flow.gif")));
+  assert.match(html, /<video class="flow" src="flows\/02-add\.mp4" poster="shots\/02-add\.png" autoplay loop muted playsinline/);
+  assert.ok(existsSync(join(dir, "site", "flows", "02-add.mp4")));
+  assert.match(html, /prefers-reduced-motion: reduce\) \{[^}]*\}[^}]*\}\s*\.screen video\.flow \{ display: none; \}/);
 });
 
-test("a scene shot with play still shows only its poster", () => {
-  const html = readFileSync(buildRun(sceneRun("still")), "utf8");
-  assert.doesNotMatch(html, /<iframe[^>]+data-scene=/);
-  assert.doesNotMatch(html, /<img class="scene-gif"/);
+test("a flow shot with play still shows only its poster", () => {
+  const dir = flowRun("still", { video: false });
+  const html = readFileSync(buildRun(dir), "utf8");
+  assert.doesNotMatch(html, /<video/);
+  assert.ok(html.includes("shots/02-add.png"));
+  assert.ok(!existsSync(join(dir, "site", "flows")));
 });
 
-test("build refuses play gif without the GIF and an unknown play value", () => {
-  assert.throws(() => buildRun(sceneRun("gif", false)), /scene\.mjs gif/);
-  assert.throws(() => buildRun(sceneRun("loop")), /play/);
+test("build refuses a looping flow that was never rendered or never checked", () => {
+  assert.throws(() => buildRun(flowRun("loop", { video: false })), /flow\.mp4 is missing/);
+  assert.throws(() => buildRun(flowRun("loop", { checked: false })), /no passing check/);
 });
 
 test("the page says why it was made right after the hero, in the maker's words", () => {
@@ -197,4 +179,16 @@ test("each workflow step is one card with its frame, and the page closes with a 
   assert.equal((html.match(/shots\/02-add\.png/g) ?? []).length, 1);
   const closing = html.slice(html.indexOf('<section id="closing">'));
   assert.match(closing, /href="https:\/\/example\.test"/);
+});
+
+test("build removes files left by an earlier build", () => {
+  const dir = writeRun(baseline());
+  buildRun(dir);
+  mkdirSync(join(dir, "site", "scenes"), { recursive: true });
+  writeFileSync(join(dir, "site", "scenes", "old.html"), "old");
+  writeFileSync(join(dir, "site", "shots", "old.png"), "old");
+  buildRun(dir);
+  assert.ok(!existsSync(join(dir, "site", "scenes", "old.html")));
+  assert.ok(!existsSync(join(dir, "site", "shots", "old.png")));
+  assert.ok(existsSync(join(dir, "site", "shots", "01-hero.png")));
 });

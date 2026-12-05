@@ -10,11 +10,13 @@ function inspectScript() {
   return async () => {
     const pause = (ms) => new Promise((r) => setTimeout(r, ms));
     await document.fonts.ready;
+    for (const img of document.images) img.loading = "eager";
     for (let y = 0; y < document.documentElement.scrollHeight; y += innerHeight / 2) {
       scrollTo(0, y);
       await pause(60);
     }
     await Promise.all([...document.images].map((img) => (img.complete ? null : new Promise((r) => { img.onload = img.onerror = r; setTimeout(r, 5000); }))));
+    await Promise.all([...document.images].map((img) => img.decode().catch(() => null)));
     scrollTo(0, 0);
     await pause(200);
     const doc = document.documentElement;

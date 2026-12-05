@@ -45,7 +45,7 @@ A run picks its look from the style index (`${CLAUDE_PLUGIN_ROOT}/assets/styles/
 1. Put the brief in `case.json`: `"style": { "subject": "screens", "ground": "light|dark", "register": [...], "energy": "calm|measured|lively|intense", "materials": [] }`. Take `ground` from the service's own UI, `register` and `energy` from how the product speaks about itself.
 2. `node S/styles.mjs pick <run>` ranks every style and prints why. Read the `out` list too: a style left out for a material the run does have comes back by adding that material string to `materials`.
 3. `node S/styles.mjs proof <run> --shot ../shots/<hero>.png` writes `styles/proof.html`: the same title and hero in each shortlisted style. Open it and look.
-4. When two or three looks are close, show the proof to the user and let them choose. Then `node S/styles.mjs apply <run> <slug>`: the page takes the style's accent and font (its ground stays the page's own light one; scenes take the style's full theme), and `styles/STYLE.md` holds the style's own document.
+4. When two or three looks are close, show the proof to the user and let them choose. Then `node S/styles.mjs apply <run> <slug>`: the page takes the style's accent and font (its ground stays the page's own light one), and `styles/STYLE.md` holds the style's own document.
 
 ## Rules
 

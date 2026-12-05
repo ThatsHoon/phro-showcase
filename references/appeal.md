@@ -41,7 +41,7 @@ A core point is shown in its finished state, never as an empty form or a startin
 - Write that path into the shot's `actions`: `click_text` with `within` to press the right control, `ready: { "text": "..." }` to wait for the result, `scroll_text` to bring the result under the header.
 - When the result is one panel of a busy screen, capture that panel as a part (`parts` on the shot) and compose it with the panel that explains it. The viewer should read the value without hunting for it.
 - A result behind a login or a payment goes to the user as a question.
-- For a repository the finished state is what the user holds at the end of the workflow (the report, the gate verdict, the generated file), drawn from the repository's own example or format.
+- For a repository the finished state is what the user holds at the end of the workflow (the report, the gate verdict, the generated file), drawn from the repository's own example or format. There is nothing to click: `proof` names the flow and the state inside it that shows the payoff ("gate flow에서 승인 뒤 선이 지나간 상태"), and the steps above about `actions` and `parts` do not apply.
 
 ## 5. Say it
 
@@ -52,7 +52,7 @@ A core point is shown in its finished state, never as an empty form or a startin
 ## 6. Order
 
 1. Hero: the strongest result, in its finished state.
-2. First workflow shot: the same core point from the start, so the viewer sees how little it takes.
+2. First workflow shot: the same core point from the start, so the viewer sees how little it takes. For a repository this shot is the need (what goes wrong without the tool) and belongs to the core point it leads into, which may differ from the hero's.
 3. The deeper results: the breakdown, the what-if, the report.
 4. Supporting points last, and no more than a third of the workflow.
 

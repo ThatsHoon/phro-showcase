@@ -10,7 +10,7 @@ Three page options. None is on by default. Ask once, after the storyboard is app
 
 Rules:
 
-- A tilted hero only on the hero, and only for a capture; a drawn scene plays flat.
+- A tilted hero only on the hero, and only for a capture; a drawn flow plays flat.
 - Mobile shots repeat core appeal points, at most 3.
 - A card crops around the shot's first annotation, so a shot without one is cropped from the top left; add an annotation before making its card.
 - Open what each option produced before reporting it.

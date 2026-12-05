@@ -1,9 +1,12 @@
 import { test } from "node:test";
+import { copyOf } from "../scripts/copy.mjs";
+import { mkdirSync } from "node:fs";
 import assert from "node:assert/strict";
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { checkRun, imageSize } from "../scripts/check.mjs";
-import { baseline, writeRun, pngHeader, jpegHeader, withFeatures } from "./helpers.mjs";
+import { addFlow, baseline, writeRun, pngHeader, jpegHeader, withFeatures } from "./helpers.mjs";
+import { utimesSync } from "node:fs";
 import { readFeatures } from "../scripts/check.mjs";
 
 const failed = (results) => results.filter((r) => !r.ok).map((r) => r.gate);
@@ -261,4 +264,55 @@ test("G3 fails without the reason it was made, without its source, or when it ru
   const long = baseline();
   long.case.origin.body = ["가", "나", "다", "라", "마", "바"];
   assert.match(g3(long).problems.join(" "), /origin: 6 paragraphs/);
+});
+
+test("text drawn inside a flow is part of the copy, so editing it makes the review stale", () => {
+  const spec = baseline();
+  spec.storyboard.shots[1].flow = "flows/02-add";
+  const dir = writeRun(spec);
+  const texts = join(addFlow(dir, "02-add"), "out", "texts.json");
+  writeFileSync(texts, JSON.stringify(["작업이 보드에 올라갑니다", "board.json", "둘째 줄입니다"]));
+  const before = copyOf(dir);
+  assert.deepEqual(before.items.filter((i) => i.key.startsWith("02-add.flow.")).map((i) => i.text), ["작업이 보드에 올라갑니다", "둘째 줄입니다"]);
+  writeFileSync(texts, JSON.stringify(["작업이 보드에 바로 올라갑니다", "board.json", "둘째 줄입니다"]));
+  assert.notEqual(copyOf(dir).hash, before.hash);
+});
+
+test("G10 passes a checked and rendered flow and fails one that is unchecked, edited since, unrendered or misnamed", () => {
+  const g10 = (dir) => checkRun(dir).find((r) => r.gate === "G10");
+  const make = (play, opts) => {
+    const spec = baseline();
+    spec.storyboard.shots[1].flow = "flows/02-add";
+    if (play) spec.storyboard.shots[1].play = play;
+    const dir = writeRun(spec);
+    addFlow(dir, "02-add", opts);
+    return dir;
+  };
+  assert.equal(g10(writeRun(baseline())).ok, true);
+  assert.deepEqual(g10(make()).problems, []);
+  assert.match(g10(make("loop", { checked: false })).problems.join(" "), /02-add: the flow has no passing check/);
+  assert.match(g10(make("loop", { video: false })).problems.join(" "), /02-add: flow\.mp4 is missing or older than the check/);
+  assert.deepEqual(g10(make("still", { video: false })).problems, []);
+  assert.match(g10(make("gif")).problems.join(" "), /02-add: play is "gif", use loop or still/);
+  const edited = make();
+  utimesSync(join(edited, "flows", "02-add", "flow.js"), 2500, 2500);
+  assert.match(g10(edited).problems.join(" "), /02-add: flow\.js changed after the flow was checked/);
+  const gone = baseline();
+  gone.storyboard.shots[1].flow = "flows/none";
+  assert.match(g10(writeRun(gone)).problems.join(" "), /02-add: no flow at flows\/none/);
+});
+
+test("G1 takes a flow poster at the flow's own 1920 px and still wants 2400 px from a capture", () => {
+  const spec = baseline();
+  spec.storyboard.shots[1].flow = "flows/02-add";
+  const dir = writeRun(spec);
+  addFlow(dir, "02-add");
+  writeFileSync(join(dir, "shots", "02-add.png"), pngHeader(1920, 1080));
+  const g1 = (d) => checkRun(d).find((r) => r.gate === "G1").problems.join(" ");
+  assert.doesNotMatch(g1(dir), /02-add: 1920px wide/);
+  writeFileSync(join(dir, "shots", "02-add.png"), pngHeader(1280, 720));
+  assert.match(g1(dir), /02-add: 1280px wide, needs 1920px/);
+  const plain = writeRun(baseline());
+  writeFileSync(join(plain, "shots", "02-add.png"), pngHeader(1920, 1080));
+  assert.match(g1(plain), /02-add: 1920px wide, needs 2400px/);
 });

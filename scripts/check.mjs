@@ -1,10 +1,10 @@
-import { readFileSync, existsSync } from "node:fs";
+import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { copyOf } from "./copy.mjs";
 import {
   DISPLAY_WIDTH, MIN_SCALE, MAX_ANNOTATIONS, MAX_CAPTION_CHARS,
-  MIN_WORKFLOW_SHOTS, PASSING_GRADES, STRONG_VISUALS, JOINERS, PLACEHOLDERS, MOBILE_WIDTH, MOBILE_SCALE, MAX_PARTS, MIN_PART_WIDTH, MAX_ORIGIN_PARAGRAPHS } from "./spec.mjs";
+  MIN_WORKFLOW_SHOTS, PASSING_GRADES, STRONG_VISUALS, JOINERS, PLACEHOLDERS, MOBILE_WIDTH, MOBILE_SCALE, FLOW_WIDTH, MAX_PARTS, MIN_PART_WIDTH, MAX_ORIGIN_PARAGRAPHS } from "./spec.mjs";
 
 export function imageSize(buf) {
   if (buf.length >= 24 && buf.readUInt32BE(0) === 0x89504e47) {
@@ -121,7 +121,7 @@ function appeal(dir, shots) {
     shown.add(point.id);
     const lead = shot.section === "hero" || shot === flow[0];
     if (lead && point.kind !== "core") problems.push(`${shot.id}: the ${shot.section === "hero" ? "hero" : "first workflow shot"} shows a supporting point, lead with a core one`);
-    if (point.kind === "core" && shot.url && !shot.scene && !(shot.actions ?? []).length && !String(point.static ?? "").trim()) {
+    if (point.kind === "core" && shot.url && !(shot.actions ?? []).length && !String(point.static ?? "").trim()) {
       problems.push(`${shot.id}: shows a core point but has no actions; operate the service to the finished result, or give the point a "static" reason`);
     }
   }
@@ -149,6 +149,24 @@ function copyReview(dir) {
   return problems;
 }
 
+function drawnFlows(dir, board) {
+  const problems = [];
+  for (const shot of (board.shots ?? []).filter((s) => s.flow)) {
+    const base = join(dir, shot.flow), out = join(base, "out"), report = join(out, "check.json");
+    const loop = (shot.play ?? "loop") === "loop";
+    if (!loop && shot.play !== "still") problems.push(`${shot.id}: play is "${shot.play}", use loop or still`);
+    if (!existsSync(join(base, "flow.js"))) { problems.push(`${shot.id}: no flow at ${shot.flow}`); continue; }
+    if (!existsSync(report) || !JSON.parse(readFileSync(report, "utf8")).ok) { problems.push(`${shot.id}: the flow has no passing check; run flow.mjs check on ${shot.flow}`); continue; }
+    const checked = statSync(report).mtimeMs;
+    const changed = readdirSync(base).filter((f) => statSync(join(base, f)).isFile() && statSync(join(base, f)).mtimeMs > checked);
+    if (changed.length) { problems.push(`${shot.id}: ${changed.join(", ")} changed after the flow was checked; check and render it again`); continue; }
+    for (const name of ["poster.png", ...(loop ? ["flow.mp4"] : [])]) {
+      if (!existsSync(join(out, name)) || statSync(join(out, name)).mtimeMs < checked) problems.push(`${shot.id}: ${name} is missing or older than the check; run flow.mjs render on ${shot.flow}`);
+    }
+  }
+  return problems;
+}
+
 export function checkRun(dir) {
   let caseData, board, manifest;
   try {
@@ -172,7 +190,7 @@ export function checkRun(dir) {
     const size = imageSize(readFileSync(path));
     if (!size) { g1.push(`${shot.id}: unreadable image ${file}`); continue; }
     const mobile = shot.viewport === "mobile";
-    const need = mobile ? MOBILE_WIDTH * MOBILE_SCALE : DISPLAY_WIDTH * MIN_SCALE;
+    const need = shot.flow ? FLOW_WIDTH : mobile ? MOBILE_WIDTH * MOBILE_SCALE : DISPLAY_WIDTH * MIN_SCALE;
     if (size.width < need) g1.push(`${shot.id}: ${size.width}px wide, needs ${need}px`);
     ratios.push([shot.id, size.width / size.height, mobile]);
     const declared = shot.parts ?? [];
@@ -240,7 +258,7 @@ export function checkRun(dir) {
     g8 = [`cannot read features.md: ${err.message}`];
   }
 
-  return [gate("G1", g1), gate("G2", g2), gate("G3", g3), gate("G4", g4), gate("G8", g8), gate("G9", evidence(dir, board)), gate("G11", appeal(dir, shots)), gate("G12", copyReview(dir))];
+  return [gate("G1", g1), gate("G2", g2), gate("G3", g3), gate("G4", g4), gate("G8", g8), gate("G9", evidence(dir, board)), gate("G10", drawnFlows(dir, board)), gate("G11", appeal(dir, shots)), gate("G12", copyReview(dir))];
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {

@@ -1,5 +1,6 @@
 export const DISPLAY_WIDTH = 1200;
 export const MIN_SCALE = 2;
+export const FLOW_WIDTH = 1920;
 export const MOBILE_WIDTH = 390;
 export const MOBILE_SCALE = 3;
 export const MAX_ANNOTATIONS = 2;

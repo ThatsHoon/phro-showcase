@@ -1,7 +1,7 @@
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
-import { mkdtempSync, writeFileSync, readFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, writeFileSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { captureRun, findBrowser } from "../scripts/capture.mjs";
@@ -96,4 +96,16 @@ test("a shot can also capture parts of the screen as separate images", { skip: !
   const missing = run([{ id: "02-none", url: `${base}/calc`, parts: [{ id: "x", crop: "#nope" }] }]);
   const failed = await captureRun(missing);
   assert.match(failed.failed[0].reason, /no part element #nope/);
+});
+
+test("a flow shot takes the flow's rendered poster as its image, with no browser", async () => {
+  const dir = run([{ id: "01-flow", flow: "flows/01-flow" }]);
+  const missing = await captureRun(dir);
+  assert.match(missing.failed[0].reason, /no poster in flows\/01-flow\/out; render the flow first/);
+  mkdirSync(join(dir, "flows", "01-flow", "out"), { recursive: true });
+  writeFileSync(join(dir, "flows", "01-flow", "out", "poster.png"), "poster");
+  const result = await captureRun(dir);
+  assert.deepEqual(result.ok, ["01-flow"]);
+  assert.equal(readFileSync(join(dir, "shots", "01-flow.png"), "utf8"), "poster");
+  assert.equal(JSON.parse(readFileSync(join(dir, "manifest.json"), "utf8")).shots[0].image, "flows/01-flow/out/poster.png");
 });

@@ -1,5 +1,5 @@
 import { copyOf } from "../scripts/copy.mjs";
-import { mkdtempSync, mkdirSync, writeFileSync } from "node:fs";
+import { mkdtempSync, mkdirSync, utimesSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
@@ -97,4 +97,15 @@ export function withFeatures(spec) {
   done.features = ["B-01"];
   spec.storyboard.skip = [{ ids: ["B-02"], reason: "파일 다운로드라 화면에 남는 장면이 없음" }];
   return spec;
+}
+
+export function addFlow(dir, id, { checked = true, video = true } = {}) {
+  const base = join(dir, "flows", id), out = join(base, "out");
+  mkdirSync(out, { recursive: true });
+  const put = (file, body, seconds) => { writeFileSync(file, body); utimesSync(file, seconds, seconds); };
+  put(join(base, "flow.js"), "flow", 1000);
+  if (checked) put(join(out, "check.json"), JSON.stringify({ ok: true }), 2000);
+  put(join(out, "poster.png"), pngHeader(1920, 1080), 3000);
+  if (video) put(join(out, "flow.mp4"), "mp4", 3000);
+  return base;
 }

@@ -23,6 +23,8 @@ export function copyOf(dir) {
     add(`${shot.id}.claim`, shot.claim);
     (shot.annotations ?? []).forEach((a, i) => add(`${shot.id}.label.${i}`, a.label));
     (shot.parts ?? []).forEach((p) => add(`${shot.id}.part.${p.id}`, p.label));
+    const drawn = shot.flow ? join(dir, shot.flow, "out", "texts.json") : null;
+    if (drawn && existsSync(drawn)) JSON.parse(readFileSync(drawn, "utf8")).filter((t) => /\p{Script=Hangul}/u.test(t)).forEach((t, i) => add(`${shot.id}.flow.${i}`, t));
   }
   const hash = createHash("sha256").update(items.map((i) => `${i.key}\t${i.text}`).join("\n")).digest("hex").slice(0, 16);
   return { items, hash };

@@ -70,43 +70,6 @@ export function themeOf(style) {
   };
 }
 
-const stated = (text) => String(text ?? "").toLowerCase().replace(/\b(no|without|never)\b[^,;.]*/g, "");
-const first = (text, table, fallback) => (table.find(([, re]) => re.test(text)) ?? [fallback])[0];
-
-const TEXTURES = [
-  ["scanlines", /scanline|crt|phosphor|raster lines|interlace/],
-  ["halftone", /halftone|ben-day|dot screen|newsprint/],
-  ["grid", /drafting grid|graph paper|blueprint|grid pattern|grid lines/],
-  ["paper", /paper|tooth|fibre|fiber|parchment|canvas|cardboard|mottl|riso/],
-  ["grain", /grain|noise|speckle|dust/],
-  ["glow", /glow|bloom|neon|haze/],
-];
-const MOTIONS = [
-  ["twos", /on twos|12 times a second|12 fps|stop-motion|stop motion|stepped|replaced \d+ times/],
-  ["spring", /overshoot|spring|bounce|squash|elastic/],
-  ["cut", /hard cut|cuts|slam|snap|stamp|stopping dead/],
-  ["glide", /smooth|glide|drift|slow|float|ease/],
-];
-
-export const textureOf = (style) => first(stated(style.texture), TEXTURES, "flat");
-export const motionOf = (style) => first(stated(style.motion), MOTIONS, "ease");
-
-const noise = (freq, alpha) => `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='${freq}' numOctaves='2' seed='7' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 ${alpha} 0'/></filter><rect width='240' height='240' filter='url(%23n)'/></svg>`).replace(/%2523/g, "%23")}")`;
-
-const OVERLAYS = {
-  flat: null,
-  grain: `background-image: ${noise(0.9, 0.55)}; mix-blend-mode: overlay; opacity: .5;`,
-  paper: `background-image: ${noise(0.035, 0.5)}, ${noise(0.8, 0.4)}; mix-blend-mode: soft-light; opacity: .7;`,
-  halftone: `background-image: radial-gradient(circle at 50% 50%, color-mix(in oklab, var(--ink) 34%, transparent) 0 1.1px, transparent 1.6px); background-size: 7px 7px; opacity: .35;`,
-  scanlines: `background-image: repeating-linear-gradient(to bottom, rgba(0,0,0,.28) 0 1px, transparent 1px 3px), radial-gradient(120% 90% at 50% 50%, transparent 60%, rgba(0,0,0,.45)); `,
-  grid: `background-image: linear-gradient(color-mix(in oklab, var(--ink) 9%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in oklab, var(--ink) 9%, transparent) 1px, transparent 1px); background-size: 36px 36px;`,
-  glow: `background-image: radial-gradient(70% 60% at 50% 42%, color-mix(in oklab, var(--accent) 16%, transparent), transparent 70%); mix-blend-mode: screen;`,
-};
-
-export function textureCss(texture) {
-  const body = OVERLAYS[texture];
-  return body ? `.stage::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 50; ${body} }\n` : "";
-}
 
 export function rankStyles(styles, brief) {
   const have = (brief.materials ?? []).map((m) => m.toLowerCase());
@@ -209,17 +172,12 @@ export function applyStyle(run, slug, { index = loadIndex(), library = LIBRARY }
   const style = index.styles.find((s) => s.slug === slug);
   if (!style) throw new Error(`no style ${slug} in the index`);
   const theme = themeOf(style);
-  const vars = Object.entries(theme).filter(([k]) => k !== "ground" && k !== "approx").map(([k, v]) => `  --${k}: ${v};`).join("\n");
-  mkdirSync(join(run, "scenes"), { recursive: true });
-  const texture = textureOf(style);
-  const motion = motionOf(style);
-  writeFileSync(join(run, "scenes", "theme.css"), `:root, html[data-theme="dark"], html[data-theme="light"] {\n${vars}\n  --motion: ${motion};\n}\n${textureCss(texture)}`);
   const doc = join(library, slug, "STYLE.md");
   if (existsSync(doc)) {
     mkdirSync(join(run, "styles"), { recursive: true });
     copyFileSync(doc, join(run, "styles", "STYLE.md"));
   }
-  writeFileSync(join(run, "style.json"), JSON.stringify({ slug, name: style.name, source: style.path, texture, motion, theme }, null, 2));
+  writeFileSync(join(run, "style.json"), JSON.stringify({ slug, name: style.name, source: style.path, theme }, null, 2));
   return theme;
 }
 

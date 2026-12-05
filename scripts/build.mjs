@@ -1,4 +1,4 @@
-import { existsSync, readFileSync, readdirSync, statSync, writeFileSync, mkdirSync, copyFileSync } from "node:fs";
+import { rmSync, existsSync, readFileSync, writeFileSync, mkdirSync, copyFileSync } from "node:fs";
 import { join, resolve, basename } from "node:path";
 import { pathToFileURL } from "node:url";
 import { checkRun, imageSize } from "./check.mjs";
@@ -35,7 +35,7 @@ function frame(shot, img, { eager = false, floats = false } = {}) {
       <figure class="frame${mobile ? " phone" : ""}" data-theme-shot="${esc(shot.theme ?? "light")}">${mobile ? "" : `
         <div class="chrome" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="addr">${esc(shot.label ?? address(shot.url))}</span></div>`}
         <div class="screen">
-          <img src="shots/${esc(img.name)}" alt="${esc(shot.claim)}" width="${img.width}" height="${img.height}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">${!shot.scene || shot.play === "still" ? "" : shot.play === "gif" ? `<img class="scene-gif" src="scenes/out/${esc(basename(shot.scene, ".html"))}.gif" alt="" loading="lazy" decoding="async">` : `<iframe class="scene" data-scene="${esc(shot.scene)}" title="${esc(shot.claim)}" tabindex="-1" aria-hidden="true"></iframe>`}${notes}
+          <img src="shots/${esc(img.name)}" alt="${esc(shot.claim)}" width="${img.width}" height="${img.height}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">${shot.flow && (shot.play ?? "loop") === "loop" ? `<video class="flow" src="flows/${esc(shot.id)}.mp4" poster="shots/${esc(img.name)}" autoplay loop muted playsinline preload="metadata" aria-hidden="true"></video>` : ""}${notes}
         </div>${labels}
       </figure>`;
 }
@@ -187,9 +187,7 @@ h2 { font-size: clamp(28px, 3.6vw, 46px); letter-spacing: -.035em; line-height: 
 .part-label { position: absolute; left: -6px; top: -10px; font-size: 12px; font-weight: 700; line-height: 1; padding: 6px 9px; border-radius: 99px; background: var(--accent); color: var(--on-accent, #fff); }
 .screen { position: relative; line-height: 0; }
 .screen img { width: 100%; height: auto; display: block; }
-.screen iframe.scene { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; opacity: 0; transition: opacity .4s var(--ease-out); pointer-events: none; }
-.screen iframe.scene.is-on { opacity: 1; }
-.screen img.scene-gif { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.screen video.flow { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .note-box { position: absolute; border: 2px solid var(--accent); border-radius: 8px; box-shadow: 0 0 0 4px color-mix(in oklab, var(--accent) 18%, transparent); pointer-events: none; }
 .note-label { position: absolute; left: -2px; bottom: calc(100% + 8px); line-height: 1; white-space: nowrap; font-size: 12px; font-weight: 600; color: var(--on-accent, #fff); background: var(--accent); padding: 6px 9px; border-radius: 6px; }
 
@@ -248,7 +246,7 @@ footer { margin-top: clamp(64px, 10vh, 110px); border-top: 1px solid var(--panel
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .step, .card, .cell, .hero-stage .frame { animation: none !important; transition: none !important; }
-  .screen iframe.scene, .screen img.scene-gif { display: none; }
+  .screen video.flow { display: none; }
 }
 </style>
 </head>
@@ -312,30 +310,12 @@ footer { margin-top: clamp(64px, 10vh, 110px); border-top: 1px solid var(--panel
     <p class="tagline">${esc(caseData.tagline)}</p>
     <p class="cta"><a class="btn primary" href="${esc(caseData.url)}" rel="noopener">열어 보기 ↗</a></p>
     <footer>
-      <span>${shots.every((s) => s.scene) ? "장면 제작" : "화면 캡처"} ${esc(capturedAt)}${caseData.credit ? ` · ${esc(caseData.credit)}` : ""}</span>
+      <span>${shots.every((s) => s.flow) ? "장면 제작" : "화면 캡처"} ${esc(capturedAt)}${caseData.credit ? ` · ${esc(caseData.credit)}` : ""}</span>
       <a href="${esc(caseData.url)}" rel="noopener">${esc(site)} ↗</a>
     </footer>
   </div>
 </section>
 <script>
-(function () {
-  var scenes = Array.prototype.slice.call(document.querySelectorAll("iframe.scene"));
-  var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (still || !scenes.length || !("IntersectionObserver" in window)) return;
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) {
-      var f = e.target;
-      if (e.isIntersecting && !f.getAttribute("src")) {
-        f.onload = function () { f.classList.add("is-on"); };
-        f.src = f.dataset.scene + "?embed=1&theme=" + document.documentElement.dataset.theme;
-      } else if (!e.isIntersecting && f.getAttribute("src")) {
-        f.classList.remove("is-on");
-        f.removeAttribute("src");
-      }
-    });
-  }, { threshold: 0.25 });
-  scenes.forEach(function (f) { io.observe(f); });
-})();
 (function () {
   var stage = document.querySelector(".hero-stage.tilt");
   if (!stage || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -363,6 +343,7 @@ export function buildRun(dir) {
   const board = JSON.parse(readFileSync(join(dir, "storyboard.json"), "utf8"));
   const manifest = JSON.parse(readFileSync(join(dir, "manifest.json"), "utf8"));
   const site = join(dir, "site");
+  rmSync(site, { recursive: true, force: true });
   mkdirSync(join(site, "shots"), { recursive: true });
 
   const images = new Map();
@@ -382,20 +363,11 @@ export function buildRun(dir) {
     });
     images.set(entry.id, { name, width: Math.round(size.width / scale), height: Math.round(size.height / scale), parts });
   }
-  const scenes = join(dir, "scenes");
-  for (const shot of board.shots.filter((s) => s.scene)) {
-    if (!["live", "gif", "still"].includes(shot.play ?? "live")) throw new Error(`${shot.id}: play is "${shot.play}", use still, gif or live`);
-    if (shot.play !== "gif") continue;
-    const gif = join(scenes, "out", `${basename(shot.scene, ".html")}.gif`);
-    if (!existsSync(gif)) throw new Error(`${shot.id}: no ${basename(gif)}; run scene.mjs gif <run> ${basename(shot.scene, ".html")}`);
-    mkdirSync(join(site, "scenes", "out"), { recursive: true });
-    copyFileSync(gif, join(site, "scenes", "out", basename(gif)));
-  }
-  if (board.shots.some((s) => s.scene && (s.play ?? "live") === "live") && existsSync(scenes)) {
-    mkdirSync(join(site, "scenes"), { recursive: true });
-    for (const name of readdirSync(scenes)) {
-      if (statSync(join(scenes, name)).isFile()) copyFileSync(join(scenes, name), join(site, "scenes", name));
-    }
+  for (const shot of board.shots.filter((s) => s.flow && (s.play ?? "loop") === "loop")) {
+    const video = join(dir, shot.flow, "out", "flow.mp4");
+    if (!existsSync(video)) throw new Error(`${shot.id}: no flow.mp4 in ${shot.flow}/out; render the flow first`);
+    mkdirSync(join(site, "flows"), { recursive: true });
+    copyFileSync(video, join(site, "flows", `${shot.id}.mp4`));
   }
   const capturedAt = (manifest.shots.map((s) => s.captured_at).sort().at(-1) ?? "").slice(0, 10);
   const out = join(site, "index.html");

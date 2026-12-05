@@ -337,19 +337,18 @@ export async function captureRun(dir, { only = null } = {}) {
     return result;
   }
   mkdirSync(join(dir, "shots"), { recursive: true });
-  const stylePath = join(dir, "style.json");
-  const ground = existsSync(stylePath) ? JSON.parse(readFileSync(stylePath, "utf8")).theme?.ground ?? "light" : "light";
   let browser = null;
   let sessionId = null;
   try {
     for (const shot of shots) {
       const file = `shots/${shot.id}.png`;
       try {
-        if (shot.image) {
-          const source = join(dir, shot.image);
-          if (!existsSync(source)) throw new Error(`no image file ${shot.image}`);
+        const image = shot.flow ? `${shot.flow}/out/poster.png` : shot.image;
+        if (image) {
+          const source = join(dir, image);
+          if (!existsSync(source)) throw new Error(shot.flow ? `no poster in ${shot.flow}/out; render the flow first` : `no image file ${image}`);
           copyFileSync(source, join(dir, file));
-          entries.set(shot.id, { id: shot.id, file, image: shot.image, captured_at: new Date().toISOString() });
+          entries.set(shot.id, { id: shot.id, file, image, captured_at: new Date().toISOString() });
           result.ok.push(shot.id);
           continue;
         }
@@ -359,16 +358,10 @@ export async function captureRun(dir, { only = null } = {}) {
           browser = await launch(browserPath);
           sessionId = await openTab(browser.cdp);
         }
-        let target = shot;
-        if (shot.scene) {
-          const page = join(dir, shot.scene);
-          if (!existsSync(page)) throw new Error(`no scene file ${shot.scene}`);
-          target = { ...shot, url: `${pathToFileURL(page).href}?t=${shot.at ?? "poster"}&theme=${shot.theme ?? ground}`, ready: "html[data-ready]" };
-        }
-        const shotResult = await shoot(browser.cdp, sessionId, target, board);
+        const shotResult = await shoot(browser.cdp, sessionId, shot, board);
         writeFileSync(join(dir, file), Buffer.from(shotResult.data, "base64"));
         entries.set(shot.id, {
-          id: shot.id, file, ...(shot.scene ? { scene: shot.scene, at: shot.at ?? "poster" } : { url: shot.url, final_url: shotResult.finalUrl }),
+          id: shot.id, file, url: shot.url, final_url: shotResult.finalUrl,
           theme: shot.theme ?? "light", captured_at: new Date().toISOString(), ready_ms: shotResult.readyMs, text_sample: shotResult.text,
           ...(shotResult.parts.length ? { parts: shotResult.parts.map((p) => {
             const partFile = `shots/${shot.id}--${p.id}.png`;
