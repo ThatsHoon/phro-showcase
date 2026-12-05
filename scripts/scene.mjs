@@ -1,0 +1,161 @@
+import { copyFileSync, existsSync, mkdirSync, readdirSync, writeFileSync } from "node:fs";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { evaluate, findBrowser, launch, openTab } from "./capture.mjs";
+import { contactScript } from "./explore.mjs";
+
+const KIT = join(dirname(fileURLToPath(import.meta.url)), "..", "assets", "scene");
+const MAX_DURATION = 60;
+
+export function initScenes(run) {
+  const dir = join(run, "scenes");
+  mkdirSync(dir, { recursive: true });
+  for (const name of ["kit.js", "kit.css"]) copyFileSync(join(KIT, name), join(dir, name));
+  if (!existsSync(join(dir, "theme.css"))) writeFileSync(join(dir, "theme.css"), "");
+  return dir;
+}
+
+function sceneIds(run) {
+  const dir = join(run, "scenes");
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir).filter((f) => f.endsWith(".html")).map((f) => f.slice(0, -5)).sort();
+}
+
+function readScript() {
+  return ({ step }) => {
+    const need = (text) => {
+      let cjk = 0, other = 0;
+      for (const ch of text) {
+        if (/\s/.test(ch)) continue;
+        if (/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/u.test(ch)) cjk++; else other++;
+      }
+      return Math.max(1.5, cjk / 4.5 + other / 15 + 1.5);
+    };
+    const seen = new Map();
+    for (let t = 0; t <= window.DUR + 1e-9; t += step) {
+      const visible = new Set();
+      for (const b of window.TEXTS(t)) {
+        const key = `${b.id}\u0000${b.text}`;
+        visible.add(key);
+        const s = seen.get(key) ?? { id: b.id, text: b.text, t0: t, run: 0, done: false, inside: b.x0 >= 0 && b.y0 >= 0 && b.x1 <= 1440.5 && b.y1 <= 900.5 };
+        if (!s.done) s.run = Math.min(t + step, window.DUR) - s.t0;
+        seen.set(key, s);
+      }
+      for (const [key, s] of seen) if (!visible.has(key)) s.done = true;
+    }
+    return [...seen.values()].map((s) => ({ ...s, need: need(s.text) }));
+  };
+}
+
+async function openScene(cdp, tab, run, id, t) {
+  const url = `${pathToFileURL(join(run, "scenes", `${id}.html`)).href}?t=${t}`;
+  const loaded = cdp.once("Page.loadEventFired", tab, 20000);
+  await cdp.send("Page.navigate", { url }, tab);
+  await loaded;
+  const ready = await evaluate(cdp, tab, async () => {
+    for (let i = 0; i < 100 && !window.READY; i++) await new Promise((r) => setTimeout(r, 100));
+    return { ready: window.READY === true, dur: window.DUR, render: typeof window.render, texts: typeof window.TEXTS };
+  }, null);
+  return ready;
+}
+
+async function frame(cdp, tab, t, format = "png") {
+  await evaluate(cdp, tab, async (time) => {
+    const paint = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    const root = document.documentElement;
+    root.style.display = "none";
+    await paint();
+    window.render(time);
+    root.style.display = "";
+    await paint();
+    return true;
+  }, t);
+  const { data } = await cdp.send("Page.captureScreenshot", format === "png" ? { format } : { format, quality: 70 }, tab);
+  return data;
+}
+
+async function withBrowser(fn) {
+  const browserPath = findBrowser();
+  if (!browserPath) throw new Error("no Chrome or Edge found; set SHOWCASE_BROWSER");
+  const { cdp, close } = await launch(browserPath);
+  try {
+    const tab = await openTab(cdp, 1);
+    const errors = [];
+    cdp.ws.addEventListener("message", (event) => {
+      const msg = JSON.parse(event.data);
+      if (msg.sessionId === tab && msg.method === "Runtime.exceptionThrown") errors.push(msg.params.exceptionDetails.exception?.description?.split("\n")[0] ?? msg.params.exceptionDetails.text);
+    });
+    await cdp.send("Runtime.enable", {}, tab);
+    return await fn(cdp, tab, errors);
+  } finally {
+    await close();
+  }
+}
+
+export async function checkScenes(run, only = null) {
+  const ids = sceneIds(run).filter((id) => !only || only.includes(id));
+  const problems = [];
+  if (ids.length === 0) problems.push("no scenes in scenes/");
+  else await withBrowser(async (cdp, tab, errors) => {
+    for (const id of ids) {
+      errors.length = 0;
+      const state = await openScene(cdp, tab, run, id, 0);
+      for (const e of errors) problems.push(`${id}: script error ${e}`);
+      if (!state.ready || state.render !== "function" || state.texts !== "function") { problems.push(`${id}: page never set READY with render(t) and TEXTS(t); define it with Scene.define`); continue; }
+      if (!(state.dur > 0 && state.dur <= MAX_DURATION)) { problems.push(`${id}: duration ${state.dur} is not between 0 and ${MAX_DURATION} s`); continue; }
+      for (const at of [0.37, 0.71]) {
+        const first = await frame(cdp, tab, state.dur * at);
+        await frame(cdp, tab, state.dur * 0.05);
+        const again = await frame(cdp, tab, state.dur * at);
+        if (first !== again) problems.push(`${id}: t=${(state.dur * at).toFixed(2)}s does not draw the same frame twice; render(t) must depend on t alone`);
+      }
+      const texts = await evaluate(cdp, tab, readScript(), { step: 0.1 });
+      if (texts.length === 0) problems.push(`${id}: no text marked data-read, so reading time was not checked`);
+      for (const s of texts) {
+        if (!s.inside) problems.push(`${id}: text "${s.id}" runs outside the 1440x900 frame`);
+        else if (s.run < s.need - 0.05) problems.push(`${id}: text "${s.id}" stays ${s.run.toFixed(1)}s, needs ${s.need.toFixed(1)}s to read`);
+      }
+    }
+  });
+  return { gate: "G10", ok: problems.length === 0, problems };
+}
+
+export async function sheetScene(run, id, count = 12) {
+  const out = join(run, "scenes", "review");
+  mkdirSync(out, { recursive: true });
+  const file = join(out, `${id}.jpg`);
+  await withBrowser(async (cdp, tab) => {
+    const state = await openScene(cdp, tab, run, id, 0);
+    if (!state.ready) throw new Error(`${id}: scene never became READY`);
+    const thumbs = [];
+    for (let i = 0; i < count; i++) {
+      const t = (state.dur * i) / (count - 1);
+      thumbs.push({ label: `${t.toFixed(1)}s`, jpg: await frame(cdp, tab, t, "jpeg") });
+    }
+    await cdp.send("Page.navigate", { url: "about:blank" }, tab);
+    const size = await evaluate(cdp, tab, contactScript(), thumbs);
+    const { data } = await cdp.send("Page.captureScreenshot", {
+      format: "jpeg", quality: 75, captureBeyondViewport: true, clip: { x: 0, y: 0, width: size.width, height: size.height, scale: 1 },
+    }, tab);
+    writeFileSync(file, Buffer.from(data, "base64"));
+  });
+  return file;
+}
+
+if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
+  const [mode, runArg, id, count] = process.argv.slice(2);
+  const run = runArg && resolve(runArg);
+  const fail = (err) => { console.error(err.message); process.exitCode = 1; };
+  if (mode === "init" && run) console.log(initScenes(run));
+  else if (mode === "check" && run) {
+    checkScenes(run, id ? id.split(",") : null).then((r) => {
+      console.log(`${r.gate}\t${r.ok ? "OK" : "FAIL"}`);
+      for (const p of r.problems) console.log(`\t${p}`);
+      process.exitCode = r.ok ? 0 : 1;
+    }, fail);
+  } else if (mode === "sheet" && run && id) sheetScene(run, id, Number(count ?? 12)).then((f) => console.log(f), fail);
+  else {
+    console.error("usage: scene.mjs init <run>\n       scene.mjs check <run> [id,id]\n       scene.mjs sheet <run> <id> [frames]");
+    process.exitCode = 2;
+  }
+}

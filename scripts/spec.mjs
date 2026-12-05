@@ -1,0 +1,11 @@
+export const DISPLAY_WIDTH = 1200;
+export const MIN_SCALE = 2;
+export const MOBILE_WIDTH = 390;
+export const MOBILE_SCALE = 3;
+export const MAX_ANNOTATIONS = 2;
+export const MAX_CAPTION_CHARS = 30;
+export const MIN_WORKFLOW_SHOTS = 3;
+export const PASSING_GRADES = ["Great", "Usable"];
+export const STRONG_VISUALS = ["board", "card-grid", "chart", "map", "diagram", "illustration", "media", "code", "canvas", "comparison", "flashcard"];
+export const JOINERS = [/\s및\s/, /\s그리고\s/, /\sand\s/i, /\s&\s/];
+export const PLACEHOLDERS = [/lorem/i, /ipsum/i, /placeholder/i, /\btodo\b/i, /\bfoo\b/i, /\btest\s*user\b/i, /test company/i, /asdf/i];

@@ -1,0 +1,2899 @@
+{
+ "source": "https://github.com/lemomo-ai/lemo-opuscar",
+ "count": 99,
+ "categories": [
+  "Edit & Documentary",
+  "Painting & Illustration",
+  "Sketch & Board",
+  "Traditional Crafts",
+  "Print & Printmaking",
+  "Graphic & Type",
+  "Line Diagrams",
+  "Cartoons",
+  "Games",
+  "Film & Tape",
+  "Screens & Interfaces",
+  "Light & Lines",
+  "3D & Miniature",
+  "Instruments & Evidence",
+  "Data & Maps"
+ ],
+ "styles": [
+  {
+   "slug": "archive-lighttable",
+   "name": "Archive Light Table",
+   "category": "Instruments & Evidence",
+   "path": "styles/archive-lighttable/STYLE.md",
+   "summary": "Scans of real archive objects lie on a cool backlit table while a loupe lands on each one and brings it to life, with catalogue numbers and readings pinned on in one signal colour.",
+   "palette": [
+    "#F7F9FB",
+    "#15171A",
+    "#FF5A1F"
+   ],
+   "ground": "light",
+   "type": "monospace identifiers and readings, sans labels, serif titles",
+   "motion": "smooth glides across the table, loupe landings and pushes, held reading pauses",
+   "texture": "backlit glass negatives, translucent paper, loupe refraction, fine grain",
+   "energy": "calm",
+   "register": [
+    "documentary",
+    "editorial"
+   ],
+   "needs": [
+    "archive scans with catalogue records"
+   ],
+   "ui_fit": "low",
+   "ui_fit_reason": "Built around scanned archive objects under a loupe, not screens.",
+   "demo": null
+  },
+  {
+   "slug": "art-deco",
+   "name": "Art Deco",
+   "category": "Graphic & Type",
+   "path": "styles/art-deco/STYLE.md",
+   "summary": "A moving 1930s poster of engraved gold lines and airbrushed hard-edged volumes on warm black, always organised around a centre axis and lit by bulbs switching on in sequence.",
+   "palette": [
+    "warm black",
+    "gold",
+    "ivory",
+    "one saturated accent",
+    "one jewel tone"
+   ],
+   "ground": "dark",
+   "type": "deco display titles on stepped gold bars, thin geometric sans for subtitles",
+   "motion": "symmetrical unfolding from the centre, mechanical easing, bulbs igniting on the beat",
+   "texture": "lacquer black, banded gold metal, airbrush gradients, light film grain",
+   "energy": "lively",
+   "register": [
+    "luxury",
+    "retro",
+    "cinematic"
+   ],
+   "needs": [],
+   "ui_fit": "low",
+   "ui_fit_reason": "Ornament and deco architecture are the picture; no screen surfaces.",
+   "demo": null
+  },
+  {
+   "slug": "ascii-crt",
+   "name": "CRT ASCII Terminal",
+   "category": "Film & Tape",
+   "path": "styles/ascii-crt/STYLE.md",
+   "summary": "A single monochrome CRT terminal where every picture, title and subtitle is built from real glyphs on a character grid glowing in amber or green phosphor.",
+   "palette": [
+    "amber phosphor",
+    "warm near-black glass",
+    "one soft second colour"
+   ],
+   "ground": "dark",
+   "type": "single monospace bitmap font, uppercase typed log lines",
+   "motion": "cell-by-cell typing and scrolling, zoom by changing grid size, CRT power states",
+   "texture": "phosphor glow, scanlines, curved glass, afterglow",
+   "energy": "calm",
+   "register": [
+    "retro",
+    "technical",
+    "cinematic"
+   ],
+   "needs": [],
+   "ui_fit": "medium",
+   "ui_fit_reason": "Carries terminal text and logs well; screenshots must become glyph art.",
+   "demo": null
+  },
+  {
+   "slug": "assembly-line-diagram",
+   "name": "Assembly-Line Diagram",
+   "category": "Line Diagrams",
+   "path": "styles/assembly-line-diagram/STYLE.md",
+   "summary": "A process shown as a flat cut-away factory inside a silhouette, with numbered station rooms, tiny faceless workers and colour-coded pipes that the camera follows along with one piece of cargo.",
+   "palette": [
+    "#F2ECE0",
+    "#1D2030",
+    "#24345A",
+    "#E04A2F",
+    "#F3B23A",
+    "#2E8D87"
+   ],
+   "ground": "mixed",
+   "type": "condensed industrial display for plaques, grotesque for labels, CJK sans",
+   "motion": "continuous belt travel, stations start on arrival, signs drop and bounce, pans in a flat plane",
+   "texture": "flat vector with ink outlines, slight print misregistration, faint paper grain, flat offset shadows",
+   "energy": "lively",
+   "register": [
+    "technical",
+    "playful",
+    "editorial"
+   ],
+   "needs": [],
+   "ui_fit": "low",
+   "ui_fit_reason": "Explains processes through machine metaphors; rejects slides and page layouts.",
+   "demo": null
+  },
+  {
+   "slug": "backrooms",
+   "name": "Liminal Found Footage",
+   "category": "Film & Tape",
+   "path": "styles/backrooms/STYLE.md",
+   "summary": "A continuous first-person 1990s camcorder tape walking through an empty, repeating fluorescent-lit interior where posted rules and failing camera machinery create dread.",
+   "palette": [
+    "#d5bd66",
+    "#4d3d26",
+    "#8c763c",
+    "#9fc7c0",
+    "#b9c49a",
+    "one saturated signal colour"
+   ],
+   "ground": "mixed",
+   "type": "monospace closed captions on black boxes, bitmap camcorder OSD, laser-printed notices",
+   "motion": "one handheld take with gait and breathing, focus hunting, tape tears as cuts",
+   "texture": "low-res 3D, VHS tape noise and chroma smear, fog, fluorescent flatness",
+   "energy": "calm",
+   "register": [
+    "cinematic",
+    "retro",
+    "documentary"
+   ],
+   "needs": [],
+   "ui_fit": "low",
+   "ui_fit_reason": "Shows empty 3D interiors through VHS damage; no place for clean UI.",
+   "demo": null
+  },
+  {
+   "slug": "bauhaus-shapes",
+   "name": "Bauhaus Shapes",
+   "category": "Graphic & Type",
+   "path": "styles/bauhaus-shapes/STYLE.md",
+   "summary": "An explainer made only of flat circles, squares, triangles and lines in opaque colour on light matte paper, where each shape's area is a quantity and a construction grid lays out every scene.",
+   "palette": [
+    "#F8F7F3",
+    "#0E9F7A",
+    "#2138C8",
+    "#F4E04D",
+    "#D5DCEE",
+    "#161C3A"
+   ],
+   "ground": "light",
+   "type": "geometric sans, heavy tight-tracked key numbers, light wide-tracked companion lines",
+   "motion": "true rolling, firm eased landings with small overshoot, grid lines drawing and retracting",
+   "texture": "flat hard-edged fills, fine paper tooth, light grain",
+   "energy": "measured",
+   "register": [
+    "editorial",
+    "technical"
+   ],
+   "needs": [],
+   "ui_fit": "low",
+   "ui_fit_reason": "File says concrete objects such as screens turn to mush.",
+   "demo": null
+  },
+  {
+   "slug": "blueprint",
+   "name": "Blueprint",
+   "category": "Line Diagrams",
+   "path": "styles/blueprint/STYLE.md",
+   "summary": "White technical line drawings that draft themselves on an uneven Prussian-blue cyanotype sheet, with moving dimensions, part balloons, a title block and one red stamp.",
+   "palette": [
+    "#18336B",
+    "#2A58A6",
+    "#E7F0F9",
+    "#0D1116",
+    "one stamp ink colour"
+   ],
+   "ground": "dark",
+   "type": "hand lettering for notes, technical sans in the title block, script signature",
+   "motion": "lines drawn on in drafting order, exploded views on the beat, mechanisms stepping like an escapement",
+   "texture": "procedural cyanotype paper, fold creases, soft white line work, hatching",
+   "energy": "measured",
+   "register": [
+    "technical",
+    "handmade",
+    "retro"
+   ],
+   "needs": [],
+   "ui_fit": "low",
+   "ui_fit_reason": "Draws designed objects as 2D line work; no raster screens.",
+   "demo": null
+  },
+  {
+   "slug": "brick-toy",
+   "name": "Brick Toy",
+   "category": "3D & Miniature",
+   "path": "styles/brick-toy/STYLE.md",
+   "summary": "A stop-motion world of glossy interlocking plastic bricks on a real desk, shot like macro toy photography with shallow focus and characters moving in held poses.",
+   "palette": [
+    "#c91a09",
+    "#0055bf",
+    "#f2cd37",
+    "#237841",
+    "#f2f2ee",
+    "#1b2a34"
+   ],
+   "ground": "mixed",
+   "type": "rounded friendly sans on toy pills or printed tiles",
+   "motion": "characters and bricks stepped at 12 fps, smooth camera, bricks arcing in and snapping, rigid-body collapses",
+   "texture": "glossy ABS plastic with fingerprints, softbox highlights, depth of field, ambient occlusion",
+   "energy": "lively",
+   "register": [
+    "playful",
+    "handmade",
+    "cinematic"
+   ],
+   "needs": [],
+   "ui_fit": "low",
+   "ui_fit_reason": "Everything is built from 3D bricks; no flat screen content.",
+   "demo": null
+  },
+  {
+   "slug": "briefing-board",
+   "name": "Engineering Briefing Board",
+   "category": "Instruments & Evidence",
+   "path": "styles/briefing-board/STYLE.md",
+   "summary": "A filmed whiteboard wall where cut-out photographs of real things land with weight among magnets, tags and stamps while three-colour marker ink draws measurements and a verdict, ending on a pull-back to the whole wall.",
+   "palette": [
+    "enamel white",
+    "graphite",
+    "blue",
+    "red",
+    "warm grey"
+   ],
+   "ground": "light",
+   "type": "single-weight marker lettering, sturdy sans on printed tags, monospace credits",
+   "motion": "eased camera riding lines between facts, prints landing and settling, ink drawn at hand speed",
+   "texture": "whiteboard enamel with erased ghosts, cut-out photo prints with shadows, magnets, parallax",
+   "energy": "measured",
+   "register": [
+    "technical",
+    "documentary",
+    "corporate"
+   ],
+   "needs": [
+    "licensed photographs of the real subjects"
+   ],
+   "ui_fit": "medium",
+   "ui_fit_reason": "Pins photo prints and tags to a board; built for physical objects.",
+   "demo": null
+  },
+  {
+   "slug": "caption-news",
+   "name": "Caption News",
+   "category": "Edit & Documentary",
+   "path": "styles/caption-news/STYLE.md",
+   "summary": "Sound-off social news where huge captions slam in chunk by chunk over real footage, photos and highlighted source documents, with one yellow keyword block, rolling numbers and dark ledger-style data cards.",
+   "palette": [
+    "#F7F5EF",
+    "#FFC21A",
+    "#0E0E0C",
+    "#151512",
+    "#FF4A3D",
+    "#8D8B83"
+   ],
+   "ground": "dark",
+   "type": "very heavy sans captions set huge, tight grotesque numerals in fixed-width cells",
+   "motion": "hard cuts on a half-beat grid, caption chunks slamming with overshoot, rolling counters, highlighter sweeps",
+   "texture": "graded real footage, dark ruled ledger cards, scanned document pages, light grain",
+   "energy": "intense",
+   "register": [
+    "editorial",
+    "documentary"
+   ],
+   "needs": [
+    "real footage and photos",
+    "source documents (PDF pages)",
+    "official data"
+   ],
+   "ui_fit": "medium",
+   "ui_fit_reason": "Big captions over full-bleed real imagery and documents; made for news footage.",
+   "demo": null
+  },
+  {
+   "slug": "cel-anime-80s",
+   "name": "80s Cel Anime",
+   "category": "Cartoons",
+   "path": "styles/cel-anime-80s/STYLE.md",
+   "summary": "1980s OVA-style cel animation with flat hard-shaded characters over airbrushed painted backgrounds and backlit neon, played back as a videotape on a CRT.",
+   "palette": [
+    "indigo",
+    "violet",
+    "neon magenta",
+    "cyan",
+    "window gold"
+   ],
+   "ground": "mixed",
+   "type": "semi-condensed sans subtitles in cream-yellow with dark outline, chrome-gradient italic titles",
+   "motion": "characters on twos and threes, smooth camera, held drawings with light sweeps, impact frames",
+   "texture": "flat cels, airbrushed plates, bloom and halation, chroma bleed, scanlines",
+   "energy": "lively",
+   "register": [
+    "retro",
+    "cinematic"
+   ],
+   "needs": [],
+   "ui_fit": "low",
+   "ui_fit_reason": "Built for drawn characters in painted worlds, not interface content.",
+   "demo": null
+  },
+  {
+   "slug": "chalkboard",
+   "name": "Chalkboard",
+   "category": "Sketch & Board",
+   "path": "styles/chalkboard/STYLE.md",
+   "summary": "A clean deep-green classroom blackboard where chalk writes itself in true stroke order with no hand, teaching one idea by writing a claim, wiping it and rewriting it in place.",
+   "palette": [
+    "deep ink green",
+    "white chalk",
+    "orange accent chalk",
+    "pale yellow chalk",
+    "wood"
+   ],
+   "ground": "dark",
+   "type": "hand-authored chalk stroke characters, single-line handwriting for Latin, keywords only",
+   "motion": "strokes grow at handwriting speed, flat-on camera with eased pans, sliding panels, one wipe",
+   "texture": "matte slate grain, firm chalk deposit with powder at lift-off, wooden frame and tray",
+   "energy": "calm",
+   "register": [
+    "handmade",
+    "documentary"
+   ],
+   "needs": [],
+   "ui_fit": "low",
+   "ui_fit_reason": "Only chalk writing on slate; nothing typeset or pasted in.",
+   "demo": null
+  },
+  {
+   "slug": "circuit-board",
+   "name": "Circuit Board",
+   "category": "Light & Lines",
+   "path": "styles/circuit-board/STYLE.md",
+   "summary": "The subject redrawn as a top-down printed circuit board of green solder mask, copper traces, gold pads and white silkscreen, where whatever flows runs as amber or cyan light along the copper.",
+   "palette": [
+    "#05190F",
+    "#1C6A44",
+    "#4AA977",
+    "#D9B25B",
+    "#F2EEE1",
+    "amber light"
+   ],
+   "ground": "dark",
+   "type": "monoline stroke font routed at 0/45/90 degrees like traces, plotted stroke by stroke",
+   "motion": "camera riding light pulses, crash zooms onto pads, matched cuts across nested scales, 30 fps on ones",
+   "texture": "solder mask mottling, glass weave, gold sheen, additive glow, shallow depth of field",
+   "energy": "measured",
+   "register": [
+    "technical",
+    "futuristic",
+    "cinematic"
+   ],
+   "needs": [],
+   "ui_fit": "low",
+   "ui_fit_reason": "No photos or panels; everything must become copper and silkscreen.",
+   "demo": "styles/circuit-board/poster.jpg"
+  },
+  {
+   "slug": "city-symphony",
+   "name": "City Symphony",
+   "category": "Edit & Documentary",
+   "path": "styles/city-symphony/STYLE.md",
+   "summary": "A narrator-less city film cut to minimalist music, where frame-blended time-lapse turns traffic and crowds into rivers of light, cuts tighten with the score and everything ends on a hard cut to black.",
+   "palette": [
+    "#EDE8DF",
+    "#B0AAA0",
+    "#D9772F",
+    "#000000"
+   ],
+   "ground": "dark",
+   "type": "wide capitals for numbers and titles, light CJK sans, left-aligned with no boxes",
+   "motion": "speed ramps from slow motion to 75x, cuts on beats and subdivisions, growing split-screen grid",
+   "texture": "real footage with 35 mm print grade, bloom, clumped grain, gate weave, letterbox matte",
+   "energy": "intense",
+   "register": [
+    "cinematic",
+    "documentary"
+   ],
+   "needs": [
+    "time-lapse, aerial and slow-motion footage of a place",
+    "archive film and photographs",
+    "official statistics"
+   ],
+   "ui_fit": "low",
+   "ui_fit_reason": "Edit style for real footage of places with almost no text.",
+   "demo": null
+  },
+  {
+   "slug": "colored-pencil",
+   "name": "Colored-Pencil Science Illustration",
+   "category": "Painting & Illustration",
+   "path": "styles/colored-pencil/STYLE.md",
+   "summary": "A 3D cutaway landscape redrawn every frame as a colored-pencil science plate on toothed paper, with hatching layers arriving stroke by stroke and labels on cream paper tags.",
+   "palette": [
+    "#F8F4EA",
+    "#8DAA45",
+    "#B3D4E6",
+    "#66402A",
+    "#BD763B",
+    "#33241C"
+   ],
+   "ground": "light",
+   "type": "pencil-feel handwriting face, capitals on paper tags, titles written stroke by stroke",
+   "motion": "surfaces drawn in by sweeps, translating camera that sinks below ground, wobbling contour, movement on twos",
+   "texture": "paper tooth, four layers of pencil hatching, graphite contour",
+   "energy": "calm",
+   "register": [
+    "handmade",
+    "documentary",
+    "editorial"
+   ],
+   "needs": [],
+   "ui_fit": "low",
+   "ui_fit_reason": "Draws natural cross-sections in pencil; no screens or panels.",
+   "demo": null
+  },
+  {
+   "slug": "comic-history",
+   "name": "Comic History Cartoon",
+   "category": "Cartoons",
+   "path": "styles/comic-history/STYLE.md",
+   "summary": "Paper puppets with brass pins squabble over an engraved printed map laid out as a comic page, changing territory by cutting, slapping and tearing paper patches.",
+   "palette": [
+    "#F1E8D2",
+    "#2B2219",
+    "#6E93D6",
+    "#5D6672",
+    "#A6CCD3",
+    "#C8463A"
+   ],
+   "ground": "light",
+   "type": "engraved small-caps serif place names, lining-figure years, round heavy display in speech bubbles",
+   "motion": "puppets on twos with spring overshoot, camera slides and whips between panels, impact shakes",
+   "texture": "cut card with cream edges, engraved map print, paper grain, cast shadows",
+   "energy": "lively",
+   "register": [
+    "playful",
+    "handmade",
+    "editorial"
+   ],
+   "needs": [
+    "image generator for puppet part sheets",
+    "map border data"
+   ],
+   "ui_fit": "low",
+   "ui_fit_reason": "Built for personified countries on a paper map.",
+   "demo": null
+  },
+  {
+   "slug": "countdown",
+   "name": "Live Countdown Split-screen",
+   "category": "Edit & Documentary",
+   "path": "styles/countdown/STYLE.md",
+   "summary": "A real-time edit of one event with a known zero, in which a ticking clock leads while hard-edged cells of synced footage multiply toward zero and merge into one picture as the clock inverts.",
+   "palette": [
+    "#06080A",
+    "#0B0E11",
+    "#F2F5F7",
+    "#7C878D",
+    "#FF5B1F",
+    "#FF3B30"
+   ],
+   "ground": "dark",
+   "type": "condensed sans clock digits in fixed slots, monospace labels, word-by-word transcript",
+   "motion": "per-second clock ticks, cells re-laying out on spoken calls, wipes and hard cuts, 30 fps",
+   "texture": "graded real footage in bordered cells, document close-ups, light film grain",
+   "energy": "intense",
+   "register": [
+    "documentary",
+    "technical",
+    "cinematic"
+   ],
+   "needs": [
+    "multi-camera footage of one event",
+    "native event audio",
+    "official documents and timings"
+   ],
+   "ui_fit": "low",
+   "ui_fit_reason": "Needs synced live footage of an event; rejects slide-like cells.",
+   "demo": null
+  },
+  {
+   "slug": "crayon-book",
+   "name": "Crayon Picture Book",
+   "category": "Painting & Illustration",
+   "path": "styles/crayon-book/STYLE.md",
+   "summary": "A children's picture-book page drawn live in wax crayon on warm toothy paper, with boiling lines, colour spilling past outlines and one watercolour wash that the wax resists.",
+   "palette": [
+    "#f4efe3",
+    "dark indigo or brown outline",
+    "about a dozen crayon colours",
+    "one watercolour"
+   ],
+   "ground": "light",
+   "type": "handwriting face written letter by letter on bare paper, hand-lettered titles",
+   "motion": "drawings stepped at 12 fps with line boil, lines and hatching drawn on, pose substitution, smooth camera over the page",
+   "texture": "wax crayon on paper tooth, zig-zag hatching, watercolour wash with wax resist, emboss",
+   "energy": "calm",
+   "register": [
+    "handmade",
+    "playful"
+   ],
+   "needs": [],
+   "ui_fit": "low",
+   "ui_fit_reason": "A hand-drawn storybook page; no place for interface imagery.",
+   "demo": null
+  },
+  {
+   "slug": "crayon-world",
+   "name": "Crayon World 3D",
+   "category": "3D & Miniature",
+   "path": "styles/crayon-world/STYLE.md",
+   "summary": "A simple 3D world redrawn in child-like wax crayon twelve times a second on a fixed sheet of paper while a first-person camera flies or walks through it.",
+   "palette": [
+    "indigo outline",
+    "sky blue",
+    "grass green",
+    "lemon",
+    "brick",
+    "rose"
+   ],
+   "ground": "light",
+   "type": "handwriting face written onto blank paper, no boxes or plates",
+   "motion": "smooth spline camera with drawings replaced 12 times a second, two-pose actions, wind sway",
+   "texture": "crayon scribble hatching anchored to objects, paper tooth and emboss, no film grain",
+   "energy": "calm",
+   "register": [
+    "handmade",
+    "playful",
+    "cinematic"
+   ],
+   "needs": [],
+   "ui_fit": "low",
+   "ui_fit_reason": "First-person crayon world of places and figures, not screens.",
+   "demo": null
+  },
+  {
+   "slug": "dark-documentary",
+   "name": "Radar Sweep Documentary",
+   "category": "Instruments & Evidence",
+   "path": "styles/dark-documentary/STYLE.md",
+   "summary": "A black world revealed only where a plane of scan light passes, leaving cold blue contour lines, range rings and wireframe echoes, with facts shown as small instrument readings beside their objects.",
+   "palette": [
+    "#B3DBFF",
+    "#F2C48D",
+    "#FF8C78",
+    "#EEF2F6",
+    "#C4CED8",
+    "black"
+   ],
+   "ground": "dark",
+   "type": "thin humanist sans title, light monospace caps for readings, text written on by a scan bar",
+   "motion": "scan surging on the beat, smoothly decaying echoes, weighty machines, slow dollies and orbits",
+   "texture": "line contours and wireframe on near-black 3D, bloom, cold rim light, no moving grain",
+   "energy": "measured",
+   "register": [
+    "documentary",
+    "technical",
+    "cinematic",
+    "futuristic"
+   ],
+   "needs": [],
+   "ui_fit": "low",
+   "ui_fit_reason": "Shows scanned 3D terrain and machines; rejects panels and invented interfaces.",
+   "demo": null
+  },
+  {
+   "slug": "dark-keynote",
+   "name": "Dark Tech Keynote",
+   "category": "Screens & Interfaces",
+   "path": "styles/dark-keynote/STYLE.md",
+   "summary": "A software launch film on a near-black stage with a hairline grid and soft cool light, where original code-drawn interface elements snap to the grid on the beat and one brand accent marks what matters.",
+   "palette": [
+    "near-black",
+    "cool greys",
+    "#B7F34A",
+    "#8B7CFF",
+    "#FF7A1A",
+    "problem red"
+   ],
+   "ground": "dark",
+   "type": "neutral UI sans, tight-tracked giant numbers, monospace labels with wide tracking",
+   "motion": "snap-grid moves landing on beats with small overshoot, light-sweep reveals, UI expand and collapse transitions",
+   "texture": "raised dark surfaces with 1 px borders, soft glow and shadows, 2.5D depth blur, no grain",
+   "energy": "measured",
+   "register": [
+    "corporate",
+    "technical",
+    "futuristic"
+   ],
+   "needs": [],
+   "ui_fit": "high",
+   "ui_fit_reason": "Interface is the protagonist, though redrawn in code rather than real app chrome.",
+   "demo": null
+  },
+  {
+   "slug": "data-physical",
+   "name": "Data Physicalization",
+   "category": "Data & Maps",
+   "path": "styles/data-physical/STYLE.md",
+   "summary": "Real statistics built as exactly scaled stacks of countable physical pieces on a crafted base, shot like studio product photography with soft key light, long shadows and shallow focus.",
+   "palette": [
+    "#C4BEB4",
+    "#C8CCD1",
+    "#9FD3D6",
+    "#D2B07A",
+    "#1C1D20",
+    "#D4521C"
+   ],
+   "ground": "light",
+   "type": "light grotesk numerals, sans labels, monospace units and source lines, serif title",
+   "motion": "pieces placed one by one with weight, cascading stacks, camera always creeping, crane and pull-back",
+   "texture": "PBR metal, acrylic and wood, HDRI reflections, depth of field, light grain",
+   "energy": "measured",
+   "register": [
+    "editorial",
+    "luxury",
+    "corporate",
+    "documentary"
+   ],
+   "needs": [
+    "real published statistics with sources"
+   ],
+   "ui_fit": "low",
+   "ui_fit_reason": "The subject is data as physical objects; file excludes fake UI.",
+   "demo": null
+  },
+  {
+   "slug": "dataviz",
+   "name": "Data Storytelling",
+   "category": "Data & Maps",
+   "path": "styles/dataviz/STYLE.md",
+   "summary": "A real-data chart drawn mark by mark on cream paper by a red-blue pencil, with handwritten notes pinned to values and the chart's own growth and rescaling acting as camera and plot.",
+   "palette": [
+    "warm cream",
+    "dark warm ink",
+    "pale warm grey",
+    "red-blue diverging ramp",
+    "pencil blue",
+    "pencil red"
+   ],
+   "ground": "light",
+   "type": "text serif captions and headline, monospace ticks, pencil handwriting notes",
+   "motion": "marks landing on a musical grid, axes growing, ratcheted rescales, staggered morphs, one-take 2D camera",
+   "texture": "paper fibre and dot grid, graphite grain, a physical pencil with shadow",
+   "energy": "measured",
+   "register": [
+    "editorial",
+    "documentary",
+    "handmade"
+   ],
+   "needs": [
+    "real openly licensed dataset"
+   ],
+   "ui_fit": "low",
+   "ui_fit_reason": "The chart is the film; not a dashboard or slides.",
+   "demo": null
+  },
+  {
+   "slug": "desktop-flythrough",
+   "name": "Tabletop App Flythrough 桌面卡片穿梭",
+   "category": "Screens & Interfaces",
+   "path": "styles/desktop-flythrough/STYLE.md",
+   "summary": "App screens lie on a sunlit dotted desk mat as printed paper cards while small voxel pixel characters hop between them and one unbroken camera glides, whips and finally pulls back over the whole desk.",
+   "palette": [
+    "#e7e4f3",
+    "#fcfbff",
+    "#1d1a2e",
+    "#6b4ce6",
+    "#f39a5b",
+    "#5fb4e8"
+   ],
+   "ground": "light",
+   "type": "spaced-caps monospace labels, heavy sans pills and titles, keywords only on cards",
+   "motion": "one take at 30 fps, hops with squash and stretch on a 16th-note grid, banking whips, slams and pops",
+   "texture": "matte paper cards with printed interfaces, voxel toys, long soft sun shadows, depth of field, light oak",
+   "energy": "lively",
+   "register": [
+    "playful",
+    "corporate",
+    "technical"
+   ],
+   "needs": [
+    "pixel-art mascot design"
+   ],
+   "ui_fit": "high",
+   "ui_fit_reason": "App interfaces are printed on cards that act as the film's places.",
+   "demo": null
+  },
+  {
+   "slug": "double-exposure",
+   "name": "Double Exposure",
+   "category": "Film & Tape",
+   "path": "styles/double-exposure/STYLE.md",
+   "summary": "Monochrome animal silhouettes act as windows holding a second landscape photograph that drifts at a different speed from the outline, with warm lamp light as the only colour.",
+   "palette": [
+    "black-and-white greys",
+    "rgb(255,161,82)",
+    "rgb(255,219,158)",
+    "rgb(245,230,204)"
+   ],
+   "ground": "mixed",
+   "type": "quiet serif subtitles without boxes, titles that develop from blur",
+   "motion": "smooth parallax between outline and fill, bodies deforming with real locomotion, screen-blend dissolves",
+   "texture": "black-and-white photographs, soft rim and halo on silhouettes, fine grain, vignette",
+   "energy": "calm",
+   "register": [
+    "cinematic",
+    "editorial"
+   ],
+   "needs": [
+    "licence-clean landscape photographs",
+    "CC0 vector silhouettes"
+   ],
+   "ui_fit": "low",
+   "ui_fit_reason": "Pairs silhouettes with landscape photographs and uses very little type.",
+   "demo": null
+  },
+  {
+   "slug": "engraving",
+   "name": "Copperplate Engraving",
+   "category": "Print & Printmaking",
+   "path": "styles/engraving/STYLE.md",
+   "summary": "A copperplate print that engraves itself in swelling burin lines on cream laid paper, building tone purely from hatching and adding lettered roundels and optional hand-laid watercolour washes.",
+   "palette": [
+    "#f1e8d2",
+    "#1c1510",
+    "muted earth and mineral washes"
+   ],
+   "ground": "light",
+   "type": "engraved roman capitals with wide tracking, italics for names, script notes",
+   "motion": "lines cut in order at constant burin speed, loupe-like camera with log zooms, washes blooming from a point",
+   "texture": "laid paper with plate mark, swelling hatch lines, transparent hand colouring, polished copper",
+   "energy": "calm",
+   "register": [
+    "retro",
+    "handmade",
+    "editorial",
+    "documentary"
+   ],
+   "needs": [],
+   "ui_fit": "low",
+   "ui_fit_reason": "Renders figures as hatched engravings; nothing slides or fades like UI.",
+   "demo": null
+  },
+  {
+   "slug": "firefly-pointillism",
+   "name": "Firefly Pointillism",
+   "category": "Light & Lines",
+   "path": "styles/firefly-pointillism/STYLE.md",
+   "summary": "Thousands of soft warm points of light on black form outlined characters, landscapes and words, never disappearing but scattering and regathering into the next thing.",
+   "palette": [
+    "#050708",
+    "#B2A076",
+    "#A3B286",
+    "#A6B279",
+    "#73965F",
+    "#A6AAB2"
+   ],
+   "ground": "dark",
+   "type": "titles made of points, plain soft brush-like CJK subtitles without plates",
+   "motion": "60 fps curved particle flight, breathing brightness, focus pulls from bokeh, scene-wide re-forming instead of cuts",
+   "texture": "glowing soft dots, bokeh discs, motion-blur streaks, very light grain",
+   "energy": "calm",
+   "register": [
+    "cinematic",
+    "handmade"
+   ],
+   "needs": [],
+   "ui_fit": "low",
+   "ui_fit_reason": "Everything is dotted light silhouettes; no solid surfaces or tech look.",
+   "demo": null
+  },
+  {
+   "slug": "flat-space-explainer",
+   "name": "Scale Zoom Explainer",
+   "category": "Graphic & Type",
+   "path": "styles/flat-space-explainer/STYLE.md",
+   "summary": "Solid flat shapes with one shade step and hard ring glows on a deep night-blue ground, led by a lens-eyed guide character through one continuous change of scale with a corner scale readout.",
+   "palette": [
+    "#1D2052",
+    "#4D7CFE",
+    "#3FD8AE",
+    "#FF6B5E",
+    "#FFC84A",
+    "#FFF4E2"
+   ],
+   "ground": "dark",
+   "type": "geometric sans, bold tight titles, small-caps tags, labels on leaders",
+   "motion": "smooth log-space zooms through rings, springy character acting, wiped labels, no fades",
+   "texture": "flat opaque vector, hard-edged two-tone shading, no grain or blur",
+   "energy": "measured",
+   "register": [
+    "playful",
+    "editorial",
+    "technical"
+   ],
+   "needs": [],
+   "ui_fit": "low",
+   "ui_fit_reason": "Built for scale journeys through drawn objects with one label per screen.",
+   "demo": null
+  },
+  {
+   "slug": "flow-field",
+   "name": "Flow-field Wind Lines 流场风线",
+   "category": "Light & Lines",
+   "path": "styles/flow-field/STYLE.md",
+   "summary": "An invisible flow computed from data shown as thousands of fine blue-black streamlines with running strokes over a warm engraved-chart world, warming through one ochre-to-vermilion ramp as magnitude rises.",
+   "palette": [
+    "#ECE0C4",
+    "#262C38",
+    "#3E525C",
+    "#9E6828",
+    "#C46C26",
+    "#C83A24"
+   ],
+   "ground": "light",
+   "type": "serif names, true italic water names, monospace readings, printed cartouches",
+   "motion": "strokes running along lines at local speed, continuous camera orbits and dives, 30 fps, nothing pops",
+   "texture": "engraved chart with hatching and double coastlines, paper fibre, flat ink, light grain",
+   "energy": "measured",
+   "register": [
+    "technical",
+    "documentary",
+    "editorial",
+    "retro"
+   ],
+   "needs": [
+    "field data or a published physical model",
+    "terrain and coastline data"
+   ],
+   "ui_fit": "low",
+   "ui_fit_reason": "Visualises computed fields over a printed chart; rejects slides and header bars.",
+   "demo": null
+  },
+  {
+   "slug": "game-show",
+   "name": "Rhythm Game Show",
+   "category": "Games",
+   "path": "styles/game-show/STYLE.md",
+   "summary": "A rhythm-game variety show in flat vector, with thick-outlined toy mascots on candy-coloured stripe and sunburst sets, every action locked to a fast tempo grid and rounds ending on a judgement word.",
+   "palette": [
+    "#FFB870",
+    "#FFA85A",
+    "near-black ink",
+    "white",
+    "candy yellow, pink, sky",
+    "warm cream"
+   ],
+   "ground": "light",
+   "type": "heavy rounded sans telops with thick ink stroke, black-weight CJK sans",
+   "motion": "hops on the beat, squash on hits, back-ease pops, beat-punch zooms, hard cuts on bar lines",
+   "texture": "flat vector fills, heavy outlines, hard offset shadows, no gradients or texture",
+   "energy": "intense",
+   "register": [
+    "playful",
+    "retro"
+   ],
+   "needs": [],
+   "ui_fit": "low",
+   "ui_fit_reason": "Topics become rhythm rounds with mascots; real product UI is excluded.",
+   "demo": null
+  },
+  {
+   "slug": "gilded-illumination",
+   "name": "Gilded Illumination",
+   "category": "Traditional Crafts",
+   "path": "styles/gilded-illumination/STYLE.md",
+   "summary": "The frame is one medieval-style gilded miniature of flat mineral pigments in firm ink outlines with white-lead dots, where textured gold leaf stays dark until a light inside the picture crosses it.",
+   "palette": [
+    "#22379a",
+    "#c8321f",
+    "#3f8f7a",
+    "#d97a8a",
+    "#2a1a10",
+    "#c99a3e"
+   ],
+   "ground": "dark",
+   "type": "uncial display capitals, gothic lowercase, old-style serif on vellum speech scrolls",
+   "motion": "shapes built up as they are made, calm easing, light raking across gold, continuous zooms, 30 fps",
+   "texture": "gold leaf squares with seams, granular ultramarine pigment, ink outlines, vellum",
+   "energy": "calm",
+   "register": [
+    "luxury",
+    "retro",
+    "handmade",
+    "cinematic"
+   ],
+   "needs": [],
+   "ui_fit": "low",
+   "ui_fit_reason": "A painted medieval world with text only on scrolls and plaques.",
+   "demo": null
+  },
+  {
+   "slug": "glass-product",
+   "name": "Glass Product Render",
+   "category": "3D & Miniature",
+   "path": "styles/glass-product/STYLE.md",
+   "summary": "A fictional hero object of clear and frosted glass, metal and travelling light floats in a black studio, outlined by strip-light sweeps with dispersion, caustics and slow exploded views that snap shut on the beat.",
+   "palette": [
+    "black",
+    "greys",
+    "strip-light white",
+    "one accent light, e.g. ice blue to violet"
+   ],
+   "ground": "dark",
+   "type": "ultra-thin grotesk titles with very wide tracking, light subtitles on a frosted glass bar",
+   "motion": "slow eased orbits and push-ins, exploded views snapping on downbeats, light pulses on the beat",
+   "texture": "transmissive glass with dispersion, frosted glass, brushed metal, caustics, glossy black floor",
+   "energy": "measured",
+   "register": [
+    "luxury",
+    "futuristic",
+    "corporate",
+    "cinematic"
+   ],
+   "needs": [],
+   "ui_fit": "low",
+   "ui_fit_reason": "Material and light on a physical object are the subject.",
+   "demo": null
+  },
+  {
+   "slug": "halftone-dossier",
+   "name": "Halftone Dossier",
+   "category": "Print & Printmaking",
+   "path": "styles/halftone-dossier/STYLE.md",
+   "summary": "A retro printed case file on cream paper with overprinted halftone dots in a few flat inks, huge misregistered headlines, slamming rubber stamps and thick-outlined characters read out one exhibit at a time.",
+   "palette": [
+    "cream",
+    "navy",
+    "cobalt",
+    "hot pink",
+    "yellow",
+    "red"
+   ],
+   "ground": "light",
+   "type": "black-weight serif headlines with offset shadow, fat rounded display numerals, heavy monospace HUD",
+   "motion": "overshoot entrances, per-character pops, stamp slams with shake, line boil on characters, dot-wipe transitions",
+   "texture": "halftone dots, multiply overprint, paper mottling and fold, dust specks, rough stamp ink",
+   "energy": "lively",
+   "register": [
+    "retro",
+    "playful",
+    "editorial"
+   ],
+   "needs": [],
+   "ui_fit": "medium",
+   "ui_fit_reason": "Card-per-beat headlines and exhibits could frame items, but everything is print-styled.",
+   "demo": null
+  },
+  {
+   "slug": "hardcore-info",
+   "name": "Line-Art Cutaway",
+   "category": "Line Diagrams",
+   "path": "styles/hardcore-info/STYLE.md",
+   "summary": "A true-to-size 3D object traced live into black-line technical drawing on warm white grid paper, cut open and taken apart with attached leaders and dimensions, and one orange accent marking the single path being explained.",
+   "palette": [
+    "#F6F5F0",
+    "#141414",
+    "#5A5955",
+    "#EDEDEA",
+    "#4A4A49",
+    "#FF4D1A"
+   ],
+   "ground": "light",
+   "type": "technical grotesque in tracked capitals, monospace specs and units, text written on left to right",
+   "motion": "smooth long takes with pushes and orbits, layers lifting on the beat, accent travelling along a path, 24 fps",
+   "texture": "three-tier ink line hierarchy, light grey values, section hatching, faint paper grid, no grain",
+   "energy": "measured",
+   "register": [
+    "technical",
+    "editorial",
+    "documentary"
+   ],
+   "needs": [
+    "published dimensions of the real object"
+   ],
+   "ui_fit": "low",
+   "ui_fit_reason": "Explains physical objects as line-art cutaways; no flat screen content.",
+   "demo": null
+  },
+  {
+   "slug": "hd-2d",
+   "name": "2.5D Pixel Art",
+   "category": "Games",
+   "path": "styles/hd-2d/STYLE.md",
+   "summary": "Flat low-resolution pixel sprites stand like cut-outs in a lit, fogged 3D pixel-textured diorama seen from a high three-quarter angle through a tilt-shift lens, with RPG dialogue boxes on top.",
+   "palette": [
+    "blue fog",
+    "amber lamp light",
+    "warm ink dark",
+    "one saturated hero colour",
+    "UI metal gold",
+    "paper white"
+   ],
+   "ground": "dark",
+   "type": "inscriptional capital serif for chapter cards, old-style italic serif subtitles, typed dialogue boxes",
+   "motion": "sprites stepping at 6-10 fps while camera, lights and particles glide at 60 fps, slow monotone camera splines",
+   "texture": "pixel textures with dithered ramps, real point-light shadows, heavy bloom, vignette, tilt-shift blur, no grain",
+   "energy": "calm",
+   "register": [
+    "retro",
+    "cinematic",
+    "playful"
+   ],
+   "needs": [],
+   "ui_fit": "low",
+   "ui_fit_reason": "A pixel diorama of characters and places; UI is only RPG dialogue chrome.",
+   "demo": null
+  },
+  {
+   "slug": "hologram-hud",
+   "name": "Sci-fi Hologram HUD",
+   "category": "Screens & Interfaces",
+   "path": "styles/hologram-hud/STYLE.md",
+   "summary": "An object scanned into a glowing one-hue wireframe above a projector pad on a near-black stage, with target boxes locking onto parts, local exploded views and values that roll from scrambled glyphs into an accent colour.",
+   "palette": [
+    "near-black",
+    "one cold hue, e.g. mint",
+    "one warm accent, e.g. orange",
+    "near-white hot edges"
+   ],
+   "ground": "dark",
+   "type": "squared condensed sans in all caps, monospace micro data, text on dark plates with corner ticks",
+   "motion": "snapping target locks on downbeats, whip camera following the box, exploded parts along axes, rolling digits",
+   "texture": "additive wireframe lines with glow, depth fog, dot grid, Fresnel faces with interlace",
+   "energy": "lively",
+   "register": [
+    "futuristic",
+    "technical",
+    "cinematic"
+   ],
+   "needs": [
+    "3D wireframe model of the object"
+   ],
+   "ui_fit": "low",
+   "ui_fit_reason": "Built for objects with physical parts shown as wireframe, with spec cards alongside.",
+   "demo": null
+  },
+  {
+   "slug": "impasto",
+   "name": "Impasto · Palette Knife",
+   "category": "Painting & Illustration",
+   "path": "styles/impasto/STYLE.md",
+   "summary": "A moving oil painting made of thick palette-knife strokes in big sharp-edged colour planes, raked by light so each ridge of paint shows while static paint stays still.",
+   "palette": [
+    "cobalt",
+    "peach",
+    "gold",
+    "ochre",
+    "warm lights against cool shadow"
+   ],
+   "ground": "mixed",
+   "type": "serif display titles laid in with the knife, crisp plain serif for small text",
+   "motion": "smooth 24 fps, only story elements move, actions on the music grid, paint-over sweeps as transitions",
+   "texture": "knife strokes with ridges and lips, raking light on a height field, thin underpainting, no grain",
+   "energy": "measured",
+   "register": [
+    "handmade",
+    "cinematic"
+   ],
+   "needs": [],
+   "ui_fit": "low",
+   "ui_fit_reason": "Knife strokes cannot carry small letters or flat interface detail.",
+   "demo": null
+  },
+  {
+   "slug": "ink-wash",
+   "name": "Chinese Ink Wash",
+   "category": "Traditional Crafts",
+   "path": "styles/ink-wash/STYLE.md",
+   "summary": "Animated xieyi ink painting on warm rice paper where loaded brushstrokes, wet washes and dry flying-white strokes paint things into existence across mostly empty paper, with a single vermilion seal.",
+   "palette": [
+    "#F2ECDE",
+    "#B02E22",
+    "five ink tones from pale grey to warm black"
+   ],
+   "ground": "light",
+   "type": "classical italic serif inscriptions with no box, brush calligraphy titles in vertical columns",
+   "motion": "figures on twos, strokes appearing in painting order, stillness before a fast decisive stroke, handscroll pans",
+   "texture": "rice paper fibres, ink bleed with edge pigment, bristle tracks, mist",
+   "energy": "calm",
+   "register": [
+    "handmade",
+    "cinematic",
+    "luxury"
+   ],
+   "needs": [],
+   "ui_fit": "low",
+   "ui_fit_reason": "Mostly empty paper and brushstrokes; no flat fills or panels.",
+   "demo": null
+  },
+  {
+   "slug": "instruction-manual",
+   "name": "Instruction Manual Art",
+   "category": "Line Diagrams",
+   "path": "styles/instruction-manual/STYLE.md",
+   "summary": "A printed assembly manual on off-white paper in fixed true isometric black line art with flat white parts, faceless people, step numbers, arrows and magnifier circles, and safety yellow only on the part new in each step.",
+   "palette": [
+    "#F4F1EA",
+    "#1E1D1B",
+    "#FFFFFF",
+    "#F7D35A",
+    "#D23A2E",
+    "#2C66AC"
+   ],
+   "ground": "light",
+   "type": "geometric sans step numbers and counts only, plain subtitles with a yellow marker bar",
+   "motion": "parts gliding along dotted guides and settling, arrow first then motion, 2D pans and whips over one page, 30 fps",
+   "texture": "single-weight ink line, flat three-value fills, faint paper fibres, light grain",
+   "energy": "calm",
+   "register": [
+    "technical",
+    "playful",
+    "corporate"
+   ],
+   "needs": [],
+   "ui_fit": "low",
+   "ui_fit_reason": "On-page words are limited to numbers and counts; subjects are physical assemblies.",
+   "demo": null
+  },
+  {
+   "slug": "ipad-sketch",
+   "name": "Tablet Sketch Explainer",
+   "category": "Sketch & Board",
+   "path": "styles/ipad-sketch/STYLE.md",
+   "summary": "A cream tablet drawing canvas where grainy graphite lines go down first and flat chalky colour blocks follow, deliberately off-register and unfinished, while the canvas is pinched, panned and turned.",
+   "palette": [
+    "#F3EADB",
+    "#43362E",
+    "#A8998A",
+    "#DC6A4C",
+    "#F1C04F"
+   ],
+   "ground": "light",
+   "type": "casual handwriting written stroke by stroke, notes with short pencil leaders, subtitles on a paper chip",
+   "motion": "sped-up sequential drawing with a visible stylus, two-finger gesture camera with momentum, no line boil",
+   "texture": "pencil grain eaten by paper tooth, multiply colour blocks with ragged offset edges",
+   "energy": "measured",
+   "register": [
+    "handmade",
+    "editorial",
+    "playful"
+   ],
+   "needs": [],
+   "ui_fit": "low",
+   "ui_fit_reason": "Everything is hand-sketched on one page; no device chrome or toolbars.",
+   "demo": null
+  },
+  {
+   "slug": "iso-infographic",
+   "name": "Isometric Infographic",
+   "category": "Line Diagrams",
+   "path": "styles/iso-infographic/STYLE.md",
+   "summary": "A system shown as a flat true-isometric diorama of three-tone colour blocks on a floating board over a pale ground, with ink leader labels, cutaways and quantities built from repeated icons.",
+   "palette": [
+    "pale cream ground",
+    "one ink colour",
+    "5-7 flat hues in three tones each",
+    "cool dark shadow #231A2C"
+   ],
+   "ground": "light",
+   "type": "geometric sans, tracked all-caps titles, large light numerals, label pins with halo",
+   "motion": "lines leading every move, cutaway skins sliding off, icons popping with overshoot on the beat, log-zoom camera",
+   "texture": "flat unlit three-tone faces, no outlines on solids, 2 px ink lines, dot lattice",
+   "energy": "lively",
+   "register": [
+    "editorial",
+    "technical",
+    "playful"
+   ],
+   "needs": [],
+   "ui_fit": "low",
+   "ui_fit_reason": "Draws systems as isometric blocks; everything has depth, nothing is a flat screen.",
+   "demo": null
+  },
+  {
+   "slug": "isometric-picture-book",
+   "name": "Isometric People Scene",
+   "category": "3D & Miniature",
+   "path": "styles/isometric-picture-book/STYLE.md",
+   "summary": "One real place drawn full-bleed in true isometric flat colour, where small faceless people seen from behind act out a rule in order, serif key words land on the floor character by character and roofs lift off like paper flaps.",
+   "palette": [
+    "#F1E8D8",
+    "#2A2E29",
+    "#D0573A",
+    "#3D6B59",
+    "#A7C2B2",
+    "#E2AE3A"
+   ],
+   "ground": "light",
+   "type": "serif key words and numerals painted on the ground, two-line subtitles on a pale bar",
+   "motion": "people moving only when the rule says so, eased walks at 30 fps, characters landing one by one, translate-and-zoom camera",
+   "texture": "flat three-tone solids shaded toward warm umber, no outlines, shadows or textures, faint tile grid",
+   "energy": "calm",
+   "register": [
+    "editorial",
+    "playful"
+   ],
+   "needs": [],
+   "ui_fit": "low",
+   "ui_fit_reason": "Explains rules through people in a physical place; rejects cards and slides.",
+   "demo": null
+  },
+  {
+   "slug": "kino-montage",
+   "name": "Constructivist Montage",
+   "category": "Edit & Documentary",
+   "path": "styles/kino-montage/STYLE.md",
+   "summary": "Real archive film, photographs and documents printed as one ink-and-paper constructivist poster with a single red, cut to a machine beat with diagonal type bands, slanted film windows, photo cut-outs and red-marked documents.",
+   "palette": [
+    "#D52B1E",
+    "#141210",
+    "#EDE4D0"
+   ],
+   "ground": "mixed",
+   "type": "black-weight sans slogans and condensed capitals on diagonal bands or solid blocks, huge numerals, monospace source tags",
+   "motion": "cuts, slams, wipes and counters on a 120 BPM grid, shot lengths halving in accelerations, frame shake on hits",
+   "texture": "two-tone print grade on all photography, paper fibre, archive flicker, cut-outs with paper borders, film grain",
+   "energy": "intense",
+   "register": [
+    "documentary",
+    "retro",
+    "editorial"
+   ],
+   "needs": [
+    "archive film, photographs and scanned documents about the subject",
+    "primary-source facts"
+   ],
+   "ui_fit": "low",
+   "ui_fit_reason": "Built to recut archive footage and documents about collective, historical subjects.",
+   "demo": null
+  },
+  {
+   "slug": "lidar-survey",
+   "name": "LiDAR Survey",
+   "category": "Instruments & Evidence",
+   "path": "styles/lidar-survey/STYLE.md",
+   "summary": "Real airborne laser points of a real place hang in the dark as a measured cloud that a scan front or cutting plane condenses into a solid raking-lit surface, then measured with hairline readings in one amber accent.",
+   "palette": [
+    "#05080A",
+    "#1F3F35",
+    "#5C9A7A",
+    "#E2F3DC",
+    "#BDB5A6",
+    "#FFB347"
+   ],
+   "ground": "dark",
+   "type": "light condensed numerals for readings, monospace instruments and source lines, sans labels",
+   "motion": "camera that never stops on a spline, eased fronts and stepped cutting planes, readings landing with a small pop, 24 fps",
+   "texture": "soft opaque point discs with distance fog, lit surface mesh with baked occlusion and contours, bloom only on fronts",
+   "energy": "calm",
+   "register": [
+    "technical",
+    "documentary",
+    "cinematic"
+   ],
+   "needs": [
+    "real lidar point cloud of the place",
+    "sources for stated facts"
+   ],
+   "ui_fit": "low",
+   "ui_fit_reason": "The subject is a surveyed 3D point cloud; invented interface is excluded.",
+   "demo": null
+  },
+  {
+   "slug": "living-screencast",
+   "name": "Mascot Screencast",
+   "category": "Screens & Interfaces",
+   "path": "styles/living-screencast/STYLE.md",
+   "summary": "A product walkthrough that looks like a screen recording of the real app, fully redrawn in sharp vector UI on a wallpaper desktop, with a blocky low-resolution pixel mascot standing on interface edges and acting out what the software does.",
+   "palette": [
+    "the product's own UI theme colours",
+    "mascot's one saturated hue",
+    "neutral frosted-glass overlays",
+    "one product accent"
+   ],
+   "ground": "mixed",
+   "type": "the product's own UI typefaces, chapter pill, keystroke HUD, frosted caption pills",
+   "motion": "auto-zoom pushes to the cursor, whip-pans between panes, spring-eased cursor, mascot jumps with squash and stretch, 30 fps",
+   "texture": "crisp anti-aliased interface against hard square pixels, soft window shadow, rack-focus blur",
+   "energy": "lively",
+   "register": [
+    "playful",
+    "corporate",
+    "technical"
+   ],
+   "needs": [
+    "the real product's interface and documentation to redraw from",
+    "a pixel mascot design"
+   ],
+   "ui_fit": "high",
+   "ui_fit_reason": "The real product interface is the whole picture, though redrawn rather than screenshotted.",
+   "demo": "styles/living-screencast/poster.jpg"
+  },
+  {
+   "slug": "lowpoly-island",
+   "name": "Low-poly Isometric Island",
+   "category": "3D & Miniature",
+   "path": "styles/lowpoly-island/STYLE.md",
+   "summary": "A tiny flat-shaded low-poly world of hex tiles, box buildings and cone trees floating in a faceted sea under an orthographic isometric camera, where every piece arrives with a bounce and a note and light shows the time of day.",
+   "palette": [
+    "pastel sand and grass",
+    "neutral rock",
+    "coral roofs",
+    "pale-blue day sky",
+    "blue-violet night",
+    "warm window glow"
+   ],
+   "ground": "mixed",
+   "type": "rounded geometric sans subtitles without a box, wide-tracked geometric caps titles rising like tiles",
+   "motion": "pieces rising or dropping with damped overshoot and squash, turntables and pure orthographic zooms, growth on the music grid",
+   "texture": "flat-shaded facets without textures, ambient occlusion seams, faceted water, haze into a sky gradient, bloom at night",
+   "energy": "calm",
+   "register": [
+    "playful",
+    "cinematic"
+   ],
+   "needs": [],
+   "ui_fit": "low",
+   "ui_fit_reason": "A faceted 3D miniature world; nothing in it is a flat screen.",
+   "demo": null
+  },
+  {
+   "slug": "manga-panels",
+   "name": "Manga Panels",
+   "category": "Cartoons",
+   "path": "styles/manga-panels/STYLE.md",
+   "summary": "A black-and-white Japanese manga page in motion, with tapered pen ink, screentone dots and one spot colour, where panels ink in on the beat, sound effects slam in letter by letter and the camera travels through the gutters.",
+   "palette": [
+    "#F3F0E8",
+    "#121212",
+    "#F03C1E"
+   ],
+   "ground": "light",
+   "type": "heavy display katakana sound effects with double outline, vertical serif narration boxes and balloons, heavy sans shouts",
+   "motion": "panel wipes in reading order on the beat, slammed content, boiling effect lines at 8-12 fps, decaying shake, impact frames",
+   "texture": "screentone dot and line tone, solid spot blacks, thick slanted panel borders, paper grain",
+   "energy": "intense",
+   "register": [
+    "playful",
+    "cinematic",
+    "handmade"
+   ],
+   "needs": [
+    "image generator for characters and panel art",
+    "optional user character designs, logo or product photos"
+   ],
+   "ui_fit": "low",
+   "ui_fit_reason": "Pictures are inked characters and props in panels; greys must be screentone.",
+   "demo": null
+  },
+  {
+   "slug": "map-explainer",
+   "name": "3D Map Explainer",
+   "category": "Data & Maps",
+   "path": "styles/map-explainer/STYLE.md",
+   "summary": "Real elevation and satellite imagery built into an exaggerated 3D terrain under one low warm sun with a depth-shaded sea, overlaid by glowing amber routes, lanes and data pillars, flown by one camera from orbit down to a cut-open cross-section.",
+   "palette": [
+    "#0E2230",
+    "#1F5A5C",
+    "#E8D2A6",
+    "#FFA63D",
+    "#D9E6EE",
+    "#2FA3B0"
+   ],
+   "ground": "mixed",
+   "type": "condensed grotesk place names with wide tracking, large data numerals with units, labels placed on the map",
+   "motion": "log-space dives and pull-outs, lines igniting along real courses, flowing pulses, pillars growing slab by slab, 24 fps",
+   "texture": "graded satellite albedo, baked low-sun shadows, additive glowing ribbons with bloom, depth of field, light grain",
+   "energy": "measured",
+   "register": [
+    "documentary",
+    "editorial",
+    "cinematic",
+    "technical"
+   ],
+   "needs": [
+    "public elevation and bathymetry tiles",
+    "licence-clean satellite imagery",
+    "sourced figures"
+   ],
+   "ui_fit": "low",
+   "ui_fit_reason": "The subject is real terrain and geography; rejects slide-like overlays.",
+   "demo": null
+  },
+  {
+   "slug": "marker-paper",
+   "name": "Marker on Paper",
+   "category": "Sketch & Board",
+   "path": "styles/marker-paper/STYLE.md",
+   "summary": "A matte white sheet where one thick bullet-tip black marker draws a problem stroke by stroke with no hand visible, blue marking the givens and red the unknown and answer, one question per sheet before a push-through or peel.",
+   "palette": [
+    "#FAF9F5",
+    "#1B1C20",
+    "#E23B2E",
+    "#2456D6"
+   ],
+   "ground": "light",
+   "type": "hand lettering written letter by letter, algebra in the drawing's colours, subtitles on a torn paper slip",
+   "motion": "drawings on twos with slight boil, strokes at hand speed, smooth top-down camera following the pen, peels and push-through cuts",
+   "texture": "near-constant-width marker ribbons darkening where they cross, faint paper grain and fibres, no shadows",
+   "energy": "calm",
+   "register": [
+    "handmade",
+    "editorial"
+   ],
+   "needs": [],
+   "ui_fit": "low",
+   "ui_fit_reason": "Only marker strokes on paper; built for worked problems ending on a number.",
+   "demo": null
+  },
+  {
+   "slug": "memphis-diorama",
+   "name": "Memphis Diorama",
+   "category": "3D & Miniature",
+   "path": "styles/memphis-diorama/STYLE.md",
+   "summary": "A tabletop model of a place in flat Memphis primaries and pastels with indigo outlines, hard purple shadows and tiny tiled patterns, shown inside a grainy organic frame on warm white paper and alive with many small looping motions.",
+   "palette": [
+    "#FFFCF6",
+    "#25214A",
+    "#FFD234",
+    "#FF7EB3",
+    "#5CC8FF",
+    "#5EDFB0"
+   ],
+   "ground": "light",
+   "type": "three centred sans lines under the frame with monospace data, pill callouts with leader lines",
+   "motion": "60 fps eased procedural loops, slow orbiting or locked camera, colour waves spreading as rings, squash-and-spring cues",
+   "texture": "flat three-tone faces, post-pass ink outline, halftone dots in shade, world-anchored patterns, boiling grain on the frame edge",
+   "energy": "calm",
+   "register": [
+    "playful",
+    "editorial"
+   ],
+   "needs": [],
+   "ui_fit": "low",
+   "ui_fit_reason": "Always looks at a modelled place; only three lines of type under it.",
+   "demo": null
+  },
+  {
+   "slug": "microgame",
+   "name": "Microgame Frenzy",
+   "category": "Games",
+   "path": "styles/microgame/STYLE.md",
+   "summary": "A rapid-fire party-game film of few-second microgames, each announced by one slammed command word and drawn in a different art medium, returning to a flat-toon show stage with a lives counter while everything keeps speeding up.",
+   "palette": [
+    "#2a0f5c",
+    "#ff2e88",
+    "#ffc928",
+    "#1fd1d1",
+    "near-black outline",
+    "each medium's own palette"
+   ],
+   "ground": "mixed",
+   "type": "heavy display command word with thick outline and burst, rounded cards for other lines, each medium's own type in games",
+   "motion": "stepped characters that speed up round by round, push-in and shrink-out through a screen, visible beat timer, performed failures",
+   "texture": "thick-outlined flat toon stage with one hard shadow, plus simplified crayon, ink, riso, pixel, terminal and blueprint looks",
+   "energy": "intense",
+   "register": [
+    "playful",
+    "retro"
+   ],
+   "needs": [],
+   "ui_fit": "low",
+   "ui_fit_reason": "Game-show chrome around action gags; no place for real interface screens.",
+   "demo": null
+  },
+  {
+   "slug": "microscope",
+   "name": "Under the Microscope",
+   "category": "Instruments & Evidence",
+   "path": "styles/microscope/STYLE.md",
+   "summary": "Real micrographs of one real specimen seen in true stain colour through one continuous log-scale dive from the glass slide on a graphite bench to a single cell, with breathing focus, a jumping scale bar and measured readings on frosted panels.",
+   "palette": [
+    "#F4F1EC",
+    "#0B0D0F",
+    "#2A3036",
+    "#181B1F",
+    "rgb(120,240,205)",
+    "true stain colours"
+   ],
+   "ground": "mixed",
+   "type": "light condensed grotesk readings and scale bar, monospace instruments, sans labels, serif title only",
+   "motion": "eased log-spiral zooms with roll, focus breaths at each magnification change, focal sweeps, marks drawn on, readings rolling",
+   "texture": "registered whole-slide photography, screen-space focus blur, hairline marks with halos, dark frosted-glass panels",
+   "energy": "calm",
+   "register": [
+    "technical",
+    "documentary",
+    "cinematic"
+   ],
+   "needs": [
+    "licence-clean whole-slide scan or micrograph with pixel-size metadata",
+    "sourced measurements"
+   ],
+   "ui_fit": "low",
+   "ui_fit_reason": "The picture must be a real specimen photograph; nothing drawn on it.",
+   "demo": null
+  },
+  {
+   "slug": "midcentury-toon",
+   "name": "Mid-century Cartoon",
+   "category": "Cartoons",
+   "path": "styles/midcentury-toon/STYLE.md",
+   "summary": "A 1950s follow-along cartoon in flat printed colour sitting a few pixels off its thin broken ink line, with geometric presenters whose bodies hold still while gloved hands act, colour-block rooms, numbered medallions and round call-outs.",
+   "palette": [
+    "warm cream paper",
+    "warm near-black ink",
+    "coral",
+    "mustard",
+    "turquoise"
+   ],
+   "ground": "light",
+   "type": "1950s script kicker, slab serif titles and numerals over offset plates, geometric sans captions on a paper slab",
+   "motion": "poses and cel jitter on twos, hand actions with anticipation landing on beats, back-ease pop-ins, iris and colour-block wipes",
+   "texture": "off-register flat cels, breathing broken ink ribbons, flat shade planes, dry-brush tooth, light paper grain",
+   "energy": "measured",
+   "register": [
+    "retro",
+    "playful",
+    "corporate"
+   ],
+   "needs": [],
+   "ui_fit": "medium",
+   "ui_fit_reason": "File lists app onboarding with the screen inside a call-out; pictures stay cartoon.",
+   "demo": null
+  },
+  {
+   "slug": "neon-tubes",
+   "name": "Neon Tubes",
+   "category": "Light & Lines",
+   "path": "styles/neon-tubes/STYLE.md",
+   "summary": "Real bent-glass neon signs on painted boards along a rainy night street, striking with a flicker, tinting wet walls and doubling in puddles, while a one-tube-per-pose figure moves from sign to sign by switching frames on the beat.",
+   "palette": [
+    "#1ff2d9",
+    "#ff3d9e",
+    "#ff2a08",
+    "#3d75ff",
+    "#0a1626",
+    "dark wet asphalt"
+   ],
+   "ground": "dark",
+   "type": "every word is a bent tube sign, monoline Latin capitals under hanzi, no subtitle bar",
+   "motion": "two-flash strikes, instant pose switches on the music grid, chasers in sixteenths, low and trucking street cameras, 30 fps",
+   "texture": "glass tube cross-sections with gas core and halo, lit brick and tile, wet reflections with rain ripples, bloom, grain",
+   "energy": "lively",
+   "register": [
+    "cinematic",
+    "retro",
+    "playful"
+   ],
+   "needs": [],
+   "ui_fit": "low",
+   "ui_fit_reason": "All words must be glass tubes on a street; no flat panels.",
+   "demo": null
+  },
+  {
+   "slug": "news-package",
+   "name": "Broadcast News Package",
+   "category": "Edit & Documentary",
+   "path": "styles/news-package/STYLE.md",
+   "summary": "A code-built television news bulletin on ink-dark flat graphics: a sting that turns into the corner bug, a rundown list, a lower-third strap that never leaves, and one-fact full-frame boards, charts, maps, quote cards and stamps in a lemon accent.",
+   "palette": [
+    "#121417",
+    "#1B1E23",
+    "#F2CF1D",
+    "#D4B064",
+    "#F4F1E8",
+    "#FE6B3D"
+   ],
+   "ground": "dark",
+   "type": "black-weight CJK sans headlines, condensed sans numbers and names, monospace caps datelines and sources",
+   "motion": "cuts and band wipes on a 120 BPM grid, vertical flips on the strap, split-flap tiles, rolling values, stamp slams",
+   "texture": "flat ink cards with accent edges, duotone graded plates with grain behind graphics, clean ungrained package layer",
+   "energy": "lively",
+   "register": [
+    "corporate",
+    "editorial",
+    "documentary"
+   ],
+   "needs": [
+    "facts and data from official sources",
+    "optional user images or illustrative plates"
+   ],
+   "ui_fit": "medium",
+   "ui_fit_reason": "Spec cards and straps carry short product facts; no slot for screenshots.",
+   "demo": null
+  },
+  {
+   "slug": "newsreel",
+   "name": "1920s Newsreel",
+   "category": "Edit & Documentary",
+   "path": "styles/newsreel/STYLE.md",
+   "summary": "A late-1920s sound newsreel cut from real archive film and print inside a rounded 1.37:1 projected gate in warm silver monochrome, with a searchlight-and-globe ident, spinning newspapers, place-and-date cards, period wipes and a fast announcer over a hot band.",
+   "palette": [
+    "warm silver monochrome",
+    "#f3eee4",
+    "#d6cfc0",
+    "near-black",
+    "#ece7dc"
+   ],
+   "ground": "dark",
+   "type": "Art Deco display with silver gradient for idents, condensed caps place cards in framed dark boxes, two-line subtitles on a dark strip",
+   "motion": "cuts on a 190-220 BPM band beat, spin-and-slam papers, pushes on stills, irises, flips and clock wipes used once each",
+   "texture": "graded archive footage and scans, gate weave, flicker, scratches, dust, vignette, film grain",
+   "energy": "lively",
+   "register": [
+    "retro",
+    "documentary",
+    "playful"
+   ],
+   "needs": [
+    "archive film, photographs, newspapers or documents with clear licences",
+    "sourced facts"
+   ],
+   "ui_fit": "low",
+   "ui_fit_reason": "An edit style for real archive footage and print of news events.",
+   "demo": null
+  },
+  {
+   "slug": "one-bit-dither",
+   "name": "1-bit Dither",
+   "category": "Screens & Interfaces",
+   "path": "styles/one-bit-dither/STYLE.md",
+   "summary": "A navigable 3D world shown in exactly two inks, with every grey turned into dot patterns that stay fixed to surfaces, one-pixel drawn edges, and printed objects carrying their own fax or halftone dots.",
+   "palette": [
+    "#16161A",
+    "#E9E6D6"
+   ],
+   "ground": "mixed",
+   "type": "all text printed, typed, handwritten or stamped on objects in the world and dithered with them",
+   "motion": "smooth spline camera at 30 fps without sudden stops, log-distance pull-backs, line-by-line printing, block dissolves and inversion flashes",
+   "texture": "ordered Bayer dither anchored to objects, error-diffusion and 45-degree halftone on prints, nearest-neighbour upscale from 960x540",
+   "energy": "calm",
+   "register": [
+    "retro",
+    "cinematic",
+    "technical"
+   ],
+   "needs": [],
+   "ui_fit": "low",
+   "ui_fit_reason": "Text must be bold objects in a low-resolution two-ink world; no overlays.",
+   "demo": null
+  },
+  {
+   "slug": "one-line",
+   "name": "One-line Drawing",
+   "category": "Sketch & Board",
+   "path": "styles/one-line/STYLE.md",
+   "summary": "A single warm-black ink line that never lifts from warm white paper draws every character, place and object in turn, with the camera trailing the nib and images morphing into each other instead of cutting.",
+   "palette": [
+    "#F4EFE4",
+    "#1D1A17",
+    "one accent used once"
+   ],
+   "ground": "light",
+   "type": "handwriting subtitles written on with a paper halo, monoline connected-script titles",
+   "motion": "continuous drawing on ones at 24 fps, speed set by curvature, nib-following camera with lag, stops that pool ink",
+   "texture": "pressure-varying ink with bleed, pooling and dry-brush gaps, mottled paper with fibres, soft pen shadow",
+   "energy": "calm",
+   "register": [
+    "handmade",
+    "cinematic",
+    "editorial"
+   ],
+   "needs": [],
+   "ui_fit": "low",
+   "ui_fit_reason": "Everything must be one unbroken line; no fills, panels or text blocks.",
+   "demo": null
+  },
+  {
+   "slug": "oscilloscope-math",
+   "name": "Oscilloscope Math",
+   "category": "Light & Lines",
+   "path": "styles/oscilloscope-math/STYLE.md",
+   "summary": "Mathematics drawn by a glowing green electron beam on a near-black phosphor screen with a dotted graticule, live monospace readouts, TeX formulas and amber measurement cursors, all computed from the same numbers as the picture.",
+   "palette": [
+    "#010402",
+    "#0B2412",
+    "#4DFF88",
+    "#8DFFB0",
+    "#E6FFEC",
+    "#FFB547"
+   ],
+   "ground": "dark",
+   "type": "monospace live readouts, TeX formula glyphs lit by the beam, serif titles traced then filled",
+   "motion": "uniform real rotations, eased growth with white flashes, logarithmic zooms with refining graticule, text morphing into geometry",
+   "texture": "constant-width vector beam with bloom and drawn afterglow, vignette, dither noise, no scanlines",
+   "energy": "measured",
+   "register": [
+    "technical",
+    "retro",
+    "futuristic"
+   ],
+   "needs": [
+    "a real mathematical or physical model to compute"
+   ],
+   "ui_fit": "low",
+   "ui_fit_reason": "Draws computed curves as beam light; nothing is filled or pasted in.",
+   "demo": null
+  },
+  {
+   "slug": "paper-lantern",
+   "name": "Paper-cut Lightbox",
+   "category": "Traditional Crafts",
+   "path": "styles/paper-lantern/STYLE.md",
+   "summary": "A backlit shadow-box lamp of six to nine stacked cut-paper sheets, pale and translucent at the back and near-black in front, with warm light glowing through the pulp, windows burning through holes and soft shadows between layers.",
+   "palette": [
+    "#0a1330",
+    "#6a86c2",
+    "#3f5a92",
+    "#0e1532",
+    "#ffb862",
+    "one accent such as seal red"
+   ],
+   "ground": "dark",
+   "type": "titles as cut paper strips that grow from an edge, brush or serif faces, quiet warm off-white serif subtitles",
+   "motion": "sheets sliding and pivoting like paper on a stick, staggered light cues, short dollies and rack focus, 30 fps on ones",
+   "texture": "fibre-grained card with lit top rims, cloudy backlit translucency, soft layer shadows, bloom, shallow depth of field",
+   "energy": "calm",
+   "register": [
+    "handmade",
+    "cinematic",
+    "luxury"
+   ],
+   "needs": [],
+   "ui_fit": "low",
+   "ui_fit_reason": "Every element is a silhouetted paper sheet in a lamp; text is cut strips.",
+   "demo": null
+  },
+  {
+   "slug": "paper-popup",
+   "name": "Paper Pop-up Book",
+   "category": "3D & Miniature",
+   "path": "styles/paper-popup/STYLE.md",
+   "summary": "A pop-up book on a photoreal desk whose pages spring up into paper sets, where flat saturated cut-paper characters with thick off-white borders act under real lamp light and a shallow-focus macro lens.",
+   "palette": [
+    "saturated children's-book hues",
+    "dark brown ink",
+    "off-white border",
+    "plain paper backs",
+    "warm room light"
+   ],
+   "ground": "mixed",
+   "type": "rounded sans subtitles with dark-brown outline, chunky display action words, typed speech bubbles on white card",
+   "motion": "pop-ups rising back to front with overshoot, springy strings, pose-swapped flat characters, curling page turns, 60 fps macro camera",
+   "texture": "cut card with cardboard edge and grain, cut-out-shaped shadows, HDRI-lit wood or fabric, hand-built depth of field",
+   "energy": "lively",
+   "register": [
+    "playful",
+    "handmade",
+    "cinematic"
+   ],
+   "needs": [],
+   "ui_fit": "low",
+   "ui_fit_reason": "A storybook stage for paper characters and sets, not screen content.",
+   "demo": null
+  },
+  {
+   "slug": "papercut-red",
+   "name": "Red Paper-cut",
+   "category": "Traditional Crafts",
+   "path": "styles/papercut-red/STYLE.md",
+   "summary": "Chinese window-flower paper-cuts brought to life as jointed red cut-outs laid flat on paper grounds, where all detail comes from what is cut away, figures step at 12 fps and backlight through the holes is saved for key moments.",
+   "palette": [
+    "#d2201f",
+    "#c8102e",
+    "light rice paper",
+    "indigo night paper",
+    "gold foil accent"
+   ],
+   "ground": "mixed",
+   "type": "cream serif on a serrated red paper banner, cut-out title letters with real holes",
+   "motion": "characters in hard 12 fps steps with one-frame pops, camera and light on ones, strip-based folds, scissor cuts on the beat",
+   "texture": "dyed paper grain, hand-cut wobbling edges with light and dark rims, tight paper shadows, folk sawtooth and crescent cuts",
+   "energy": "lively",
+   "register": [
+    "handmade",
+    "retro",
+    "playful"
+   ],
+   "needs": [],
+   "ui_fit": "low",
+   "ui_fit_reason": "Everything is cut paper with no strokes or gradients; text is a banner.",
+   "demo": null
+  },
+  {
+   "slug": "pen-plotter",
+   "name": "Pen Plotter",
+   "category": "Line Diagrams",
+   "path": "styles/pen-plotter/STYLE.md",
+   "summary": "A physical pen plotter on a lamp-lit desk draws a real document on cream paper one stroke at a time, with gantry, pen changes at a rack and honest machine speed, building maps and charts from lines and hatching in a few inks.",
+   "palette": [
+    "#F1ECDF",
+    "#16161C",
+    "#763C1A",
+    "#686662",
+    "#CC221A"
+   ],
+   "ground": "light",
+   "type": "single-line stroke lettering on the sheet, hairline CJK outlines, hatched serif title, no screen-space type",
+   "motion": "pen at real plotter speed with easing, jump-cut time-lapse on the beat while the camera keeps moving, 30 fps",
+   "texture": "semi-opaque ink on grained paper, hatching for tone, metal and plastic machine with cast lamp shadows, depth of field",
+   "energy": "measured",
+   "register": [
+    "technical",
+    "handmade",
+    "documentary"
+   ],
+   "needs": [
+    "real data when the sheet looks like a survey or chart"
+   ],
+   "ui_fit": "low",
+   "ui_fit_reason": "Only pen-drawable strokes; no fills, gradients or set type.",
+   "demo": null
+  },
+  {
+   "slug": "pictogram-motion",
+   "name": "Pictogram Motion",
+   "category": "Graphic & Type",
+   "path": "styles/pictogram-motion/STYLE.md",
+   "summary": "A beat-locked flat film of geometric round-capped pictograms on a sun disc, a square-grid pattern of discs and half-discs in five tones of one hue with sliding rows, and huge bilingual grotesk titles with a mono broadcast HUD.",
+   "palette": [
+    "five hues, each in five tones",
+    "one dark neutral",
+    "cream",
+    "ink"
+   ],
+   "ground": "mixed",
+   "type": "900-weight grotesk titles at 150-330 px, heavy second-language line, wide-tracked monospace corner meta and tick progress bar",
+   "motion": "every shot and action on a beat, mask slide-up type, banded pictogram assembly, grid-snapped row and column transitions",
+   "texture": "flat colour with one faint light sweep, grid pattern motifs, light grain at mux, no outlines or depth",
+   "energy": "intense",
+   "register": [
+    "corporate",
+    "playful",
+    "editorial"
+   ],
+   "needs": [],
+   "ui_fit": "medium",
+   "ui_fit_reason": "One-item cards with huge titles suit feature lists; pictures must be pictograms.",
+   "demo": null
+  },
+  {
+   "slug": "pip-simulation",
+   "name": "Blob Simulation",
+   "category": "Data & Maps",
+   "path": "styles/pip-simulation/STYLE.md",
+   "summary": "A crowd of small flocked round-bellied characters runs a real seeded simulation on a warm paper lab board with a printed grid, each one an individual data point that finally walks into bars printed on the board.",
+   "palette": [
+    "#4A6FE3",
+    "#8B67D6",
+    "#E0607E",
+    "#F2604A",
+    "#F6BE45",
+    "#4FBF8F"
+   ],
+   "ground": "light",
+   "type": "rounded display for one big number per frame, sans explanations in clean margins, ink only",
+   "motion": "distance-driven hops with squash, blink-gated expressions, slow motion at the key moment, one-to-all cranes, 24 fps",
+   "texture": "opaque flock with sheen and fibre edge glow, matte paper board, soft contact shadows, depth of field, light grain",
+   "energy": "measured",
+   "register": [
+    "playful",
+    "technical",
+    "editorial"
+   ],
+   "needs": [
+    "a rule-based simulation model to run"
+   ],
+   "ui_fit": "low",
+   "ui_fit_reason": "Shows simulated populations on a physical board; rejects floating panels and HUDs.",
+   "demo": null
+  },
+  {
+   "slug": "pixel-rpg",
+   "name": "16-bit Pixel RPG",
+   "category": "Games",
+   "path": "styles/pixel-rpg/STYLE.md",
+   "summary": "A film that behaves like a mid-90s console role-playing game at 320x180 with a limited indexed palette and ordered dither, telling its story through typed dialogue boxes with portraits, menus, battle screens and save files.",
+   "palette": [
+    "about 32 indexed colours (e.g. ENDESGA-32)",
+    "dithered dark-blue dialog fill",
+    "one or two protected colours",
+    "reduced 8-bit and 4-shade sets"
+   ],
+   "ground": "mixed",
+   "type": "original variable-width pixel font inside dialog boxes that type on, 2x pixel titles with ink outline",
+   "motion": "sprites stepped at 8-12 fps, integer-pixel camera and parallax, sliding UI windows, mosaic and palette-step transitions",
+   "texture": "nearest-neighbour pixels scaled x6, 4x4 Bayer dither, index-stepped light, no scanlines or grain",
+   "energy": "measured",
+   "register": [
+    "retro",
+    "playful",
+    "cinematic"
+   ],
+   "needs": [],
+   "ui_fit": "low",
+   "ui_fit_reason": "Its UI is game menus in a 320x180 framebuffer; real screenshots cannot appear.",
+   "demo": null
+  },
+  {
+   "slug": "pop-art",
+   "name": "Pop Art",
+   "category": "Print & Printmaking",
+   "path": "styles/pop-art/STYLE.md",
+   "summary": "Every frame is a whole sixties screen-printed poster of flat red, yellow and blue with heavy black key lines, misregistered plates and Ben-Day dots fixed to the paper, repeated into walls of copies the camera pushes into and pulls back from.",
+   "palette": [
+    "#E4232B",
+    "#FFD21F",
+    "#1E62B0",
+    "#141414",
+    "#F8F2E2"
+   ],
+   "ground": "light",
+   "type": "tall condensed grotesque headlines with outline and offset shadow, tilted paper-slip labels with black frame",
+   "motion": "stamped or plate-by-plate print-ins on the beat, long logarithmic zooms, card flips, accelerating copies, 24 fps",
+   "texture": "page-space dot screens at 45 degrees, overprint mixes, misregistration slivers, variable-width key lines, clean warm paper",
+   "energy": "lively",
+   "register": [
+    "retro",
+    "playful",
+    "editorial"
+   ],
+   "needs": [],
+   "ui_fit": "low",
+   "ui_fit_reason": "Subjects are redrawn as four-plate printed objects; one short label at a time.",
+   "demo": null
+  },
+  {
+   "slug": "precise-mechanism",
+   "name": "Color-Coded Mechanism",
+   "category": "Line Diagrams",
+   "path": "styles/precise-mechanism/STYLE.md",
+   "summary": "A real mechanism built in 3D on a pale flat ground and coloured like an anatomy plate, one muted colour per subsystem with own-colour outlines and one red-orange accent, running at true ratios while it is cut open, exploded and followed.",
+   "palette": [
+    "#F3F0EA",
+    "#DDD8CF",
+    "#25282D",
+    "#E6B94F",
+    "#79B09F",
+    "#E8472A"
+   ],
+   "ground": "light",
+   "type": "neutral grotesk labels growing from leader lines, wide-tracked monospace caps for figure lines and readings",
+   "motion": "one master clock with smooth speed changes into deep slow motion, exact gear ratios, dye fronts, eased orbits and tracking, 24 fps",
+   "texture": "matte two-tone cel shading, darker own-colour outlines, world-space section hatching, no reflections or grain",
+   "energy": "measured",
+   "register": [
+    "technical",
+    "editorial",
+    "corporate"
+   ],
+   "needs": [
+    "a truthful model of the machine (ratios, rates, physics)"
+   ],
+   "ui_fit": "low",
+   "ui_fit_reason": "Explains physical machines by cutting and exploding 3D parts.",
+   "demo": null
+  },
+  {
+   "slug": "printed-long-take",
+   "name": "Scratchboard Long Take",
+   "category": "Print & Printmaking",
+   "path": "styles/printed-long-take/STYLE.md",
+   "summary": "A 3D landscape rendered as a scratchboard print in warm black ink, off-white paper and one small red, where all tone is made of cut lines fixed in world space and one unbroken camera move travels through layered terrain.",
+   "palette": [
+    "#16171b",
+    "#ede5cd",
+    "#c4332b",
+    "#dfa443"
+   ],
+   "ground": "mixed",
+   "type": "one bold serif carved into boards, plates or the sky, paper letters on an ink subtitle band",
+   "motion": "one continuous 30 fps camera move with long eases into holds, pose-swapped animal silhouettes, paper flicker at 12 Hz",
+   "texture": "knife cuts following fall lines and horizons, faceted low-poly terrain, billboard trees, paper fibre and ink mottling",
+   "energy": "calm",
+   "register": [
+    "cinematic",
+    "handmade",
+    "documentary"
+   ],
+   "needs": [],
+   "ui_fit": "low",
+   "ui_fit_reason": "A landscape print where words are only keywords carved into the world.",
+   "demo": null
+  },
+  {
+   "slug": "risograph",
+   "name": "Risograph Print",
+   "category": "Print & Printmaking",
+   "path": "styles/risograph/STYLE.md",
+   "summary": "Animation that looks printed frame by frame on a stencil duplicator, with two or three translucent spot inks overprinting on warm off-white paper, halftone dots, ink grain and plates that never quite register, in flat outline-free shapes.",
+   "palette": [
+    "#F4EEE2",
+    "#0078BF",
+    "#FFE800",
+    "#FF48B0",
+    "#00838A",
+    "#FF7477"
+   ],
+   "ground": "light",
+   "type": "heavy grotesque titles printed on one or two plates, geometric sans subtitles on a paper-white knockout strip",
+   "motion": "characters on twos with camera on ones, registration kicks on accents and drifts in held moments, roller-sweep plate arrivals",
+   "texture": "per-plate halftone at different screen angles, pinholes and feed streaks, misregistration fringes, paper fibre",
+   "energy": "measured",
+   "register": [
+    "handmade",
+    "retro",
+    "playful",
+    "editorial"
+   ],
+   "needs": [],
+   "ui_fit": "low",
+   "ui_fit_reason": "Flat silhouettes in two or three inks; fine interface detail would not survive.",
+   "demo": null
+  },
+  {
+   "slug": "rubber-hose",
+   "name": "1930s Rubber Hose Cartoon",
+   "category": "Cartoons",
+   "path": "styles/rubber-hose/STYLE.md",
+   "summary": "A black-and-white hand-inked early-1930s cartoon with noodle-limbed, white-gloved, pie-eyed characters over soft grey watercolour backgrounds, where every object squashes in time with a hot jazz band inside a worn 4:3 film print.",
+   "palette": [
+    "about six grey steps",
+    "character white",
+    "ink black"
+   ],
+   "ground": "mixed",
+   "type": "small-caps old-style serif on a near-black title-card plate with double rule, fat retro script titles with ink outline",
+   "motion": "characters on twos locked to a beat grid, whole-set breathing on the beat, anticipation and snap, iris transitions",
+   "texture": "constant-width ink with line boil, watercolour washes, gate weave, flicker, scratches, dust, vignette, film grain",
+   "energy": "lively",
+   "register": [
+    "retro",
+    "playful",
+    "handmade"
+   ],
+   "needs": [],
+   "ui_fit": "low",
+   "ui_fit_reason": "A greyscale character cartoon in a 4:3 gate; no place for interfaces.",
+   "demo": null
+  },
+  {
+   "slug": "satellite-briefing",
+   "name": "Satellite Briefing",
+   "category": "Instruments & Evidence",
+   "path": "styles/satellite-briefing/STYLE.md",
+   "summary": "Real georeferenced satellite imagery graded to an analyst's grey, annotated with thin white hairline measurements and one amber reading, carried by one continuous zoom from orbit to the ground and time scans inside a locked frame.",
+   "palette": [
+    "#070B0E",
+    "#A1A7A9",
+    "#F2F5F6",
+    "#FFBE55",
+    "rgb(46, 112, 206)"
+   ],
+   "ground": "dark",
+   "type": "light condensed grotesk reading, monospace instruments and dates, sans ground labels with leaders, serif only for claim layer and title",
+   "motion": "camera never stopping with log-space zooms and creeping holds, lines growing, scan-front time swaps, snapping reticle",
+   "texture": "nested imagery plates with local contrast, haloed hairlines, printed-map claim layer, light grain, vignette",
+   "energy": "measured",
+   "register": [
+    "documentary",
+    "technical",
+    "cinematic"
+   ],
+   "needs": [
+    "licence-clean georeferenced satellite or aerial imagery",
+    "sourced facts and measurements"
+   ],
+   "ui_fit": "low",
+   "ui_fit_reason": "The ground must be a real photograph of a place; rejects slides.",
+   "demo": null
+  },
+  {
+   "slug": "scifi-toon",
+   "name": "Sci-Fi Sitcom Toon",
+   "category": "Cartoons",
+   "path": "styles/scifi-toon/STYLE.md",
+   "summary": "An adult-animation sci-fi sitcom look with uniform thick near-black outlines that boil, flat fills with hard shadow shapes, big white eyes with tiny pupils, a glowing portal and a completely different flat palette for each world.",
+   "palette": [
+    "purple-black line",
+    "eye white",
+    "3-5 flat colours per world",
+    "one glow colour for the portal only"
+   ],
+   "ground": "mixed",
+   "type": "rounded heavy sans captions in white with thick black outline and a speaker pill, retro-terminal world tags",
+   "motion": "characters and boil on twos, camera and portal on ones, held poses with small acting, audio-driven lip-sync, swirl wipes",
+   "texture": "screen-space constant line weight with boil, flat colour bands, translucent flat glow rings, no gradients",
+   "energy": "lively",
+   "register": [
+    "playful",
+    "futuristic"
+   ],
+   "needs": [],
+   "ui_fit": "low",
+   "ui_fit_reason": "A dialogue comedy between cartoon characters across invented worlds.",
+   "demo": null
+  },
+  {
+   "slug": "scratch-film",
+   "name": "Scratch Film",
+   "category": "Film & Tape",
+   "path": "styles/scratch-film/STYLE.md",
+   "summary": "Direct animation where every picture is a cream scratch through warm black emulsion tinted with transparent dye, redrawn with a trembling hand fifteen times a second so lines boil and light glows through every cut.",
+   "palette": [
+    "#050403",
+    "#FFF4DC",
+    "#1FB39A",
+    "#2F86FF",
+    "#FF3220",
+    "#FFC81C"
+   ],
+   "ground": "dark",
+   "type": "heavy geometric sans filled with diagonal cuts for titles, sturdy monospace numbers, cream subtitles cut in left to right",
+   "motion": "everything stepped on twos at 15 drawings a second, marks appearing behind a hot point with flying chips, eased stepped camera",
+   "texture": "multi-pass needle lines with skips and chips, zigzag hatching for light, dye bristles, halation, dust, flicker and weave",
+   "energy": "lively",
+   "register": [
+    "handmade",
+    "cinematic",
+    "retro"
+   ],
+   "needs": [],
+   "ui_fit": "low",
+   "ui_fit_reason": "Bright areas must be hatched scratches on black; no flat fills or boxes.",
+   "demo": null
+  },
+  {
+   "slug": "security-xray",
+   "name": "Security X-ray",
+   "category": "Instruments & Evidence",
+   "path": "styles/security-xray/STYLE.md",
+   "summary": "Everything is seen through a dark baggage-screening console as a dual-energy X-ray image, organic matter orange, mixed green, metal blue and dense objects black, while an unseen operator boxes, zooms, measures, filters and stamps verdicts.",
+   "palette": [
+    "#080F1A",
+    "rgb(255,133,26)",
+    "rgb(115,235,51)",
+    "rgb(46,122,255)",
+    "rgb(255,178,58)",
+    "rgb(255,74,64)"
+   ],
+   "ground": "dark",
+   "type": "monospace English console chrome in caps, bold CJK sans operator labels with leaders, verdict stamps",
+   "motion": "constant-speed belt with inertial stops, fast precise operator boxes and zooms, scan-line sweeps between bags, slow CT orbits, 30 fps",
+   "texture": "thickness-based transmission colour with edge enhancement, detector grain and scanlines, additive CT glow, monitor bloom",
+   "energy": "measured",
+   "register": [
+    "technical",
+    "documentary",
+    "cinematic"
+   ],
+   "needs": [
+    "real sourced screening rules when the image is judged"
+   ],
+   "ui_fit": "low",
+   "ui_fit_reason": "Has its own console chrome, but subjects must be 3D objects seen by X-ray.",
+   "demo": null
+  },
+  {
+   "slug": "shadow-puppet",
+   "name": "Shadow Puppetry",
+   "category": "Traditional Crafts",
+   "path": "styles/shadow-puppet/STYLE.md",
+   "summary": "Chinese shadow theatre of jointed, lace-carved puppets in translucent dyed hide pressed against a woven cotton screen and lit from behind by flickering oil lamps, with visible rods, rivets and hand tremor.",
+   "palette": [
+    "warm lamp-lit cloth",
+    "raw hide",
+    "ink",
+    "vermilion",
+    "ochre",
+    "malachite"
+   ],
+   "ground": "light",
+   "type": "cream classical serif on a dark-lacquer storyteller's placard, titles as cut-out letters in hide plaques",
+   "motion": "24 fps gliding puppets with hand tremor and swinging pendulum parts, freeze poses on percussion hits, press-on and lift-off blur",
+   "texture": "multiplied hide transmission with carved holes, cloth weave, lamp hotspots and flicker, warm bloom and vignette, light grain",
+   "energy": "lively",
+   "register": [
+    "handmade",
+    "retro",
+    "cinematic"
+   ],
+   "needs": [],
+   "ui_fit": "low",
+   "ui_fit_reason": "Only carved profile puppets on lit cloth; text lives on a placard.",
+   "demo": null
+  },
+  {
+   "slug": "silent-film",
+   "name": "1920s Silent Film",
+   "category": "Film & Tape",
+   "path": "styles/silent-film/STYLE.md",
+   "summary": "An engraved-looking ink-and-wash drawing projected as a flickering, scratched 4:3 silver print between velvet theatre curtains, told through deadpan action in locked wide shots and a few ornate intertitle cards, with only a cinema piano.",
+   "palette": [
+    "silver monochrome",
+    "sepia print tint",
+    "print black",
+    "velvet curtain dark",
+    "at most one masked colour"
+   ],
+   "ground": "dark",
+   "type": "small-caps display serif and italic old-style serif on black intertitle cards with deco borders",
+   "motion": "action sampled at 16 fps under 24 fps print flicker and weave, undercranked chases, eased keyframed poses, iris transitions",
+   "texture": "inked contours, posterised wash steps, 45-degree hatching, silver grain, scratches, edge burn, halation, vignette",
+   "energy": "measured",
+   "register": [
+    "retro",
+    "cinematic",
+    "playful",
+    "handmade"
+   ],
+   "needs": [],
+   "ui_fit": "low",
+   "ui_fit_reason": "A wordless period drawing with a handful of intertitle cards.",
+   "demo": null
+  },
+  {
+   "slug": "silhouette-rhythm",
+   "name": "Silhouette Rhythm",
+   "category": "Graphic & Type",
+   "path": "styles/silhouette-rhythm/STYLE.md",
+   "summary": "Pure black silhouettes against a saturated sunset sky and its reflection on water change pose on every beat, and on the key beat figures, droplets and ripples freeze while the sky keeps sinking from gold to violet.",
+   "palette": [
+    "#090307",
+    "#FFF6DC",
+    "#FFB347",
+    "#FC4D2B",
+    "#E0245C",
+    "#380A52"
+   ],
+   "ground": "mixed",
+   "type": "heavy condensed sans title in cream on dark water, one word landing per beat, lower-left and never centred",
+   "motion": "poses snapping on the beat with small overshoot and holding, planted feet, freezes with a moving sky, whip pans with true blur, 30 fps",
+   "texture": "flat black shapes with thin sun-side rim and halo, volumetric rays, wobbling water reflections, glitter, light grain",
+   "energy": "lively",
+   "register": [
+    "cinematic",
+    "playful"
+   ],
+   "needs": [],
+   "ui_fit": "low",
+   "ui_fit_reason": "The subject is a detail-free black contour against a sun.",
+   "demo": null
+  },
+  {
+   "slug": "silkscreen-poster",
+   "name": "Silkscreen Travel Poster",
+   "category": "Print & Printmaking",
+   "path": "styles/silkscreen-poster/STYLE.md",
+   "summary": "A travel poster printed on camera in four to six opaque hard-edged inks, each laid by its own squeegee pull, with stepped colour bands instead of gradients, paper-white registration gaps and a dark information band printed last.",
+   "palette": [
+    "#F6CD98",
+    "#EE9A73",
+    "#9A7FA8",
+    "#3E7079",
+    "#1E3B3F",
+    "#FBE6B4"
+   ],
+   "ground": "mixed",
+   "type": "condensed display names and values printed into the sky, letter-spaced geometric sans labels in an info band",
+   "motion": "linear steady squeegee pulls one ink per beat, hinged screen lifts, diagonal re-ink sweeps, loose layers snapping into register, no fades",
+   "texture": "flat opaque inks with thickness rims and wet sheen, cream paper fibre, mottle and pinholes, visible mesh and ink bead",
+   "energy": "measured",
+   "register": [
+    "retro",
+    "handmade",
+    "editorial"
+   ],
+   "needs": [],
+   "ui_fit": "low",
+   "ui_fit_reason": "Prints places and flat product silhouettes as line-free ink shapes with a few facts.",
+   "demo": null
+  },
+  {
+   "slug": "sketchnote",
+   "name": "Sketchnote",
+   "category": "Sketch & Board",
+   "path": "styles/sketchnote/STYLE.md",
+   "summary": "One page of visual notes on warm white dot-grid paper drawn as you watch by a wobbling black fineliner, a grey marker for shadow and volume and one yellow marker for the thread that matters, ending on a pull-back to the whole page as a poster.",
+   "palette": [
+    "#FBFAF6",
+    "#1E1E22",
+    "#5B5852",
+    "translucent grey marker",
+    "rgba(255,205,40,.80)",
+    "#F5AA00"
+   ],
+   "ground": "light",
+   "type": "bold casual hand for banners and keywords, thin upright hand for notes, written stroke by stroke, subtitles on a taped paper slip",
+   "motion": "pen-speed drawing in outline, fill, marker, shadow, label order, smooth 24 fps camera riding the pen, line wobble boiling on twos",
+   "texture": "double-pass fineliner wobble, streaky multiply marker fills with pooled edges, one-direction grey drop shadows, paper grain",
+   "energy": "calm",
+   "register": [
+    "handmade",
+    "editorial",
+    "playful"
+   ],
+   "needs": [],
+   "ui_fit": "low",
+   "ui_fit_reason": "Everything is hand-drawn notes and icons on one page; rejects slides.",
+   "demo": null
+  },
+  {
+   "slug": "spreadsheet",
+   "name": "Spreadsheet Film",
+   "category": "Screens & Interfaces",
+   "path": "styles/spreadsheet/STYLE.md",
+   "summary": "A whole film inside one generic drawn spreadsheet window, where wide cells act as pixels holding faint values, conditional-format fills paint pictures, the formula bar types the lines and the camera is the sheet's own zoom and scroll.",
+   "palette": [
+    "#b8f25a",
+    "#e8382d",
+    "#2a2f6c",
+    "#ffb21f",
+    "#17120a",
+    "#dcdbd5"
+   ],
+   "ground": "light",
+   "type": "one grotesque for the whole interface, fixed-size formula bar, merged-cell labels and results, cell-comment subtitles",
+   "motion": "smooth zoom and scroll at 24 fps, cells hopping on the grid, ring and sweep paints with white flashes, evenly typed formulas",
+   "texture": "flat cell fills with grid lines, generic grey software shell, no gradients, shadows, blur or grain",
+   "energy": "lively",
+   "register": [
+    "corporate",
+    "technical",
+    "playful"
+   ],
+   "needs": [
+    "a dataset with a source"
+   ],
+   "ui_fit": "medium",
+   "ui_fit_reason": "A flat software window with short text, but only its own drawn spreadsheet shell.",
+   "demo": null
+  },
+  {
+   "slug": "spy-titles",
+   "name": "60s Spy Title Sequence",
+   "category": "Graphic & Type",
+   "path": "styles/spy-titles/STYLE.md",
+   "summary": "A 1960s-style opening title sequence in four flat opaque inks of hand-cut paper, where profile silhouettes chase an object through sets built out of the credit lettering and every brass stab is a hard cut.",
+   "palette": [
+    "#1b1714",
+    "#efe4c9",
+    "#d23a22",
+    "#e2a52a"
+   ],
+   "ground": "mixed",
+   "type": "condensed display credits re-cut letter by letter and used as architecture, custom cut title glyphs, subtitles on a tilted paper strip",
+   "motion": "puppets on twos with camera and credit slides on ones, credits stopping dead on the beat, stop-time freezes, strip shatters, no dissolves",
+   "texture": "scissor-wobbled cached edges, cut gaps and small paper shadows between pieces, paper mottling, ink voids, film grain",
+   "energy": "lively",
+   "register": [
+    "retro",
+    "playful",
+    "cinematic",
+    "handmade"
+   ],
+   "needs": [],
+   "ui_fit": "low",
+   "ui_fit_reason": "Silhouettes and credit letters in four inks; nothing detailed survives the abstraction.",
+   "demo": null
+  },
+  {
+   "slug": "stained-glass",
+   "name": "Stained Glass",
+   "category": "Traditional Crafts",
+   "path": "styles/stained-glass/STYLE.md",
+   "summary": "A medieval stained-glass window viewed from inside a dark stone hall, with cut coloured glass in black lead and brown painted detail that glows only where sunlight passes and throws soft coloured patches on the floor.",
+   "palette": [
+    "cobalt",
+    "ruby",
+    "gold",
+    "green",
+    "murrey",
+    "greenish white"
+   ],
+   "ground": "dark",
+   "type": "old-style serif on a parchment banderole for subtitles, gilded Roman capitals incised in stone for titles",
+   "motion": "figures stepping piece by piece at 8 fps while light, camera and dust move at 24 fps, racing cracks, pieces sliding along leads",
+   "texture": "streaked bubbled glass with aged edges, lead cames with solder, grisaille matting, light shafts with dust, bloom, ashlar and flagstones",
+   "energy": "calm",
+   "register": [
+    "handmade",
+    "cinematic",
+    "retro"
+   ],
+   "needs": [],
+   "ui_fit": "low",
+   "ui_fit_reason": "Pictures are leaded glass pieces; text only on a scroll or carved stone.",
+   "demo": null
+  },
+  {
+   "slug": "stick-explainer",
+   "name": "Stick-figure Explainer",
+   "category": "Sketch & Board",
+   "path": "styles/stick-explainer/STYLE.md",
+   "summary": "Faceless stick people of one even line weight on flat warm paper act out an argument along a ground line, joining hands into single continuous curves so crowds become chains, rings and shapes that one red-orange pulse runs through.",
+   "palette": [
+    "#F3F0EA",
+    "#24242C",
+    "#9C978C",
+    "#E2DDD2",
+    "#EB4A2A",
+    "#E9E4DA"
+   ],
+   "ground": "light",
+   "type": "one geometric sans, left-aligned big statement or number with a meaning line and a small source line, boxless subtitles with an accent bar",
+   "motion": "60 fps damped-spring pose changes with anticipation and late forearms, pop-ins with overshoot, log-zoom pull-backs, paper and margins fixed",
+   "texture": "round-capped constant strokes on very fine matte paper grain, no gradients, shadows or fibres",
+   "energy": "measured",
+   "register": [
+    "editorial",
+    "playful"
+   ],
+   "needs": [],
+   "ui_fit": "low",
+   "ui_fit_reason": "The figures are the diagram; the file rejects decks and panels.",
+   "demo": null
+  },
+  {
+   "slug": "swiss-motion",
+   "name": "Swiss Motion Graphics",
+   "category": "Graphic & Type",
+   "path": "styles/swiss-motion/STYLE.md",
+   "summary": "International Typographic Style in motion: flat paper, black type and bars, light greys and one saturated signal colour on a twelve-column grid, with giant numerals beside tiny notes and every element snapping into place on a beat.",
+   "palette": [
+    "#EAE9E5",
+    "#FFFFFF",
+    "#111111",
+    "#E30613"
+   ],
+   "ground": "light",
+   "type": "one neo-grotesque family in several weights, flush left and ragged right, subtitles set into the layout, small caption rows with hairline rules",
+   "motion": "one precise ease and linear only, snaps landing on beats, clip-reveals and wipes instead of fades, knife-cut deletions, smooth 24 fps",
+   "texture": "flat rectangles and grid lines with no gradients, shadows, particles or grain",
+   "energy": "measured",
+   "register": [
+    "editorial",
+    "corporate"
+   ],
+   "needs": [],
+   "ui_fit": "medium",
+   "ui_fit_reason": "Flat grid layouts carry short text and feature lists, but device renders are excluded.",
+   "demo": null
+  },
+  {
+   "slug": "teardown",
+   "name": "Exploded Teardown",
+   "category": "Line Diagrams",
+   "path": "styles/teardown/STYLE.md",
+   "summary": "A real product rebuilt from its own engineering files and lit like a studio packshot on dark graphite, its layers lifting apart along one axis while a travelling camera dives between them and thin leaders and dimension lines name each part.",
+   "palette": [
+    "#34363a",
+    "#0d0e10",
+    "#f1efe9",
+    "#ff6b3d"
+   ],
+   "ground": "dark",
+   "type": "medium-weight sans part names, monospace specs and dimensions with units, two-digit accent index, boxless centred subtitles",
+   "motion": "staggered eased layer separation and quicker closing, continuous orbits and macro dollies, labels drawing in, 24 fps on ones",
+   "texture": "physically based plastics, metals and boards painted from layout files, warm key and cool rim light, soft contact shadow, depth of field",
+   "energy": "measured",
+   "register": [
+    "technical",
+    "cinematic",
+    "corporate"
+   ],
+   "needs": [
+    "the product's CAD, PCB layout and BOM files, or published dimensions",
+    "sourced facts for every number shown"
+   ],
+   "ui_fit": "low",
+   "ui_fit_reason": "Built to take physical hardware apart from CAD; rejects slides.",
+   "demo": null
+  },
+  {
+   "slug": "telestrator",
+   "name": "Sports Telestrator",
+   "category": "Edit & Documentary",
+   "path": "styles/telestrator/STYLE.md",
+   "summary": "A televised sports-analysis segment over real match footage that plays, rewinds and freezes the clip, then draws glowing marker rings, arrows and red space patches on the picture inside a studio show's corner bug, score bar and yellow wipe.",
+   "palette": [
+    "#FFD400",
+    "#3FD8FF",
+    "#FF3B30",
+    "#F4F1E8",
+    "#0C1411",
+    "#080C0E"
+   ],
+   "ground": "mixed",
+   "type": "black-weight CJK sans labels on dark cards with a coloured bar, condensed italic numbers, monospace source clock, two-line subtitle bar",
+   "motion": "live play, tape rewind, flash-and-punch freezes, blended slow motion, lines drawn along their length, slanted band wipes, 30 fps",
+   "texture": "graded broadcast footage, outlined glowing marker strokes with slight wobble, spotlight darkening, dark gridded board pages, light grain",
+   "energy": "lively",
+   "register": [
+    "documentary",
+    "technical"
+   ],
+   "needs": [
+    "match footage the user owns or with a clear licence",
+    "sourced match facts"
+   ],
+   "ui_fit": "low",
+   "ui_fit_reason": "Draws on wide-camera sports footage; boards only summarise counted data.",
+   "demo": null
+  },
+  {
+   "slug": "text-flash-cuts",
+   "name": "Text Flash Cuts",
+   "category": "Graphic & Type",
+   "path": "styles/text-flash-cuts/STYLE.md",
+   "summary": "Avant-garde TV anime grammar in red, black and paper white: giant heavy Mincho characters flashing for a few frames, buildings reduced to flat symbolic geometry, and cel characters shown only as silhouettes, flat mid-shots or frame-filling fragments.",
+   "palette": [
+    "#d4162b",
+    "#0a0a0c",
+    "#f2efe8",
+    "#8d8a84"
+   ],
+   "ground": "mixed",
+   "type": "900-weight Mincho-style serif glyphs up to full frame and in vertical columns, small heavy sans notes, one italic serif English line, never centred",
+   "motion": "editing as animation on a 150 BPM grid at 30 fps, 2-9 frame cards that slam and jitter, stepped approaches, a whip head tilt, red-black inversions",
+   "texture": "hard-edged flat polygons and thin-line cel art with one shadow tone, no blur, glow or grain",
+   "energy": "intense",
+   "register": [
+    "cinematic",
+    "editorial"
+   ],
+   "needs": [
+    "image generator for the characters",
+    "optional user character designs, logos or product images"
+   ],
+   "ui_fit": "low",
+   "ui_fit_reason": "Cards hold single giant glyphs; pictures are characters and symbolic buildings.",
+   "demo": null
+  },
+  {
+   "slug": "thermal-camera",
+   "name": "Thermal Camera",
+   "category": "Instruments & Evidence",
+   "path": "styles/thermal-camera/STYLE.md",
+   "summary": "The scene as a radiometric thermal camera reads it: a coarse, slightly noisy iron-palette image where brightness is temperature, carrying the camera's own scale bar, spot meters, boxes and isotherm, revealed from the ordinary picture by a scan line or split.",
+   "palette": [
+    "#000008",
+    "#4D0894",
+    "#DB3352",
+    "#FA7812",
+    "#FFBF21",
+    "#2BD14A"
+   ],
+   "ground": "dark",
+   "type": "monospace readings, scale ends and time stamp, sans labels on leader lines, white with dark halo",
+   "motion": "steady mechanical scan lines, per-frame sensor noise, readouts refreshing at about 6 Hz, rising plumes, locked comparisons, 30 fps",
+   "texture": "low-resolution sensor grid upsampled with optics blur, column stripes and lens shading against a natural-colour visible pass, light grain",
+   "energy": "measured",
+   "register": [
+    "technical",
+    "documentary",
+    "cinematic"
+   ],
+   "needs": [
+    "a physically plausible heat model of the subject"
+   ],
+   "ui_fit": "low",
+   "ui_fit_reason": "Shows heat on physical scenes; its only interface is camera instruments.",
+   "demo": null
+  },
+  {
+   "slug": "tilt-shift",
+   "name": "Tilt-Shift Miniature",
+   "category": "3D & Miniature",
+   "path": "styles/tilt-shift/STYLE.md",
+   "summary": "A photoreal place seen from high above through a tilt-shift lens, with only a thin horizontal strip in focus, saturated sunny model-railway colour and stuttering time-lapse traffic and crowds, so the whole world reads as a tabletop miniature.",
+   "palette": [
+    "pale warm buildings",
+    "candy accents",
+    "saturated greens",
+    "dark ground surfaces",
+    "clean blue shadows"
+   ],
+   "ground": "mixed",
+   "type": "subtitles as a panel in the place's own signage language with a sign-revival sans, monospace time-lapse clock, titles as letters in the world",
+   "motion": "world stepped at a low rate on the musical grid while the camera stays smooth, drops from fast-forward to real time, dives and rises",
+   "texture": "blur band mixed with physical depth of field, hard sun with sharp shadows, strong saturation grade, grimy detailed facades, vignette",
+   "energy": "lively",
+   "register": [
+    "cinematic",
+    "playful",
+    "documentary"
+   ],
+   "needs": [],
+   "ui_fit": "low",
+   "ui_fit_reason": "A photoreal aerial miniature; the file says it has no UI.",
+   "demo": null
+  },
+  {
+   "slug": "transit-map",
+   "name": "Transit Map",
+   "category": "Data & Maps",
+   "path": "styles/transit-map/STYLE.md",
+   "summary": "A metro schematic printed on a paper sheet lying on a dark table, with lines held to eight directions, white stops and black-outlined interchange capsules, drawn on by glowing pen tips under a real perspective camera with shallow focus.",
+   "palette": [
+    "#F2EEE5",
+    "#1B1C1E",
+    "#4A4740",
+    "#BCD6EA",
+    "#E3002B",
+    "#24346E"
+   ],
+   "ground": "light",
+   "type": "neutral grotesk and matching CJK sans printed on the sheet in two single-language lines, heavy date callouts, corner cartouche, rolling-drum counter",
+   "motion": "pen tips on monotone keyframes with stops popping behind them, falling interchange capsules with rings, tip rides, low sweeps and pull-backs, 30 fps",
+   "texture": "flat inks multiplied by paper tooth and fibres, one raking light with sheen at tilt, sheet edge with contact shadow, depth of field, light grain",
+   "energy": "measured",
+   "register": [
+    "editorial",
+    "technical",
+    "documentary"
+   ],
+   "needs": [
+    "real, cross-checked network data (lines, stations, dates), or an invented network declared on screen"
+   ],
+   "ui_fit": "low",
+   "ui_fit_reason": "Everything must be an octilinear network printed on a sheet; rejects slides.",
+   "demo": "styles/transit-map/poster.jpg"
+  },
+  {
+   "slug": "ukiyoe",
+   "name": "Ukiyo-e",
+   "category": "Traditional Crafts",
+   "path": "styles/ukiyoe/STYLE.md",
+   "summary": "Every shot is a complete Edo-style woodblock print on washi: flat colour blocks slightly out of register under a carved black key line, wiped bokashi gradients, woodgrain and rubbing marks, a title cartouche and a red seal, with a camera sliding between sheets like a handscroll.",
+   "palette": [
+    "Prussian blue",
+    "pale blue",
+    "beni red",
+    "ochre",
+    "greens",
+    "sumi black"
+   ],
+   "ground": "light",
+   "type": "Mincho serif in ink on a bordered cream cartouche with a red seal, brush-font view titles in a vertical cartouche",
+   "motion": "mostly still sheets with one or two small actions stepped at 8-12 fps, camera on ones, block-by-block printing reveals, stamped seals",
+   "texture": "washi fibres, woodgrain and baren streaks in colour blocks, goma-zuri specks, registration offsets, tapered variable key lines",
+   "energy": "calm",
+   "register": [
+    "handmade",
+    "retro",
+    "cinematic"
+   ],
+   "needs": [],
+   "ui_fit": "low",
+   "ui_fit_reason": "Flat landscape prints with small figures; type only as cartouches and seals.",
+   "demo": null
+  },
+  {
+   "slug": "urban-sketch",
+   "name": "Urban Sketch · Pen & Wash",
+   "category": "Painting & Illustration",
+   "path": "styles/urban-sketch/STYLE.md",
+   "summary": "A sketchbook page drawn on location, with thin wobbling sepia fineliner lines that overshoot and never quite close, loose transparent watercolour sitting off the lines, and edges fraying into dabs on cream cold-press paper with handwritten margin notes.",
+   "palette": [
+    "#c3c96f",
+    "#7fa04a",
+    "#9fbcd6",
+    "#d8c6a0",
+    "dark sepia ink",
+    "cream paper"
+   ],
+   "ground": "light",
+   "type": "all text as handwriting on the page, a scrawled corner note of date and place, casual-hand titles left-aligned in the margin",
+   "motion": "figures boiling at 12 fps on a static page, stroke-order draw-on, colour blooming through a wet front, smooth spring-follow 2D camera",
+   "texture": "near-constant ink line with gaps, misregistered multiply washes with dried edges and granulation, paper mottling and tooth, dabbed page edge",
+   "energy": "calm",
+   "register": [
+    "handmade",
+    "documentary",
+    "playful"
+   ],
+   "needs": [],
+   "ui_fit": "low",
+   "ui_fit_reason": "Location drawing of places and people; all text must be handwriting.",
+   "demo": null
+  },
+  {
+   "slug": "vintage-collage",
+   "name": "Vintage Engraving Collage",
+   "category": "Print & Printmaking",
+   "path": "styles/vintage-collage/STYLE.md",
+   "summary": "A magazine collage on a paper table, where cut-outs of public-domain engravings, stamps and halftone clippings with thin white margins sit over torn sheets of flat colour and move like stepped cut-out animation with paper thickness and real shadows.",
+   "palette": [
+    "#ECDFC2",
+    "#F6EEDB",
+    "#221C17",
+    "#C65F3A",
+    "#2F7F7A",
+    "#E1AB3B"
+   ],
+   "ground": "light",
+   "type": "every word printed on its own paper slip: old-style serif titles, typewriter slips typing out, ransom-letter hero words, stacked subtitle slips",
+   "motion": "paper pieces on twos with overshoot, settle and hand jitter, drops, pinned swings, flips and substitutions, smooth rostrum camera",
+   "texture": "scanned engraved line and 45-degree halftone, torn fibre fringes, cut edges and height-dependent shadows, mottled old paper, grain",
+   "energy": "lively",
+   "register": [
+    "retro",
+    "handmade",
+    "editorial",
+    "playful"
+   ],
+   "needs": [
+    "public-domain or CC0 printed matter (engravings, stamps, photographs)"
+   ],
+   "ui_fit": "low",
+   "ui_fit_reason": "Every figure must be a cut-out of real old printed matter.",
+   "demo": null
+  },
+  {
+   "slug": "visual-investigation",
+   "name": "Visual Investigation",
+   "category": "Edit & Documentary",
+   "path": "styles/visual-investigation/STYLE.md",
+   "summary": "A cold dark evidence desk where greyscale footage, photographs, scanned documents, sound and maps of one real event sit in hard-edged panels on one shared clock, with frozen frames circled in red, quotes highlighted on the page and links converging on one map.",
+   "palette": [
+    "#0B0C0E",
+    "#141619",
+    "#2E3238",
+    "#ECEAE4",
+    "#8B9097",
+    "#FF4A2E"
+   ],
+   "ground": "dark",
+   "type": "bold CJK sans headings and findings, monospace source tags and timecodes, italic serif quotes, bilingual one-line subtitles",
+   "motion": "elements cutting in with a short white flash, circles and links drawn on, highlight wipes, hard cuts on a half-second grid, slow pushes inside frames, 30 fps",
+   "texture": "one greyscale grade and one grain on all sources, 1 px panel frames, thin schematic line work, paper-coloured telegram cards",
+   "energy": "measured",
+   "register": [
+    "documentary",
+    "technical",
+    "editorial"
+   ],
+   "needs": [
+    "real footage, documents and photographs of the event with clear licences",
+    "sourced facts with inferences listed"
+   ],
+   "ui_fit": "low",
+   "ui_fit_reason": "Panels hold evidence of a real event, not product screens; rejects slides.",
+   "demo": null
+  },
+  {
+   "slug": "watercolor",
+   "name": "Watercolor Brush",
+   "category": "Painting & Illustration",
+   "path": "styles/watercolor/STYLE.md",
+   "summary": "A hand-painted journal page on warm fibrous cotton paper that paints itself in translucent overlapping brush strokes with dry-brush gaps and no vector lines, beside handwritten notes with pen leader lines.",
+   "palette": [
+    "warm paper",
+    "warm near-black ink",
+    "lighter brown ink",
+    "3-5 transparent hues per scene",
+    "one accent such as vermilion"
+   ],
+   "ground": "light",
+   "type": "elegant serif titles and boxless italic subtitles over a paper halo, handwriting notes with leaders, small wide-tracked mono for measured labels",
+   "motion": "objects painting in stroke by stroke with structure first, gentle sway once finished, brush-edge wipes, mist erasing to paper, smooth 60 fps",
+   "texture": "variable-width wash ribbons with broken bristle tracks, pooled multi-pass edges, parallax wash layers with mist bands, paper fibres and grain",
+   "energy": "calm",
+   "register": [
+    "handmade",
+    "documentary",
+    "editorial"
+   ],
+   "needs": [],
+   "ui_fit": "low",
+   "ui_fit_reason": "Everything is painted strokes on paper; no vector lines or flat panels.",
+   "demo": null
+  },
+  {
+   "slug": "white-model",
+   "name": "Projection-Mapped Model",
+   "category": "Data & Maps",
+   "path": "styles/white-model/STYLE.md",
+   "summary": "A matte white massing model of a real place on a plinth in a dark room, onto which a projector throws data as coloured light one layer at a time, shot with macro glides, slow orbits and shallow focus.",
+   "palette": [
+    "#F3F3F1",
+    "near-black room",
+    "warm amber accent",
+    "blue-to-cyan-to-white ramp",
+    "violet-to-magenta-to-peach ramp",
+    "projected deep blue shade"
+   ],
+   "ground": "dark",
+   "type": "very light grotesk figure in a left-third readout, light sans labels, monospace instruments and years, pin tags on dark plates",
+   "motion": "continuous slow camera, soft-edged washes of light, buildings switching on one by one, levels climbing facades, a real sun clock sweeping shadows",
+   "texture": "matte white extrusions lit by projected light that falls off on turned faces and spills onto the plinth, depth of field, bloom, light grain",
+   "energy": "calm",
+   "register": [
+    "technical",
+    "documentary",
+    "cinematic",
+    "corporate"
+   ],
+   "needs": [
+    "open building footprint and height data of the real place",
+    "sourced or computed figures for every number"
+   ],
+   "ui_fit": "low",
+   "ui_fit_reason": "Projects data onto a physical city model; readouts are one figure per layer.",
+   "demo": null
+  },
+  {
+   "slug": "whiteboard",
+   "name": "Whiteboard Explainer",
+   "category": "Sketch & Board",
+   "path": "styles/whiteboard/STYLE.md",
+   "summary": "An explainer written live on one glossy dry-erase board in real stroke order by floating markers with no hand, with movable magnets, an eraser that leaves ghosts and a camera that travels between regions of the board instead of cutting.",
+   "palette": [
+    "#23262c",
+    "#2a5cb3",
+    "#d97757",
+    "warm white board"
+   ],
+   "ground": "light",
+   "type": "single-line handwriting written stroke by stroke for all board text, subtitles on an off-white rounded label in a handwriting-like face",
+   "motion": "slow-fast-slow strokes solved to finish on the spoken word, pen hops with lifting shadows, sliding magnets, camera riding the pen with motion blur",
+   "texture": "multiply marker ink with pooled starts, dry streaks and speckle, faint ghost marks, drifting window sheen, glossy props with cast shadows",
+   "energy": "measured",
+   "register": [
+    "handmade",
+    "editorial",
+    "technical"
+   ],
+   "needs": [],
+   "ui_fit": "low",
+   "ui_fit_reason": "Everything is marker handwriting and simple drawn geometry on a board.",
+   "demo": null
+  },
+  {
+   "slug": "woodcut",
+   "name": "Woodcut Print",
+   "category": "Print & Printmaking",
+   "path": "styles/woodcut/STYLE.md",
+   "summary": "Each shot is one relief-print plate of black ink on laid paper inside a fixed margin, where light exists only as knife cuts that follow the form and grow stroke by stroke, with at most one colour plate glowing out of the carved white.",
+   "palette": [
+    "near-black ink",
+    "warm laid-paper white",
+    "raw wood (block shots only)",
+    "one colour plate such as burnt copper-orange"
+   ],
+   "ground": "dark",
+   "type": "letterpress old-style serif captions in the paper margin below the plate, titles carved into the block and mirrored until printed",
+   "motion": "cuts revealed stroke by stroke, characters on twos with camera and fire on ones, misregistered hard cuts, an ink-press-and-peel paper transition",
+   "texture": "separate chipped tapered cuts with width by tone, knife burr, uneven ink, wood-grain streaks, specks, a slightly misregistered colour plate",
+   "energy": "measured",
+   "register": [
+    "handmade",
+    "retro",
+    "cinematic"
+   ],
+   "needs": [],
+   "ui_fit": "low",
+   "ui_fit_reason": "Black block with carved light; text only as margin captions or carved titles.",
+   "demo": null
+  }
+ ]
+}

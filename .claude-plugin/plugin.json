@@ -1,0 +1,10 @@
+{
+  "name": "phro-showcase",
+  "version": "0.1.0",
+  "description": "Turns a live service or an AI-tool repository into a portfolio showcase page: explores the product, picks the scenes worth showing, captures or draws them, and builds a static page behind quality gates.",
+  "author": { "name": "thatshoon" },
+  "homepage": "https://github.com/ThatsHoon/phro-showcase",
+  "repository": "https://github.com/ThatsHoon/phro-showcase",
+  "license": "MIT",
+  "keywords": ["portfolio", "showcase", "screenshots", "motion-graphics", "case-study"]
+}
