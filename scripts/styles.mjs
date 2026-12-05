@@ -162,7 +162,7 @@ export function proofPage(run, { index = loadIndex(), shot = null } = {}) {
     const vars = Object.entries(t).filter(([k]) => k !== "ground" && k !== "approx").map(([k, v]) => `--${k}:${v}`).join(";");
     return `<section class="proof" style="${esc(vars)}">
   <header><span class="rank">${i + 1}</span><b>${esc(style.name)}</b><code>${esc(entry.slug)}</code><i>score ${entry.score}</i></header>
-  <div class="frame">
+  <div class="frame${shot ? " page" : ""}">
     <p class="eyebrow">${esc(style.category)}</p>
     <h3>${esc(data.title)}</h3>
     <p class="sub">${esc(data.tagline)}</p>
@@ -189,6 +189,13 @@ body{margin:0;padding:28px;background:#77777c;font:15px/1.4 "Pretendard Variable
 .frame img{display:block;width:100%;margin-top:22px;border-radius:10px 10px 0 0;border:1px solid var(--line);box-shadow:0 20px 50px -20px rgba(0,0,0,.5)}
 .card{margin-top:22px;background:var(--bg-2);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:4px}
 .card span{color:var(--muted)}
+.frame.page{background:#fbfaff;color:#16141f;text-align:center;background-image:radial-gradient(55% 46% at 10% 90%,color-mix(in oklab,var(--accent) 30%,transparent),transparent 70%),radial-gradient(60% 50% at 90% 90%,color-mix(in oklch,var(--accent),#ff6fae 60%) 0%,transparent 70%)}
+.frame.page .eyebrow{color:color-mix(in oklab,var(--accent) 58%,#16141f)}
+.frame.page .sub{color:#5e5a6b}
+.frame.page .row{justify-content:center}
+.frame.page .chip{background:var(--accent);color:#111}
+.frame.page .chip.plain{background:#fff;color:#16141f;border-color:rgba(22,20,31,.08)}
+.frame.page img{border:6px solid #14121c;border-bottom:0;border-radius:14px 14px 0 0}
 .proof footer{padding:10px 16px 14px;font-size:12px;opacity:.75}
 </style>
 ${cards}

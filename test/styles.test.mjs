@@ -132,3 +132,12 @@ test("apply carries the style's texture, motion and its full document into the r
   assert.equal(saved.motion, "cut");
   assert.match(readFileSync(join(dir, "styles", "STYLE.md"), "utf8"), /Native moves/);
 });
+
+test("with a screenshot the proof shows the light page with the style's accent and font, not the style's ground", () => {
+  const dir = run({ ground: "dark", register: ["technical"], energy: "lively" });
+  pickStyles(dir, { index, top: 3 });
+  const html = readFileSync(proofPage(dir, { index, shot: "../shots/hero.png" }), "utf8");
+  assert.match(html, /<div class="frame page"/);
+  assert.match(html, /\.frame\.page\{[^}]*background:#fbfaff/);
+  assert.ok(html.includes("../shots/hero.png"));
+});

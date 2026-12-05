@@ -13,7 +13,7 @@ export function initScenes(run) {
   const dir = join(run, "scenes");
   mkdirSync(dir, { recursive: true });
   for (const name of ["kit.js", "kit.css"]) copyFileSync(join(KIT, name), join(dir, name));
-  if (!existsSync(join(dir, "theme.css"))) writeFileSync(join(dir, "theme.css"), "");
+  for (const name of ["theme.css", "native.css"]) if (!existsSync(join(dir, name))) writeFileSync(join(dir, name), "");
   return dir;
 }
 

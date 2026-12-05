@@ -47,6 +47,10 @@ test("initScenes puts the kit into the run without touching existing scenes", ()
   initScenes(dir);
   assert.ok(existsSync(join(dir, "scenes", "kit.js")));
   assert.ok(existsSync(join(dir, "scenes", "kit.css")));
+  assert.equal(readFileSync(join(dir, "scenes", "native.css"), "utf8"), "");
+  writeFileSync(join(dir, "scenes", "native.css"), ".stage{}");
+  initScenes(dir);
+  assert.equal(readFileSync(join(dir, "scenes", "native.css"), "utf8"), ".stage{}");
   assert.equal(readFileSync(join(dir, "scenes", "01-good.html"), "utf8"), good);
 });
 

@@ -11,6 +11,7 @@ A scene is one HTML file in `scenes/` that draws any moment of itself from the t
 <meta charset="utf-8">
 <link rel="stylesheet" href="kit.css">
 <link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="native.css">
 <script src="kit.js"></script>
 <style>
   #title { left: 90px; top: 110px; }
@@ -90,6 +91,7 @@ A still or a GIF is also a file to hand over as it is (README, a post, a slide).
 
 1. Name the style's native mark from those sections: a brushed edge, a halftone dot, a blueprint line with dimension ticks, a paper cut with a drop shadow.
 2. Draw that mark in real code (SVG filter, canvas, CSS mask) in one scene and export a still. If the still could belong to another style once the colours are swapped, the mark is not there yet.
-3. Reuse that code in every scene: the frames around terminals, the wires, the highlights. Kit classes stay for text and layout.
+3. Put it in `scenes/native.css` (created empty by `scene.mjs init`, never overwritten) and link it after `theme.css` in every scene: the stage, the frames around terminals, the wires, the highlights. Kit classes stay for text and layout.
+4. Check the kit against the style's "not" list. The kit's terminal has traffic-light dots and a second highlight hue; a style that forbids them overrides them in `native.css`.
 
 Canvas and SVG drawn in `render(t)` obey the same contract: the frame depends on `t` alone, and any noise is seeded.
