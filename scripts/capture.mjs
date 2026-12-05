@@ -1,98 +1,11 @@
-import { spawn } from "node:child_process";
-import { copyFileSync, existsSync, mkdtempSync, readFileSync, writeFileSync, mkdirSync, rmSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { copyFileSync, existsSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
+import { evaluate, findBrowser, launch } from "./browser.mjs";
 
 export const VIEWPORT = { width: 1440, height: 900, scale: 2 };
 export const MOBILE = { width: 390, height: 844, scale: 3 };
 const LOADING = ["불러오는 중", "Loading…", "Loading..."];
-
-export function findBrowser() {
-  const local = process.env.LOCALAPPDATA ?? "";
-  const candidates = [
-    process.env.SHOWCASE_BROWSER,
-    "C:/Program Files/Google/Chrome/Application/chrome.exe",
-    "C:/Program Files (x86)/Google/Chrome/Application/chrome.exe",
-    local && join(local, "Google/Chrome/Application/chrome.exe"),
-    "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
-    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
-    "/usr/bin/google-chrome",
-    "/usr/bin/chromium",
-  ];
-  return candidates.find((p) => p && existsSync(p)) ?? null;
-}
-
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-
-class Cdp {
-  constructor(ws) {
-    this.ws = ws;
-    this.seq = 0;
-    this.pending = new Map();
-    this.waiters = [];
-    ws.addEventListener("message", (event) => {
-      const msg = JSON.parse(event.data);
-      if (msg.id && this.pending.has(msg.id)) {
-        const { ok, fail } = this.pending.get(msg.id);
-        this.pending.delete(msg.id);
-        if (msg.error) fail(new Error(`${msg.error.message}`));
-        else ok(msg.result);
-      } else if (msg.method) {
-        for (const w of [...this.waiters]) {
-          if (w.method === msg.method && w.sessionId === msg.sessionId) {
-            this.waiters.splice(this.waiters.indexOf(w), 1);
-            w.ok(msg.params);
-          }
-        }
-      }
-    });
-  }
-  send(method, params = {}, sessionId) {
-    const id = ++this.seq;
-    this.ws.send(JSON.stringify({ id, method, params, sessionId }));
-    return new Promise((ok, fail) => this.pending.set(id, { ok, fail }));
-  }
-  once(method, sessionId, timeoutMs) {
-    return new Promise((ok, fail) => {
-      const waiter = { method, sessionId, ok };
-      this.waiters.push(waiter);
-      setTimeout(() => {
-        const i = this.waiters.indexOf(waiter);
-        if (i >= 0) { this.waiters.splice(i, 1); fail(new Error(`${method} not seen in ${timeoutMs}ms`)); }
-      }, timeoutMs);
-    });
-  }
-}
-
-export async function launch(browserPath) {
-  const profile = mkdtempSync(join(tmpdir(), "showcase-profile-"));
-  const proc = spawn(browserPath, [
-    "--headless=new", "--remote-debugging-port=0", `--user-data-dir=${profile}`,
-    "--no-first-run", "--no-default-browser-check", "--hide-scrollbars", "--mute-audio",
-    "--disable-extensions", "--force-color-profile=srgb", "--disable-lcd-text", "--disable-breakpad", "--disable-crash-reporter",
-    "--no-service-autorun", "--disable-background-networking", "about:blank",
-  ], { stdio: "ignore" });
-  const portFile = join(profile, "DevToolsActivePort");
-  for (let i = 0; i < 100 && !existsSync(portFile); i++) await sleep(100);
-  if (!existsSync(portFile)) { proc.kill(); throw new Error("browser did not open a DevTools port"); }
-  const [port, path] = readFileSync(portFile, "utf8").trim().split("\n");
-  const ws = new WebSocket(`ws://127.0.0.1:${port}${path}`);
-  await new Promise((ok, fail) => { ws.addEventListener("open", ok); ws.addEventListener("error", fail); });
-  const cdp = new Cdp(ws);
-  const exited = new Promise((r) => proc.once("exit", r));
-  const close = async () => {
-    try { await Promise.race([cdp.send("Browser.close"), sleep(3000)]); } catch {}
-    ws.close();
-    await Promise.race([exited, sleep(5000)]);
-    if (proc.exitCode === null) { proc.kill(); await Promise.race([exited, sleep(3000)]); }
-    if (process.platform === "win32") {
-      await new Promise((r) => spawn("taskkill", ["/PID", String(proc.pid), "/T", "/F"], { stdio: "ignore" }).once("exit", r));
-    }
-    rmSync(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 300 });
-  };
-  return { cdp, close };
-}
 
 function readyScript() {
   return async ({ ready, timeout, loading }) => {
@@ -180,16 +93,6 @@ function actionScript() {
 function styleScript(hide) {
   const css = `*,*::before,*::after{animation-duration:0s!important;animation-delay:0s!important;transition:none!important;caret-color:transparent!important}${hide.length ? `${hide.join(",")}{display:none!important}` : ""}`;
   return `(() => { const add = () => { if (document.getElementById("__showcase_style")) return; const s = document.createElement("style"); s.id = "__showcase_style"; s.textContent = ${JSON.stringify(css)}; (document.head || document.documentElement).appendChild(s); }; if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", add); else add(); new MutationObserver(add).observe(document, { childList: true, subtree: true }); })();`;
-}
-
-export async function evaluate(cdp, session, fn, arg) {
-  const { result, exceptionDetails } = await cdp.send("Runtime.evaluate", {
-    expression: `(${fn.toString()})(${JSON.stringify(arg)})`,
-    awaitPromise: true,
-    returnByValue: true,
-  }, session);
-  if (exceptionDetails) throw new Error(exceptionDetails.exception?.description?.split("\n")[0] ?? exceptionDetails.text);
-  return result.value;
 }
 
 export async function setViewport(cdp, session, name = "desktop", scale = null) {

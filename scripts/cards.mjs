@@ -1,7 +1,8 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
-import { evaluate, findBrowser, launch, openTab } from "./capture.mjs";
+import { evaluate, findBrowser, launch } from "./browser.mjs";
+import { openTab } from "./capture.mjs";
 import { contrast } from "./styles.mjs";
 
 export const RATIOS = {

@@ -31,10 +31,10 @@ Written to `shots.md` in the run. One row per capture or flow:
 
 ## 3. Flows (a repository run)
 
-A drawn shot is a flow: one workflow in 3 to 5 seconds, made with the `phro-flow` plugin.
+A drawn shot is a flow: one workflow in 3 to 5 seconds, made with the `phro-showcase:flow` skill.
 
 1. From the beat sheet take the workflows worth drawing: every core appeal point's workflow, then the need. A beat that is only a state (the finished report, a list of modes) is still a flow, shown with `play: "still"` when its motion adds nothing.
-2. Write one brief per flow to `flows/<shot id>/flow.md`, in the form the `phro-flow:flow` skill asks for (`in`, `beats`, `end`, `notice`, `words`, `shown`). `words` come from the repository, each with its `path:line`. `end` is the payoff named in `appeal.json`.
+2. Write one brief per flow to `flows/<shot id>/flow.md`, in the form the `phro-showcase:flow` skill asks for (`in`, `beats`, `end`, `notice`, `words`, `shown`). `words` come from the repository, each with its `path:line`. `end` is the payoff named in `appeal.json`.
 3. A workflow with more than three beats is two shots.
 4. One theme for the whole page. The same accent in every flow, the one in `style.json`.
 

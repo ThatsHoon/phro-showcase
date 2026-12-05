@@ -1,7 +1,8 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
-import { VIEWPORT, evaluate, findBrowser, graphScript, launch, open, openTab, prepare, press, waitReady } from "./capture.mjs";
+import { evaluate, findBrowser, launch } from "./browser.mjs";
+import { VIEWPORT, graphScript, open, openTab, prepare, press, waitReady } from "./capture.mjs";
 
 const MIN_CHANGE = 0.002;
 

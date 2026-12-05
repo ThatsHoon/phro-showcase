@@ -1,0 +1,35 @@
+[
+  {
+    "slug": "dark-keynote",
+    "name": "Dark Tech Keynote",
+    "ground": "dark",
+    "fits": "a developer tool or product UI: panels, terminals, files, one accent colour for the thing that matters",
+    "avoid": "a physical process, a story with people, a page that must stay light",
+    "engine": [
+      "themes/dark-keynote/engine.js"
+    ],
+    "from": "lemo-opuscar styles/dark-keynote"
+  },
+  {
+    "slug": "whiteboard",
+    "name": "Whiteboard Explainer",
+    "ground": "light",
+    "fits": "a process explained step by step: hand-drawn boxes, arrows and icons written live by a marker, one accent colour for the result",
+    "avoid": "a real product UI, dense text or code, anything that must look precise or dark",
+    "engine": [
+      "themes/whiteboard/engine.js"
+    ],
+    "from": "lemo-opuscar styles/whiteboard"
+  },
+  {
+    "slug": "iso-infographic",
+    "name": "Isometric Infographic",
+    "ground": "light",
+    "fits": "a process with stations: something travels a route through a few steps and changes form; pipelines, a tool shown as a small factory",
+    "avoid": "real UI screens or code that must be read, a dark page, a flow with no physical metaphor",
+    "engine": [
+      "themes/iso-infographic/engine.js"
+    ],
+    "from": "lemo-opuscar styles/iso-infographic"
+  }
+]

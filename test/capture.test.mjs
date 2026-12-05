@@ -4,7 +4,8 @@ import { createServer } from "node:http";
 import { mkdirSync, mkdtempSync, writeFileSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { captureRun, findBrowser } from "../scripts/capture.mjs";
+import { findBrowser } from "../scripts/browser.mjs";
+import { captureRun } from "../scripts/capture.mjs";
 import { imageSize } from "../scripts/check.mjs";
 
 const browser = findBrowser();

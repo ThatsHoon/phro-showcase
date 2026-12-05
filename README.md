@@ -14,9 +14,10 @@
 | Skill | 대상 | 하는 일 |
 |---|---|---|
 | `service` | 웹 서비스, 웹 앱 | 실제 서비스에 접속해 버튼과 메뉴를 눌러 flow를 파악하고, 전시할 장면을 골라 2x로 찍어 페이지로 만듭니다. 기능 인벤토리나 팩트시트를 첨부하면 그 목록대로 탐사하고 빠진 기능이 없는지 검사합니다. |
-| `plugin` | Claude Code 플러그인, skill 모음, agent 도구 | 레포를 clone해 workflow를 `path:line` 근거와 함께 이해하고, 필요성과 쓸모를 보여 주는 scenario를 짠 뒤, 핵심 workflow를 골라 phro-flow 플러그인으로 3~5초짜리 motion flow로 그려 페이지에 넣습니다. |
+| `plugin` | Claude Code 플러그인, skill 모음, agent 도구 | 레포를 clone해 workflow를 `path:line` 근거와 함께 이해하고, 필요성과 쓸모를 보여 주는 scenario를 짠 뒤, 핵심 workflow를 골라 `flow` skill로 3~5초짜리 motion flow로 그려 페이지에 넣습니다. |
+| `flow` | workflow 하나 | workflow 하나를 3~5초짜리 motion flow로 그려 MP4, GIF, poster로 만듭니다. `plugin` skill이 장면마다 부르고, 따로 불러 flow 하나만 만들 수도 있습니다. |
 
-두 skill 모두 한 run이 `showcase/<name>/` 폴더 하나이고, gate를 통과해야 build됩니다.
+`service`와 `plugin`은 한 run이 `showcase/<name>/` 폴더 하나이고, gate를 통과해야 build됩니다.
 
 | Gate | 검사 |
 |---|---|
@@ -47,12 +48,33 @@ storyboard 전에 `appeal.json`을 씁니다(`references/appeal.md`). 보는 사
 
 - 화면 전체 대신 UI 부분만 따로 찍어(`parts`) 한 frame에 조합할 수 있습니다.
 - 선택지(`references/options.md`): 기울인 hero, 모바일 section, SNS 비율 카드(16:9, 1:1, 4:5).
-- plugin의 flow: storyboard에서 고른 핵심 workflow마다 `flows/<id>/flow.md` brief를 쓰고, phro-flow의 theme 하나로 3~5초 flow를 그립니다. shot의 `play`가 `loop`면 MP4가 poster 위에서 반복 재생되고 `still`이면 poster만 보입니다.
+- plugin의 flow: storyboard에서 고른 핵심 workflow마다 `flows/<id>/flow.md` brief를 쓰고, `flow/themes`의 theme 하나로 3~5초 flow를 그립니다. shot의 `play`가 `loop`면 MP4가 poster 위에서 반복 재생되고 `still`이면 poster만 보입니다.
 - storyboard(`references/storyboard.md`): shot list와 flow brief를 쓰고 theme의 starter frame과 함께 승인받습니다.
+
+## Flow
+
+flow는 1920x1080 canvas에 시각 `t`만으로 그리는 3~5초짜리 장면입니다. lemo-opuscar의 style engine(Canvas 2D)을 가져와 flow 하나에 맞게 줄였습니다. Chrome 또는 Edge(`SHOWCASE_BROWSER`)와 ffmpeg(`SHOWCASE_FFMPEG`)가 필요합니다.
+
+```
+node scripts/flow.mjs themes
+node scripts/flow.mjs init <dir> <theme>
+node scripts/flow.mjs sheet <dir> [frames]
+node scripts/flow.mjs still <dir> [t]
+node scripts/flow.mjs check <dir>
+node scripts/flow.mjs render <dir>
+```
+
+| theme | 바탕 | 맞는 경우 |
+|---|---|---|
+| `dark-keynote` | dark | 개발 도구나 제품 UI. 패널, 터미널, 파일, accent 하나 |
+| `whiteboard` | light | 단계별로 설명하는 과정. 손으로 그린 상자와 화살표 |
+| `iso-infographic` | light | station을 따라 무언가 이동하며 바뀌는 pipeline |
+
+`check`는 길이(3~5초), 같은 `t`에 같은 frame, 0.75초 넘게 멈춘 구간, 첫 frame과 마지막 frame의 차이, 글이 frame 안에 있고 읽을 시간만큼 떠 있는지를 봅니다. `render`는 check를 통과한 뒤 고치지 않은 flow만 받아 `out/`에 `poster.png`, `flow.mp4`(30 fps, 끝에서 1.2초 멈춤), `flow.gif`(960 px, 15 fps), `texts.json`을 씁니다. 절차는 `skills/flow/SKILL.md`, theme 추가 방법은 `skills/flow/references/themes.md`에 있습니다.
 
 ## Style
 
-`assets/styles/index.json`은 lemo-opuscar style 99개를 색, 글꼴, 바탕, 분위기, UI 적합도로 색인한 것입니다. service run은 `scripts/styles.mjs pick`으로 순위를 매기고 `proof`로 후보를 비교한 뒤 `apply`로 고른 style의 accent와 글꼴을 페이지에 적용합니다. plugin run은 phro-flow의 theme을 고르고 같은 이름의 style을 `apply`합니다.
+`assets/styles/index.json`은 lemo-opuscar style 99개를 색, 글꼴, 바탕, 분위기, UI 적합도로 색인한 것입니다. service run은 `scripts/styles.mjs pick`으로 순위를 매기고 `proof`로 후보를 비교한 뒤 `apply`로 고른 style의 accent와 글꼴을 페이지에 적용합니다. plugin run은 `flow/themes`의 theme을 고르고 같은 이름의 style을 `apply`합니다.
 
 ## 개발
 
@@ -65,4 +87,5 @@ npm test
 이 플러그인의 code는 MIT입니다.
 
 - storyboard와 style 선정 방식, style 99개의 문서(`assets/styles/library/`)는 [lemo-opuscar](https://github.com/lemomo-ai/lemo-opuscar)에서 가져왔습니다. 그 문서들은 MIT가 아니라 CC BY-NC 4.0이며(`assets/styles/library/NOTICE.md`), 비상업 용도와 출처 표시 조건이 붙습니다.
+- flow의 engine(`flow/core/lib.js`, `flow/themes/<slug>/engine.js`)은 lemo-opuscar의 MIT code를 고친 것이고, theme마다 있는 `STYLE.md`는 CC BY-NC 4.0입니다(`NOTICE`).
 - 장면 처리 순서와 frame 규칙은 직접 실행해 본 도구들의 결과에서 얻었습니다: shotkit, mockupgen, snapframe, vanilla-tilt.js, react-parallax-tilt, drei, moceen, Monkr, studio-mcp, Github-README-Site-Preview, 그리고 app store screenshot 계열 skill들. 이 도구들의 code는 들어 있지 않습니다.

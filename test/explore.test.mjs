@@ -5,7 +5,8 @@ import { mkdtempSync, writeFileSync, readFileSync, existsSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { exploreRun } from "../scripts/explore.mjs";
-import { findBrowser, captureRun } from "../scripts/capture.mjs";
+import { findBrowser } from "../scripts/browser.mjs";
+import { captureRun } from "../scripts/capture.mjs";
 
 const browser = findBrowser();
 let server, base;

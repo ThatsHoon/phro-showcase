@@ -1,0 +1,9 @@
+phro-showcase adapts parts of Lemo-Opuscar.
+
+Lemo-Opuscar
+Copyright (c) 2026 SecondFirst Pty Ltd, trading as LemoLab
+https://github.com/lemomo-ai/lemo-opuscar
+
+Code (MIT): flow/core/lib.js and each flow/themes/<slug>/engine.js come from Lemo-Opuscar's core/ and styles/<slug>/demo/ and were changed here: fonts replaced with installed ones, film-length scenes and logos removed, flow helpers added.
+
+Documents (CC BY-NC 4.0, https://creativecommons.org/licenses/by-nc/4.0/): each flow/themes/<slug>/STYLE.md is "Lemo-Opuscar by Lemomo (LemoLab)", copied from styles/<slug>/STYLE.md. THEME.md files were written for this plugin from those documents. The licence allows non-commercial sharing and adaptation only; a commercial use of these documents needs a licence from LemoLab.

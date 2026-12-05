@@ -1,2 +1,3 @@
 runs/
 node_modules/
+flow/themes/*/starter/out/

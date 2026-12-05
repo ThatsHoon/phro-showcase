@@ -1,7 +1,8 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
-import { evaluate, findBrowser, launch, openTab } from "./capture.mjs";
+import { evaluate, findBrowser, launch } from "./browser.mjs";
+import { openTab } from "./capture.mjs";
 
 export const WIDTHS = [1440, 1024, 400];
 export const THEMES = ["light", "dark"];
