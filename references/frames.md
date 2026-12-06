@@ -2,6 +2,8 @@
 
 A site lays work out in slots of different shapes: a wide hero, a square tile, a portrait card, a banner strip. One capture cropped five ways is not five pictures. A frame is the same scene composed again for each shape: which pieces are in it, which is largest, what is cut away.
 
+A frame carries a claim and a value. When the slot prints its own words beside the image, or no single scene can stand for the project, the slot takes a key visual instead (`keyvisual.md`).
+
 Done after the appeal table is agreed and the scene's material exists (the captures of a service, the flows of a tool, the stills of a project that has only material). Frames are made with the `phro-showcase:flow` skill; this file says what goes into them.
 
 ## 1. Formats

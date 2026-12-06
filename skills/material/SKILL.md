@@ -24,10 +24,11 @@ There is no product to operate and no repository workflow to draw. What exists i
    - S, the operator's screen: a capture of the console or interface, cropped to the panel that relates to F.
    - G, the diagram: the slide exported, cropped to the diagram alone.
    - N, the number: from `facts.md`, with its condition and source. A team result is marked as the team's.
-   Send the briefs with the chosen stills to the user and wait for their word.
+   Then confirm the direction as `${CLAUDE_PLUGIN_ROOT}/references/confirm.md` says: `node S/direction.mjs init <run>`, write which moment of the machine working the frames are built around, the scenes and formats with the reason, and what the material cannot show; send it with the briefs and the chosen stills, and wait. Record the user's words with `node S/direction.mjs confirm <run> "<their words>"`. Nothing is composed before that; `frames.mjs collect` and `keyvisual.mjs` refuse.
 5. Compose each format as `frames.md` section 4 (`material`) and section 5 say, with the `phro-showcase:flow` skill. `motion` is `still` unless a cause travels from S to F. The accent is the project's own colour.
 6. Review. Open every poster at full size. Then a clean reviewer (a fresh subagent given only the posters and `${CLAUDE_PLUGIN_ROOT}/references/visual-review.md`'s brief) looks at them; a frame it fails is recomposed, never argued with.
-7. `node S/frames.mjs collect <run>`. Report `site/frames/frames.json`, the posters with full paths, which numbers were shown with their sources, and what the material could not show.
+7. Key visual. When the site's slot prints its own words beside the image, or one still does not show the machine, its operator's screen and what it acts on together, make a key visual from the same pieces as `${CLAUDE_PLUGIN_ROOT}/references/keyvisual.md` says (the footage still as the lead, the screen and the diagram over its lower edge). List it in `direction.md` when the direction is confirmed.
+8. `node S/frames.mjs collect <run>`. Report `site/frames/frames.json`, the posters with full paths, which numbers were shown with their sources, and what the material could not show.
 
 ## Rules
 

@@ -69,6 +69,38 @@ node scripts/frames.mjs collect <run>
 
 `collect`는 check를 통과한 frame만 `site/frames/`에 모으고 `frames.json`을 쓴다. 지금은 `dark-keynote` theme만 다섯 형식을 지원하고, `whiteboard`와 `iso-infographic`은 `wide`만 지원한다.
 
+## 방향 확인: 만들기 전에 받는 승인
+
+장면을 글로 잡은 뒤, 캡처하거나 그리기 전에 `direction.md`를 써서 사용자에게 보여 주고 승인을 받는다(`references/confirm.md`). 어떤 흐름을 중심으로 잡았는지(key flow), 장면을 어떤 순서와 이유로 엮는지, 무엇을 만들고 무엇을 뺐는지, 확신이 없는 선택이 들어간다.
+
+```
+node scripts/direction.mjs init <run>
+node scripts/direction.mjs confirm <run> "<사용자의 말>"
+node scripts/direction.mjs check <run>
+```
+
+승인은 `direction.json`에 그 글의 hash와 사용자의 말로 남는다. 승인이 없거나 승인 뒤에 `direction.md`가 바뀌면 G16이 build를 막고, `keyvisual.mjs`, `record.mjs cut`, `frames.mjs collect`도 쓰기를 거부한다.
+
+## Key visual: slot을 채우는 대표 그림
+
+frame은 장면 하나를 문구와 값으로 설명한다. key visual은 설명하지 않고, 프로젝트를 대표하는 그림 한 장으로 slot을 채운다. run에 이미 있는 조각(캡처한 UI 패널, 영상 still, flow poster)을 겹치고 기울여 만들며 글자는 넣지 않는다(`references/keyvisual.md`).
+
+slot에 들어갈 작업이면 visual review 뒤에 다음을 판단하고, 하나라도 맞으면 묻지 않고 만든다.
+
+- slot이 이름과 문구를 따로 보여 준다 (card, split, 글 칸이 있는 banner)
+- 캡처 한 장으로는 요점이 안 담기거나, 가장 나은 캡처가 밋밋한 화면이다 (form, 글 표, 빈 상태)
+- hero 캡처를 slot 비율로 자르면 어떤 제품인지 알아볼 수 없다
+- 요점이 움직임이다 (이 경우 실제 서비스를 녹화한 clip을 만든다)
+
+```
+node scripts/keyvisual.mjs init <run> wide,square,portrait
+node scripts/keyvisual.mjs <run> [--only format,format]
+node scripts/record.mjs record <run> <shot id>
+node scripts/record.mjs cut <run> <shot id> <name> 29-32.5 32.5-42.5@3 ... [--poster seconds]
+```
+
+`keyvisual.mjs`는 `keyvisual.json`(tone, 조각, 형식별 배치)을 읽어 `site/keyvisual/<format>.png`와 목록 `keyvisual.json`을 쓴다. run 밖의 파일, 불러오지 못한 이미지, frame 밖으로 나간 조각은 거부한다. `record.mjs`는 storyboard shot의 동작을 motion을 켠 채 실행해 녹화하고, 구간별 배속으로 이어 붙여 `site/keyvisual/<name>.mp4`와 poster를 만든다. encoder는 ffmpeg, 없으면 GStreamer(`x264enc`)를 쓴다.
+
 ## 문구 review
 
 페이지에 나가는 문구는 쓴 쪽이 스스로 고르지 않습니다. `scripts/copy.mjs`가 문구를 한 파일로 뽑고, 대화 맥락을 물려받지 않은 reviewer가 `references/copy-review.md`의 지침으로 AI가 쓴 티가 나는 줄을 짚습니다. 고친 뒤에는 새 reviewer가 다시 읽고, 지적이 없을 때까지(최대 3회) 되풀이합니다. 문구를 고치면 hash가 달라져 다시 review를 받아야 build됩니다.

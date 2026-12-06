@@ -1,4 +1,5 @@
 import { copyOf } from "../scripts/copy.mjs";
+import { confirmDirection } from "../scripts/direction.mjs";
 import { lookOf } from "../scripts/review.mjs";
 import { mkdtempSync, mkdirSync, utimesSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -86,6 +87,7 @@ export function writeRun(spec) {
   if (spec.review !== false) {
     writeFileSync(join(dir, "copy-review.json"), JSON.stringify({ hash: copyOf(dir).hash, rounds: [{ findings: 0, fixed: 0 }], open: [], ...(spec.review ?? {}) }));
   }
+  if (spec.direction !== false) confirmed(dir);
   if (spec.look !== false) {
     const { hash, items } = lookOf(dir);
     writeFileSync(join(dir, "visual-review.json"), JSON.stringify({ hash, shots: items.map((i) => ({ id: i.id, verdict: "pass" })) }));
@@ -113,4 +115,11 @@ export function addFlow(dir, id, { checked = true, video = true } = {}) {
   put(join(out, "poster.png"), pngHeader(1920, 1080), 3000);
   if (video) put(join(out, "flow.mp4"), "mp4", 3000);
   return base;
+}
+
+// A run whose direction the user confirmed, as every run that makes something needs.
+export function confirmed(dir) {
+  writeFileSync(join(dir, "direction.md"), "# Direction\n\n## Key flow\n\nAdd a task, move it, see it done.\n\n## Direction\n\nThe board first, then how little it takes.\n\n## What will be made\n\nThe page.\n");
+  confirmDirection(dir, "좋아, 진행해");
+  return dir;
 }

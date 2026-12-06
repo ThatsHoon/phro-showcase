@@ -2,6 +2,7 @@ import { spawnSync } from "node:child_process";
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
+import { directionProblems } from "./direction.mjs";
 import { findFfmpeg, flowHash, initFlow } from "./flow.mjs";
 import { FORMATS } from "./spec.mjs";
 
@@ -59,6 +60,8 @@ export function grab(input, at, out) {
 // Gathers every checked frame into site/frames/ and writes frames.json, the list a site reads to
 // fill its slots. A frame whose files changed after its check is left out and named.
 export function collect(run) {
+  const unconfirmed = directionProblems(run);
+  if (unconfirmed.length) throw new Error(unconfirmed.join("\n"));
   const base = join(run, "frames");
   if (!existsSync(base)) throw new Error(`no frames/ in ${run}; start one with frames.mjs init <run> <id> <formats>`);
   const boardPath = join(run, "storyboard.json");

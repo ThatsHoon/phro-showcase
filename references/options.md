@@ -1,6 +1,6 @@
 # Options
 
-Four options. None is on by default. Ask once, after the storyboard is approved and before capture, with a recommendation for each drawn from the run; the user picks any, all or none.
+Four options. None is on by default. (A key visual is not an option: `keyvisual.md` says when one is made.) Ask once, after the storyboard is approved and before capture, with a recommendation for each drawn from the run; the user picks any, all or none.
 
 | Option | What the viewer gets | Recommend when | Turn on |
 |---|---|---|---|

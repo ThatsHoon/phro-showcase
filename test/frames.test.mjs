@@ -5,6 +5,7 @@ import { join } from "node:path";
 import { test } from "node:test";
 import { FORMATS, checkFlow, formatOf, initFlow, stillFlow, themes } from "../scripts/flow.mjs";
 import { collect, initFrames } from "../scripts/frames.mjs";
+import { confirmed } from "./helpers.mjs";
 
 const PIXEL = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAgAAAAGCAIAAABxZ0isAAAAEklEQVR4nGNgYGD4jwMzDEYJAFP9R7mCVNQsAAAAAElFTkSuQmCC", "base64");
 const tmp = () => mkdtempSync(join(tmpdir(), "frames-test-"));
@@ -54,7 +55,8 @@ test("a frame without its assets fails the check, and collect lists only frames 
   await stillFlow(dir);
   mkdirSync(join(run, "site"), { recursive: true });
   writeFileSync(join(run, "storyboard.json"), JSON.stringify({ shots: [{ id: "01-result", claim: "결과가 바로 나온다", appeal: "dps" }] }));
-  const got = collect(run);
+  assert.throws(() => collect(run), /no direction\.md/, "nothing is handed over before the direction is confirmed");
+  const got = collect(confirmed(run));
   assert.deepEqual(got.problems, []);
   assert.deepEqual(got.frames.map((f) => [f.id, f.format, f.ratio, f.appeal, f.video]), [["01-result", "square", "1:1", "dps", null]]);
   assert.ok(existsSync(join(run, "site", "frames", "01-result-square.png")));

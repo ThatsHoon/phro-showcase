@@ -3,6 +3,7 @@ import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { evidenceOf, lookOf } from "./review.mjs";
 import { copyOf } from "./copy.mjs";
+import { directionProblems } from "./direction.mjs";
 import {
   DISPLAY_WIDTH, MIN_SCALE, MAX_ANNOTATIONS, MAX_CAPTION_CHARS,
   MIN_WORKFLOW_SHOTS, PASSING_GRADES, STRONG_VISUALS, JOINERS, PLACEHOLDERS, MOBILE_WIDTH, MOBILE_SCALE, FLOW_WIDTH, MAX_PARTS, MIN_PART_WIDTH, MAX_ORIGIN_PARAGRAPHS } from "./spec.mjs";
@@ -313,7 +314,7 @@ export function checkRun(dir) {
     g8 = [`cannot read features.md: ${err.message}`];
   }
 
-  return [gate("G1", g1), gate("G2", g2), gate("G3", g3), gate("G4", g4), gate("G8", g8), gate("G9", evidence(dir, board)), gate("G10", drawnFlows(dir, board)), gate("G11", appeal(dir, shots)), gate("G12", copyReview(dir)), gate("G13", lookReview(dir)), gate("G14", evidenceReview(dir)), gate("G15", realOutput(dir, board))];
+  return [gate("G1", g1), gate("G2", g2), gate("G3", g3), gate("G4", g4), gate("G8", g8), gate("G9", evidence(dir, board)), gate("G10", drawnFlows(dir, board)), gate("G11", appeal(dir, shots)), gate("G12", copyReview(dir)), gate("G13", lookReview(dir)), gate("G14", evidenceReview(dir)), gate("G15", realOutput(dir, board)), gate("G16", directionProblems(dir))];
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
