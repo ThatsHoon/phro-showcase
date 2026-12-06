@@ -171,6 +171,50 @@ export async function press(cdp, session, target) {
   await mouse("mouseReleased", { clickCount: 1 });
 }
 
+const NAMED_KEYS = {
+  ArrowUp: ["ArrowUp", 38], ArrowDown: ["ArrowDown", 40], ArrowLeft: ["ArrowLeft", 37], ArrowRight: ["ArrowRight", 39],
+  Enter: ["Enter", 13, "\r"], Escape: ["Escape", 27], Tab: ["Tab", 9], Backspace: ["Backspace", 8],
+  Space: ["Space", 32, " "],
+};
+
+export function keyInfo(name) {
+  if (NAMED_KEYS[name]) {
+    const [code, vk, text] = NAMED_KEYS[name];
+    return { key: name === "Space" ? " " : name, code, windowsVirtualKeyCode: vk, text };
+  }
+  if (/^[a-zA-Z0-9]$/.test(String(name))) {
+    const up = name.toUpperCase();
+    return { key: name, code: /\d/.test(name) ? `Digit${name}` : `Key${up}`, windowsVirtualKeyCode: up.charCodeAt(0), text: name };
+  }
+  throw new Error(`unknown key ${name}; use ${Object.keys(NAMED_KEYS).join(", ")}, a letter or a digit`);
+}
+
+// Holds a key the way a person does: keyDown, auto-repeat every 50ms, keyUp. Without `hold` or `until` it is a tap.
+// `hold` holds for a fixed number of ms; `until` (a selector or { text }) holds until it shows and fails after `max` ms.
+export async function pressKey(cdp, session, action) {
+  const { text, ...base } = keyInfo(action.key);
+  const down = (extra = {}) => cdp.send("Input.dispatchKeyEvent", { type: text ? "keyDown" : "rawKeyDown", ...base, ...(text ? { text } : {}), ...extra }, session);
+  const reached = () => evaluate(cdp, session, (until) => {
+    if (typeof until === "object") return document.body.innerText.includes(until.text);
+    const r = document.querySelector(until)?.getBoundingClientRect();
+    return Boolean(r && r.width > 0 && r.height > 0);
+  }, action.until);
+  if (action.until && await reached()) return;
+  const limit = action.until ? action.max ?? 10000 : action.hold ?? 0;
+  await down();
+  try {
+    const t0 = Date.now();
+    while (Date.now() - t0 < limit) {
+      await new Promise((r) => setTimeout(r, 50));
+      if (action.until && await reached()) return;
+      await down({ autoRepeat: true });
+    }
+    if (action.until) throw new Error(`held ${action.key} for ${limit}ms but ${JSON.stringify(action.until)} never showed`);
+  } finally {
+    await cdp.send("Input.dispatchKeyEvent", { type: "keyUp", ...base }, session);
+  }
+}
+
 export async function open(cdp, session, shot, board) {
   const timeout = shot.timeout_ms ?? 20000;
   const loaded = cdp.once("Page.loadEventFired", session, timeout);
@@ -181,6 +225,7 @@ export async function open(cdp, session, shot, board) {
   for (const action of shot.actions ?? []) {
     if (action.press) await press(cdp, session, action.press);
     else if (action.press_node) await press(cdp, session, { node: action.press_node });
+    else if (action.key) await pressKey(cdp, session, action);
     else await evaluate(cdp, session, actionScript(), action);
     try {
       await waitReady(cdp, session, board, action.ready ?? null, timeout);

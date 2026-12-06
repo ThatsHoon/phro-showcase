@@ -5,7 +5,7 @@ import { mkdirSync, mkdtempSync, writeFileSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { findBrowser } from "../scripts/browser.mjs";
-import { captureRun } from "../scripts/capture.mjs";
+import { captureRun, keyInfo } from "../scripts/capture.mjs";
 import { imageSize } from "../scripts/check.mjs";
 
 const browser = findBrowser();
@@ -17,6 +17,12 @@ const slowPage = `<!doctype html><html><body><main id="app">불러오는 중…<
 const resultPage = `<!doctype html><html><body><nav><button onclick="document.body.dataset.nav=1">계산기</button></nav>
 <main><button onclick="setTimeout(() => { document.getElementById('out').textContent = '계산 결과 7,538'; }, 600)">계산 쿨다운</button><p id="out">대기</p><div style="height:3000px"></div><h2>계산 분석</h2></main></body></html>`;
 
+const keyPage = `<!doctype html><html><body><h1 id="ready">Village</h1><p id="pos">0</p><p id="log"></p>
+<script>const held = new Set(); let x = 0;
+addEventListener("keydown", (e) => { held.add(e.key); if (e.key === "Enter") document.getElementById("log").textContent = "Booth open"; });
+addEventListener("keyup", (e) => held.delete(e.key));
+setInterval(() => { if (held.has("ArrowRight")) x += 10; document.getElementById("pos").textContent = x; if (x >= 200) document.getElementById("log").textContent ||= "Arrived"; }, 20);</script></body></html>`;
+
 before(async () => {
   other = createServer((req, res) => res.end("<!doctype html><h1>elsewhere</h1>"));
   await new Promise((r) => other.listen(0, "localhost", r));
@@ -24,7 +30,7 @@ before(async () => {
   server = createServer((req, res) => {
     if (req.url.startsWith("/away")) { res.writeHead(302, { Location: `${otherBase}/` }); return res.end(); }
     res.setHeader("content-type", "text/html; charset=utf-8");
-    res.end(req.url.startsWith("/calc") ? resultPage : slowPage);
+    res.end(req.url.startsWith("/calc") ? resultPage : req.url.startsWith("/keys") ? keyPage : slowPage);
   });
   await new Promise((r) => server.listen(0, "127.0.0.1", r));
   base = `http://127.0.0.1:${server.address().port}`;
@@ -109,4 +115,27 @@ test("a flow shot takes the flow's rendered poster as its image, with no browser
   assert.deepEqual(result.ok, ["01-flow"]);
   assert.equal(readFileSync(join(dir, "shots", "01-flow.png"), "utf8"), "poster");
   assert.equal(JSON.parse(readFileSync(join(dir, "manifest.json"), "utf8")).shots[0].image, "flows/01-flow/out/poster.png");
+});
+
+test("key holds an arrow until a text shows, then taps Enter", { skip: !browser && "no Chrome or Edge" }, async () => {
+  const dir = run([{ id: "01-walk", url: `${base}/keys`, ready: "#ready", actions: [{ key: "ArrowRight", until: { text: "Arrived" }, max: 5000 }, { key: "Enter", ready: { text: "Booth open" } }] }]);
+  const result = await captureRun(dir);
+  assert.equal(result.failed.length, 0, JSON.stringify(result.failed));
+  const sample = JSON.parse(readFileSync(join(dir, "manifest.json"), "utf8")).shots[0].text_sample;
+  assert.ok(sample.includes("Booth open"), sample);
+  const x = Number(sample.match(/Village\s+(\d+)/)[1]);
+  assert.ok(x >= 200 && x < 400, `released near the goal, at ${x}`);
+});
+
+test("key fails when the until target never shows", { skip: !browser && "no Chrome or Edge" }, async () => {
+  const dir = run([{ id: "01-lost", url: `${base}/keys`, ready: "#ready", actions: [{ key: "ArrowLeft", until: { text: "Arrived" }, max: 600 }] }]);
+  const result = await captureRun(dir);
+  assert.equal(result.failed.length, 1);
+  assert.match(result.failed[0].reason, /ArrowLeft/);
+});
+
+test("keyInfo rejects keys it cannot send", () => {
+  assert.equal(keyInfo("a").code, "KeyA");
+  assert.equal(keyInfo("7").code, "Digit7");
+  assert.throws(() => keyInfo("F13"), /unknown key/);
 });
