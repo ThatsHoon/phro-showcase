@@ -15,6 +15,7 @@
 |---|---|---|
 | `service` | 웹 서비스, 웹 앱 | 실제 서비스에 접속해 버튼과 메뉴를 눌러 flow를 파악하고, 전시할 장면을 골라 2x로 찍어 페이지로 만듭니다. 기능 인벤토리나 팩트시트를 첨부하면 그 목록대로 탐사하고 빠진 기능이 없는지 검사합니다. |
 | `plugin` | Claude Code 플러그인, skill 모음, agent 도구 | 레포를 clone해 workflow를 `path:line` 근거와 함께 이해하고, 필요성과 쓸모를 보여 주는 scenario를 짠 뒤, 핵심 workflow를 골라 `flow` skill로 3~5초짜리 motion flow로 그려 페이지에 넣습니다. |
+| `material` | 발표자료, 사진, 영상만 남은 프로젝트 (로봇, 하드웨어, 끝난 팀 프로젝트) | 열어 볼 제품이 없을 때 쓴다. 영상에서 동작이 보이는 순간의 frame을 뽑고, 관제 화면·구성도·측정 수치와 조합해 slot 형식별 frame을 만든다. |
 | `flow` | workflow 하나 | workflow 하나를 3~5초짜리 motion flow로 그려 MP4, GIF, poster로 만듭니다. `plugin` skill이 장면마다 부르고, 따로 불러 flow 하나만 만들 수도 있습니다. |
 
 `service`와 `plugin`은 한 run이 `showcase/<name>/` 폴더 하나이고, gate를 통과해야 build됩니다.
@@ -32,6 +33,41 @@
 | G13 | 시각 review: 맥락 없는 reviewer가 지금 이미지를 전부 보고 pass를 줌 (`references/visual-review.md`) |
 | G14 | 근거 review: 인용한 줄이 claim을 실제로 뒷받침한다고 reviewer가 확인함 (`references/evidence-review.md`) |
 | G15 | plugin run에 도구를 실제로 실행해 얻은 결과물 shot이 1개 이상 있음 |
+
+## 프로젝트 세션이 만든 참조자료 (`showcase-source/`)
+
+각 프로젝트 폴더에서 연 세션이 `references/source-guide.md`를 따라 `showcase-source/`에 파일 4개(`features.md`, `facts.md`, `paths.md`, `decisions.md`)를 쓴다. 코드와 실제 동작에서 확인한 사실만 담는다.
+
+```
+node scripts/source.mjs check <showcase-source 경로>
+node scripts/source.mjs intake <run> <showcase-source 경로>
+```
+
+`check`는 run을 만들지 않고 폴더만 읽어 경고를 보여 준다. 세션마다 표기가 조금씩 달라도(메타 줄의 대시, `##`/`###` 블록 제목, key별 제목으로 쓴 화면 정리 항목, `필드`/`항목` 표 머리글) 읽는다.
+
+run에 `features.md`(G8 검사용), `source.json`, `plan.md`를 쓴다. `plan.md`에는 core 결과마다 도달 경로, 새로 탐사해야 하는 page, 출처가 있는 수치, 사용자에게 물을 것이 정리된다. 경로가 적힌 core 기능은 `explore`를 건너뛰고 그 경로대로 조작해 확인한다. 형식이 어긋난 줄, 경로 없는 core, 출처 없는 수치, credential로 보이는 줄은 경고로 나온다.
+
+## Frame: slot 형식별 장면
+
+사이트는 넓은 hero, 정사각 tile, 세로 card, banner처럼 모양이 다른 slot에 작업을 놓는다. 캡처 한 장을 다섯 번 잘라 쓰지 않고, 같은 장면을 모양마다 다시 구성한다(`references/frames.md`).
+
+| 형식 | 비율 | canvas | slot |
+|---|---|---|---|
+| `wide` | 16:9 | 1920x1080 | hero, split, 상세 gallery |
+| `square` | 1:1 | 1080x1080 | card tile |
+| `portrait` | 4:5 | 1080x1350 | shelf card, spotlight |
+| `tall` | 2:3 | 1080x1620 | poster column |
+| `banner` | 3:1 | 2400x800 | banner strip |
+
+내용 종류(`service-result`, `service-made`, `service-board`, `tool-workflow`, `material`)마다 형식별로 어떤 조각을 넣고 무엇을 잘라낼지가 정해져 있다. 계산형 서비스의 `wide`는 입력 패널과 결과 패널을 나란히 놓고 값을 표시하며, `square`는 결과 패널만 값 주변으로 잘라 쓴다. 도구는 `wide`가 flow 자체이고 나머지는 실제 출력물로 구성한다. 자료만 있는 프로젝트는 영상 frame, 관제 화면, 구성도를 조합한다.
+
+```
+node scripts/frames.mjs init <run> <id> wide,square,portrait --kind service-result
+node scripts/frames.mjs grab <video> <seconds> <out.png>
+node scripts/frames.mjs collect <run>
+```
+
+`collect`는 check를 통과한 frame만 `site/frames/`에 모으고 `frames.json`을 쓴다. 지금은 `dark-keynote` theme만 다섯 형식을 지원하고, `whiteboard`와 `iso-infographic`은 `wide`만 지원한다.
 
 ## 문구 review
 
@@ -56,11 +92,12 @@ storyboard 전에 `appeal.json`을 씁니다(`references/appeal.md`). 보는 사
 
 ## Flow
 
-flow는 1920x1080 canvas에 시각 `t`만으로 그리는 3~5초짜리 장면입니다. lemo-opuscar의 style engine(Canvas 2D)을 가져와 flow 하나에 맞게 줄였습니다. Chrome 또는 Edge(`SHOWCASE_BROWSER`)와 ffmpeg(`SHOWCASE_FFMPEG`)가 필요합니다.
+flow는 1920x1080 canvas에 시각 `t`만으로 그리는 3~5초짜리 장면입니다. lemo-opuscar의 style engine(Canvas 2D)을 가져와 flow 하나에 맞게 줄였습니다. Chrome 또는 Edge(`SHOWCASE_BROWSER`)와 encoder가 필요합니다. ffmpeg(`SHOWCASE_FFMPEG`)를 쓰고, 없으면 GStreamer(`gst-launch-1.0`과 `x264enc`)로 MP4와 poster만 만듭니다(GIF 없음).
 
 ```
 node scripts/flow.mjs themes
-node scripts/flow.mjs init <dir> <theme>
+node scripts/flow.mjs formats
+node scripts/flow.mjs init <dir> <theme> [format] [--kind flow|frame]
 node scripts/flow.mjs sheet <dir> [frames]
 node scripts/flow.mjs still <dir> [t]
 node scripts/flow.mjs check <dir>
@@ -73,7 +110,7 @@ node scripts/flow.mjs render <dir>
 | `whiteboard` | light | 단계별로 설명하는 과정. 손으로 그린 상자와 화살표 |
 | `iso-infographic` | light | station을 따라 무언가 이동하며 바뀌는 pipeline |
 
-`check`는 길이(3~5초), 같은 `t`에 같은 frame, 0.75초 넘게 멈춘 구간, 첫 frame과 마지막 frame의 차이, 글이 frame 안에 있고 읽을 시간만큼 떠 있는지를 봅니다. `render`는 check를 통과한 뒤 고치지 않은 flow만 받아 `out/`에 `poster.png`, `flow.mp4`(30 fps, 끝에서 1.2초 멈춤), `flow.gif`(960 px, 15 fps), `texts.json`을 씁니다. 절차는 `skills/flow/SKILL.md`, theme 추가 방법은 `skills/flow/references/themes.md`에 있습니다.
+`check`는 길이(3~5초), 같은 `t`에 같은 frame, 0.75초 넘게 멈춘 구간, 첫 frame과 마지막 frame의 차이, 글이 frame 안에 있고 읽을 시간만큼 떠 있는지를 봅니다. `render`는 check를 통과한 뒤 고치지 않은 flow만 받아 `out/`에 `poster.png`, `flow.mp4`(30 fps, 끝에서 1.2초 멈춤), `flow.gif`(960 px, 15 fps, ffmpeg가 있을 때만), `texts.json`을 씁니다. 절차는 `skills/flow/SKILL.md`, theme 추가 방법은 `skills/flow/references/themes.md`에 있습니다.
 
 ## Style
 

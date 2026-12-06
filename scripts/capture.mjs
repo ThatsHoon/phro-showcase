@@ -77,6 +77,8 @@ function actionScript() {
       Object.getOwnPropertyDescriptor(proto, "value").set.call(input, value);
       input.dispatchEvent(new Event("input", { bubbles: true }));
       input.dispatchEvent(new Event("change", { bubbles: true }));
+    } else if (action.focus) {
+      el(action.focus).focus();
     } else if (action.scroll_to) {
       el(action.scroll_to).scrollIntoView({ block: "start" });
     } else if (action.scroll_text) {
@@ -264,6 +266,11 @@ async function shoot(cdp, session, shot, board) {
         return { x: r.left + scrollX, y: r.top + scrollY, width: r.width, height: r.height };
       }, part.crop);
       if (!rect || rect.width < 1 || rect.height < 1) throw new Error(`no part element ${part.crop}`);
+      // `rect` narrows the part to a region of its element (x, y, w, h in 0..1), for a canvas or a panel with no inner element to name.
+      if (part.rect) {
+        const [fx, fy, fw, fh] = part.rect;
+        Object.assign(rect, { x: rect.x + fx * rect.width, y: rect.y + fy * rect.height, width: fw * rect.width, height: fh * rect.height });
+      }
       const shotPart = await cdp.send("Page.captureScreenshot", { format: "png", fromSurface: true, captureBeyondViewport: true, clip: { ...rect, scale: 1 } }, session);
       parts.push({ id: part.id, data: shotPart.data });
     }

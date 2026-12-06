@@ -1,11 +1,14 @@
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { evaluate, findBrowser, launch } from "./browser.mjs";
 import { MOUNT, serve } from "./flow-serve.mjs";
+import { FORMATS } from "./spec.mjs";
+
+export { FORMATS };
 
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..", "flow");
 export const W = 1920, H = 1080;
@@ -28,13 +31,24 @@ export function themes() {
   return JSON.parse(readFileSync(join(ROOT, "themes", "index.json"), "utf8"));
 }
 
-export function initFlow(dir, theme) {
+export const formatOf = (width, height) => Object.keys(FORMATS).find((k) => FORMATS[k].width === width && FORMATS[k].height === height) ?? null;
+
+// kind "flow" is the theme's drawn workflow (16:9). kind "frame" composes captured screens, stills or
+// video frames from the flow's `assets/` and lays itself out for the format it was started in.
+export function initFlow(dir, theme, { format = "wide", kind = format === "wide" ? "flow" : "frame" } = {}) {
   const entry = themes().find((t) => t.slug === theme);
   if (!entry) throw new Error(`no theme ${theme}; run flow.mjs themes`);
+  const size = FORMATS[format];
+  if (!size) throw new Error(`no format ${format}; one of ${Object.keys(FORMATS).join(", ")}`);
+  if (!(entry.formats ?? ["wide"]).includes(format)) throw new Error(`theme ${theme} is drawn for ${(entry.formats ?? ["wide"]).join(", ")} only; use dark-keynote for ${format}`);
+  const starter = join(ROOT, "themes", theme, kind === "frame" ? "starter-frame" : "starter");
+  if (!existsSync(starter)) throw new Error(`theme ${theme} has no ${kind} starter`);
+  if (kind === "flow" && format !== "wide") throw new Error(`a ${theme} flow starter is laid out for wide; start a frame (--kind frame) for ${format}`);
   if (existsSync(join(dir, "flow.js"))) throw new Error(`${dir} already has flow.js`);
   mkdirSync(dir, { recursive: true });
-  const starter = join(ROOT, "themes", theme, "starter");
   cpSync(starter, dir, { recursive: true, filter: (src) => src !== join(starter, "out") });
+  const page = join(dir, "index.html");
+  writeFileSync(page, readFileSync(page, "utf8").replace(/width="\d+" height="\d+"/, `width="${size.width}" height="${size.height}"`));
   return dir;
 }
 
@@ -67,6 +81,18 @@ export function findFfmpeg() {
   return spawnSync("ffmpeg", ["-version"], { stdio: "ignore" }).status === 0 ? "ffmpeg" : null;
 }
 
+// GStreamer encodes the MP4 where ffmpeg is not installed (no GIF on that path).
+export function findGst() {
+  const ok = (bin, args) => spawnSync(bin, args, { stdio: "ignore" }).status === 0;
+  return ok("gst-launch-1.0", ["--version"]) && ok("gst-inspect-1.0", ["x264enc"]) ? "gst-launch-1.0" : null;
+}
+export function gstMp4(gst, frames, fps, count, out) {
+  const made = spawnSync(gst, ["-q", "multifilesrc", `location=${join(frames, "f%05d.png")}`, "index=0", `stop-index=${count - 1}`, `caps=image/png,framerate=${fps}/1`,
+    "!", "pngdec", "!", "videoconvert", "!", "video/x-raw,format=I420", "!", "x264enc", "pass=quant", "quantizer=18", "speed-preset=slow",
+    "!", "video/x-h264,profile=high", "!", "mp4mux", "faststart=true", "!", "filesink", `location=${out}`], { encoding: "utf8" });
+  if (made.status !== 0 || !existsSync(out)) throw new Error(`gstreamer failed: ${(made.stderr || made.error?.message || "").trim().split("\n").at(-1)}`);
+}
+
 async function withFlow(dir, fn) {
   if (!existsSync(join(dir, "index.html"))) throw new Error(`no index.html in ${dir}; start one with flow.mjs init <dir> <theme>`);
   const { server, port } = await serve(ROOT, dir);
@@ -84,8 +110,11 @@ async function withFlow(dir, fn) {
     await loaded;
     const state = await ask(cdp, tab, async () => {
       for (let i = 0; i < 200 && !window.READY; i++) await new Promise((r) => setTimeout(r, 100));
-      return { ready: window.READY === true, dur: window.DUR, poster: window.POSTER, render: typeof window.render, texts: typeof window.TEXTS };
+      const c = document.getElementById("c");
+      return { ready: window.READY === true, dur: window.DUR, poster: window.POSTER, render: typeof window.render, texts: typeof window.TEXTS, w: c?.width ?? 0, h: c?.height ?? 0 };
     });
+    state.format = formatOf(state.w, state.h);
+    if (state.format) await cdp.send("Emulation.setDeviceMetricsOverride", { width: state.w, height: state.h, deviceScaleFactor: 1, mobile: false }, tab);
     const frame = async (t, format = "png") => {
       await ask(cdp, tab, async (time) => {
         window.render(time);
@@ -114,6 +143,7 @@ function contactScript() {
 
 function problemsOfState(state, errors) {
   const problems = errors.map((e) => `page: ${e}`);
+  if (!state.format) problems.push(`the canvas is ${state.w}x${state.h}, which is no format (${Object.entries(FORMATS).map(([k, f]) => `${k} ${f.width}x${f.height}`).join(", ")}); set it with flow.mjs init <dir> <theme> <format>`);
   if (!state.ready || state.render !== "function" || state.texts !== "function") problems.push("page never set READY with render(t) and TEXTS(t); define it with defineFlow from /core/flow.js");
   else if (!(state.dur >= MIN_DURATION && state.dur <= MAX_DURATION)) problems.push(`duration ${state.dur} s is outside ${MIN_DURATION} to ${MAX_DURATION} s; one flow shows one workflow, split a longer one`);
   else if (!(state.poster >= 0 && state.poster <= state.dur)) problems.push(`poster time ${state.poster} is outside 0 to ${state.dur} s`);
@@ -123,7 +153,7 @@ function problemsOfState(state, errors) {
 export async function checkFlow(dir, { hold = HOLD } = {}) {
   const result = await withFlow(dir, async ({ cdp, tab, state, errors, frame }) => {
     const problems = problemsOfState(state, errors);
-    if (problems.length) return { problems, dur: state.dur ?? null, texts: [] };
+    if (problems.length) return { problems, dur: state.dur ?? null, texts: [], state };
     for (const at of [0.37, 0.71]) {
       const first = await frame(state.dur * at);
       await frame(state.dur * 0.05);
@@ -154,16 +184,16 @@ export async function checkFlow(dir, { hold = HOLD } = {}) {
         for (const [key, s] of seen) if (!visible.has(key)) s.done = true;
       }
       return [...seen.values()].map((s) => ({ ...s, toEnd: !s.done }));
-    }, { step: 0.1, w: W, h: H });
+    }, { step: 0.1, w: state.w, h: state.h });
     if (texts.length === 0) problems.push("no text was registered with read(...), so reading time was not checked; a flow with no words still registers its labels");
     for (const s of texts) {
       const need = readNeed(s.text), stay = s.run + (s.toEnd ? hold : 0);
-      if (!s.inside) problems.push(`text "${s.id}" runs outside the ${W}x${H} frame`);
+      if (!s.inside) problems.push(`text "${s.id}" runs outside the ${state.w}x${state.h} frame`);
       else if (stay < need - 0.05) problems.push(`text "${s.id}" stays ${stay.toFixed(1)} s, needs ${need.toFixed(1)} s to read; shorten it or show it earlier`);
     }
-    return { problems, dur: state.dur, texts: texts.map((s) => ({ id: s.id, text: s.text, from: s.t0, stay: s.run + (s.toEnd ? hold : 0) })) };
+    return { problems, dur: state.dur, state, texts: texts.map((s) => ({ id: s.id, text: s.text, from: s.t0, stay: s.run + (s.toEnd ? hold : 0) })) };
   });
-  const report = { ok: result.problems.length === 0, problems: result.problems, duration: result.dur, hash: flowHash(dir), texts: result.texts };
+  const report = { ok: result.problems.length === 0, problems: result.problems, duration: result.dur, format: result.state.format, width: result.state.w, height: result.state.h, hash: flowHash(dir), texts: result.texts };
   mkdirSync(join(dir, "out"), { recursive: true });
   writeFileSync(join(dir, "out", "check.json"), JSON.stringify(report, null, 2));
   return report;
@@ -213,12 +243,13 @@ function run(ffmpeg, args) {
   if (made.status !== 0) throw new Error(`ffmpeg failed: ${(made.stderr || made.error?.message || "").trim().split("\n").at(-1)}`);
 }
 
-export async function renderFlow(dir, { fps = 30, hold = HOLD, gifWidth = 960, gifFps = 15 } = {}) {
-  const ffmpeg = findFfmpeg();
-  if (!ffmpeg) throw new Error("no ffmpeg found; install it or set SHOWCASE_FFMPEG to its path");
+export async function renderFlow(dir, { fps = 30, hold = HOLD, gifWidth = null, gifFps = 15 } = {}) {
+  const ffmpeg = findFfmpeg(), gst = ffmpeg ? null : findGst();
+  if (!ffmpeg && !gst) throw new Error("no ffmpeg found; install it or set SHOWCASE_FFMPEG to its path");
   const check = existsSync(join(dir, "out", "check.json")) ? JSON.parse(readFileSync(join(dir, "out", "check.json"), "utf8")) : null;
   if (!check || !check.ok || check.hash !== flowHash(dir)) throw new Error("the flow has no passing check for its current files; run flow.mjs check <dir> first");
   const out = join(dir, "out");
+  gifWidth ??= Math.min(960, check.width ?? W);
   const frames = mkdtempSync(join(tmpdir(), "flow-frames-"));
   try {
     const total = await withFlow(dir, async ({ state, frame }) => {
@@ -227,6 +258,13 @@ export async function renderFlow(dir, { fps = 30, hold = HOLD, gifWidth = 960, g
       writeFileSync(join(out, "poster.png"), Buffer.from(await frame(state.poster), "base64"));
       return n;
     });
+    if (gst) {
+      const name = (i) => join(frames, `f${String(i).padStart(5, "0")}.png`), held = Math.round(hold * fps);
+      for (let i = 1; i <= held; i++) copyFileSync(name(total), name(total + i));
+      gstMp4(gst, frames, fps, total + held + 1, join(out, "flow.mp4"));
+      writeFileSync(join(out, "texts.json"), JSON.stringify(check.texts.map((t) => t.text), null, 2));
+      return ["poster.png", "flow.mp4"].map((f) => join(out, f));
+    }
     const seq = ["-framerate", String(fps), "-i", join(frames, "f%05d.png")];
     run(ffmpeg, [...seq, "-vf", `tpad=stop_mode=clone:stop_duration=${hold}`, "-c:v", "libx264", "-preset", "slow", "-crf", "18", "-pix_fmt", "yuv420p", "-movflags", "+faststart", join(out, "flow.mp4")]);
     const last = join(frames, `f${String(total).padStart(5, "0")}.png`);
@@ -240,15 +278,20 @@ export async function renderFlow(dir, { fps = 30, hold = HOLD, gifWidth = 960, g
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
-  const [mode, dirArg, extra] = process.argv.slice(2);
+  const [mode, dirArg, extra, third] = process.argv.slice(2);
+  const word = (name) => { const i = process.argv.indexOf(`--${name}`); return i > 0 ? process.argv[i + 1] : undefined; };
   const flag = (name) => { const i = process.argv.indexOf(`--${name}`); return i > 0 ? Number(process.argv[i + 1]) : undefined; };
   const dir = dirArg && resolve(dirArg);
   const fail = (err) => { console.error(err.message); process.exitCode = 1; };
-  if (mode === "themes") for (const t of themes()) console.log(`${t.slug}\t${t.ground}\t${t.fits}`);
-  else if (mode === "init" && dir && extra) { try { console.log(initFlow(dir, extra)); } catch (err) { fail(err); } }
+  if (mode === "themes") for (const t of themes()) console.log(`${t.slug}\t${t.ground}\t${(t.formats ?? ["wide"]).join(",")}\t${t.fits}`);
+  else if (mode === "formats") for (const [k, f] of Object.entries(FORMATS)) console.log(`${k}\t${f.ratio}\t${f.width}x${f.height}\t${f.slot}`);
+  else if (mode === "init" && dir && extra) {
+    const format = third && !third.startsWith("--") ? third : "wide";
+    try { console.log(initFlow(dir, extra, { format, ...(word("kind") ? { kind: word("kind") } : {}) })); } catch (err) { fail(err); }
+  }
   else if (mode === "check" && dir) {
     checkFlow(dir).then((r) => {
-      console.log(r.ok ? `OK\t${r.duration} s\t${r.texts.length} texts` : "FAIL");
+      console.log(r.ok ? `OK\t${r.duration} s\t${r.texts.length} texts\t${r.format} ${r.width}x${r.height}` : "FAIL");
       for (const p of r.problems) console.log(`\t${p}`);
       process.exitCode = r.ok ? 0 : 1;
     }, fail);
@@ -258,7 +301,7 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
     const opts = Object.fromEntries([["fps", "fps"], ["hold", "hold"], ["gif-width", "gifWidth"], ["gif-fps", "gifFps"]].map(([k, name]) => [name, flag(k)]).filter(([, v]) => v !== undefined));
     renderFlow(dir, opts).then((files) => files.forEach((f) => console.log(f)), fail);
   } else {
-    console.error("usage: flow.mjs themes\n       flow.mjs init <dir> <theme>\n       flow.mjs still <dir> [t]\n       flow.mjs sheet <dir> [frames]\n       flow.mjs check <dir>\n       flow.mjs render <dir> [--fps 30] [--hold 1.2] [--gif-width 960] [--gif-fps 15]");
+    console.error("usage: flow.mjs themes\n       flow.mjs formats\n       flow.mjs init <dir> <theme> [format] [--kind flow|frame]\n       flow.mjs still <dir> [t]\n       flow.mjs sheet <dir> [frames]\n       flow.mjs check <dir>\n       flow.mjs render <dir> [--fps 30] [--hold 1.2] [--gif-width 960] [--gif-fps 15]");
     process.exitCode = 2;
   }
 }

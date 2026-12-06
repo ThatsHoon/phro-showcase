@@ -82,3 +82,18 @@ test("G15 wants one shot of real output from running the tool in a repository ru
   const unsaid = real({ ran: "" });
   assert.match(said(unsaid, "G15"), /04-done: "ran" does not say what was run/);
 });
+
+test("a shot with parts is looked at as its parts, and a changed part asks for a new look", () => {
+  const spec = baseline();
+  spec.look = false;
+  spec.storyboard.shots[1].parts = [{ id: "panel", crop: "#panel", label: "패널" }];
+  spec.parts = { "02-add": [["panel", 1200, 800]] };
+  const dir = writeRun(spec);
+  const { hash, items } = lookOf(dir);
+  assert.deepEqual(items[1].parts, ["shots/02-add--panel.png"]);
+  assert.deepEqual(items[0].parts, []);
+  put(dir, "visual-review.json", { hash, shots: items.map((i) => ({ id: i.id, verdict: "pass" })) });
+  assert.deepEqual(gate(dir, "G13").problems, []);
+  writeFileSync(join(dir, "shots", "02-add--panel.png"), pngHeader(1201, 800));
+  assert.match(said(dir, "G13"), /an image changed since the review/);
+});

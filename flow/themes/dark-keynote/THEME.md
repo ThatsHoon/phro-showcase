@@ -53,6 +53,10 @@ Ready pieces built on the engine, one look each. A flow imports them as `P` and 
 | `pill(g, read, id, text, x, y, h, {pop, sweep, tick, right})` | The accent result pill with ink text: rises with `pop`, `sweep` runs the light band, `tick` adds a check drawn to that value; returns its width. |
 | `INK` | The dark text colour on an accent fill. |
 
+## Frame starter (`starter-frame/`)
+
+`flow.mjs init <dir> dark-keynote <format> --kind frame` starts a frame: one to three captured pieces in windows, wired toward the lead, with the value marked and repeated in a pill. It lays itself out for any of the five formats with `zones()`. Set the words, the assets and the `mark` at the top of its `flow.js`; `SIDES` takes zero, one or two entries.
+
 ## Native moves
 
 - A point of light travels a thin wire and the camera leans after it.

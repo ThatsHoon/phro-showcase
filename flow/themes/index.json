@@ -9,7 +9,14 @@
       "themes/dark-keynote/engine.js",
       "themes/dark-keynote/parts.js"
     ],
-    "from": "lemo-opuscar styles/dark-keynote"
+    "from": "lemo-opuscar styles/dark-keynote",
+    "formats": [
+      "wide",
+      "square",
+      "portrait",
+      "tall",
+      "banner"
+    ]
   },
   {
     "slug": "whiteboard",
@@ -20,7 +27,10 @@
     "engine": [
       "themes/whiteboard/engine.js"
     ],
-    "from": "lemo-opuscar styles/whiteboard"
+    "from": "lemo-opuscar styles/whiteboard",
+    "formats": [
+      "wide"
+    ]
   },
   {
     "slug": "iso-infographic",
@@ -31,6 +41,9 @@
     "engine": [
       "themes/iso-infographic/engine.js"
     ],
-    "from": "lemo-opuscar styles/iso-infographic"
+    "from": "lemo-opuscar styles/iso-infographic",
+    "formats": [
+      "wide"
+    ]
   }
 ]

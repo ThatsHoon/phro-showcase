@@ -7,16 +7,22 @@ const read = (dir, name) => (existsSync(join(dir, name)) ? JSON.parse(readFileSy
 const digest = (hash) => hash.digest("hex").slice(0, 16);
 
 export function lookOf(dir) {
-  const files = new Map((read(dir, "manifest.json").shots ?? []).map((s) => [s.id, s.file]));
+  const entries = new Map((read(dir, "manifest.json").shots ?? []).map((s) => [s.id, s]));
   const hash = createHash("sha256");
   const items = [];
   for (const shot of read(dir, "storyboard.json").shots ?? []) {
-    const image = files.get(shot.id) ?? null;
+    const entry = entries.get(shot.id);
+    const image = entry?.file ?? null;
+    // A shot with parts is shown on the page as those parts, not as the full screen, so they are what gets looked at.
+    const wanted = new Set((shot.parts ?? []).map((p) => p.id));
+    const parts = (entry?.parts ?? []).filter((p) => wanted.has(p.id)).map((p) => p.file);
     const sheet = shot.flow && existsSync(join(dir, shot.flow, "out", "sheet.jpg")) ? `${shot.flow}/out/sheet.jpg` : null;
     hash.update(shot.id).update("\0");
-    if (image && existsSync(join(dir, image))) hash.update(readFileSync(join(dir, image)));
-    hash.update("\0");
-    items.push({ id: shot.id, claim: shot.claim ?? "", caption: shot.caption ?? "", image, sheet });
+    for (const file of [image, ...parts]) {
+      if (file && existsSync(join(dir, file))) hash.update(readFileSync(join(dir, file)));
+      hash.update("\0");
+    }
+    items.push({ id: shot.id, claim: shot.claim ?? "", caption: shot.caption ?? "", image, parts, sheet });
   }
   return { items, hash: digest(hash) };
 }
@@ -50,7 +56,7 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
   }
   if (kind === "look") {
     const { items, hash } = lookOf(dir);
-    const rows = items.map((i) => `## ${i.id}\n\n- claim: ${i.claim}\n- caption: ${i.caption}\n- image: ${i.image ? join(dir, i.image) : "none"}${i.sheet ? `\n- frames in order: ${join(dir, i.sheet)}` : ""}`);
+    const rows = items.map((i) => `## ${i.id}\n\n- claim: ${i.claim}\n- caption: ${i.caption}\n${i.parts.length ? `- parts, shown together in one frame in place of the full screen: ${i.parts.map((f) => join(dir, f)).join(", ")}` : `- image: ${i.image ? join(dir, i.image) : "none"}`}${i.sheet ? `\n- frames in order: ${join(dir, i.sheet)}` : ""}`);
     writeFileSync(join(dir, "look.md"), `# Shots\n\n${rows.join("\n\n")}\n`);
     console.log(`${join(dir, "look.md")}\t${items.length} shots\thash ${hash}`);
   } else {

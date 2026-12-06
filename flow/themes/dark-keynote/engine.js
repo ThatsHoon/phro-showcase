@@ -3,7 +3,8 @@
 import { clamp, lerp, seg, ss, eo, ei, eio, back, spring, mulberry, hash, TAU } from '/core/lib.js';
 export { clamp, lerp, seg, ss, eo, ei, eio, back, spring, mulberry, hash, TAU };
 
-export const W = 1920, H = 1080;
+import { W, H } from '/core/flow.js';
+export { W, H };
 export const PAL = {
   bg0: '#0A0B0F', bg1: '#151822', surf: '#12151C', surf2: '#1A1E28', surf3: '#222734',
   line: 'rgba(255,255,255,.08)', hi: 'rgba(255,255,255,.10)',

@@ -23,6 +23,6 @@ A theme is a drawing engine ported from a Lemo-Opuscar style (`styles/<slug>/dem
 2. Copy the engine files into `flow/themes/<slug>/`. Change imports to absolute URLs (`/core/lib.js`, `/themes/<slug>/...`). Replace the demo's font files with fonts installed on the machine that can draw the user's language. Drop only what belongs to the demo film's subject.
 3. Write `flow/themes/<slug>/starter/` (`index.html`, `flow.js`): a complete 4 second flow of a three-step workflow in the style's own manner. It must pass `check` and look finished at full size.
 4. Write `flow/themes/<slug>/THEME.md`: the engine's exports with one line each, the native moves, what breaks the style, the fonts. Copy the style's `STYLE.md` beside it.
-5. Add the entry to `flow/themes/index.json` (`slug`, `name`, `ground`, `fits`, `avoid`, `engine`, `from`). `npm test` checks every theme's starter.
+5. Add the entry to `flow/themes/index.json` (`slug`, `name`, `ground`, `fits`, `avoid`, `engine`, `from`, and `formats`: `["wide"]` unless the engine takes its size from `W` and `H` of `/core/flow.js` and has a `starter-frame/` that passes `check` in each format listed). `npm test` checks every theme's starter.
 
 Styles whose engine needs WebGL, three.js, generated images or Python are not ported: a flow has to render with one headless browser and nothing installed.

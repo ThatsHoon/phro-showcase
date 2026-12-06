@@ -27,7 +27,7 @@ function frame(shot, img, { eager = false, floats = false } = {}) {
     return `
       <figure class="frame compose n${img.parts.length}" data-theme-shot="${esc(shot.theme ?? "light")}" style="aspect-ratio:${img.width}/${img.height}" role="img" aria-label="${esc(shot.claim)}">
         <div class="parts">${img.parts.map((p) => `
-          <div class="part"><img src="shots/${esc(p.name)}" alt="${esc(p.label ?? "")}" width="${p.width}" height="${p.height}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">${p.label ? `<span class="part-label">${esc(p.label)}</span>` : ""}</div>`).join("")}
+          <div class="part"><div class="part-in" style="--r:${p.width / p.height}"><img src="shots/${esc(p.name)}" alt="${esc(p.label ?? "")}" width="${p.width}" height="${p.height}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">${p.label ? `<span class="part-label">${esc(p.label)}</span>` : ""}</div></div>`).join("")}
         </div>
       </figure>`;
   }
@@ -182,8 +182,9 @@ h2 { font-size: clamp(28px, 3.6vw, 46px); letter-spacing: -.035em; line-height: 
 .compose.n1 .parts { grid-template-columns: minmax(0, 1fr); }
 .compose.n3 .part:first-child { grid-row: span 2; }
 .compose.n4 .part:first-child { grid-row: span 3; }
-.part { position: relative; min-width: 0; min-height: 0; display: flex; align-items: flex-start; justify-content: flex-start; }
-.part img { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; border-radius: 10px; border: 1px solid var(--line); box-shadow: 0 18px 40px -18px hsl(var(--shadow-hue) / .7); }
+.part { container-type: size; min-width: 0; min-height: 0; display: flex; align-items: center; justify-content: center; }
+.part-in { position: relative; width: min(100cqw, calc(100cqh * var(--r))); aspect-ratio: var(--r); }
+.part img { display: block; width: 100%; height: 100%; border-radius: 10px; border: 1px solid var(--line); box-shadow: 0 18px 40px -18px hsl(var(--shadow-hue) / .7); }
 .part-label { position: absolute; left: -6px; top: -10px; font-size: 12px; font-weight: 700; line-height: 1; padding: 6px 9px; border-radius: 99px; background: var(--accent); color: var(--on-accent, #fff); }
 .screen { position: relative; line-height: 0; }
 .screen img { width: 100%; height: auto; display: block; }
@@ -237,7 +238,8 @@ footer { margin-top: clamp(64px, 10vh, 110px); border-top: 1px solid var(--panel
   .chrome { height: 28px; }
   .frame.compose { aspect-ratio: auto !important; }
   .parts, .compose.n1 .parts { height: auto; grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; gap: 18px; }
-  .part img { max-height: none; width: 100%; }
+  .part { container-type: normal; }
+  .part-in { width: 100%; }
   .note-label { font-size: 11px; padding: 5px 7px; }
   .hero-stage .frame { border-width: 4px; }
   footer { flex-direction: column; }
