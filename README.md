@@ -67,11 +67,11 @@ node scripts/frames.mjs grab <video> <seconds> <out.png>
 node scripts/frames.mjs collect <run>
 ```
 
-`collect`는 check를 통과한 frame만 `site/frames/`에 모으고 `frames.json`을 쓴다. 지금은 `dark-keynote` theme만 다섯 형식을 지원하고, `whiteboard`와 `iso-infographic`은 `wide`만 지원한다.
+`collect`는 check를 통과한 frame만 `site/frames/`에 모으고 `frames.json`을 쓴다. 지금은 `dark-keynote` theme만 다섯 형식을 지원하고, `whiteboard`, `iso-infographic`, `swiss-motion`은 `wide`만 지원한다.
 
 ## 방향 확인: 만들기 전에 받는 승인
 
-장면을 글로 잡은 뒤, 캡처하거나 그리기 전에 `direction.md`를 써서 사용자에게 보여 주고 승인을 받는다(`references/confirm.md`). 어떤 흐름을 중심으로 잡았는지(key flow), 장면을 어떤 순서와 이유로 엮는지, 무엇을 만들고 무엇을 뺐는지, 확신이 없는 선택이 들어간다.
+장면을 글로 잡은 뒤, 캡처하거나 그리기 전에 `direction.md`를 써서 사용자에게 보여 주고 승인을 받는다(`references/confirm.md`). 어떤 흐름을 중심으로 잡았는지(key flow), 장면을 어떤 순서와 이유로 엮는지, 무엇을 만들고 무엇을 뺐는지, 확신이 없는 선택이 들어간다. flow를 그리는 run은 `Theme`에 사용자가 고른 theme와 보여 준 후보를 적는다. theme는 항상 후보의 starter frame을 보여 주고 사용자가 고른다.
 
 ```
 node scripts/direction.mjs init <run>
@@ -141,6 +141,7 @@ node scripts/flow.mjs render <dir>
 | `dark-keynote` | dark | 개발 도구나 제품 UI. 패널, 터미널, 파일, accent 하나 |
 | `whiteboard` | light | 단계별로 설명하는 과정. 손으로 그린 상자와 화살표 |
 | `iso-infographic` | light | station을 따라 무언가 이동하며 바뀌는 pipeline |
+| `swiss-motion` | light | 규칙, 단계, 검사를 하나씩 적용하는 과정. 12단 grid, 평면 막대, 큰 숫자와 작은 주석, signal 색 하나 |
 
 `check`는 길이(3~5초), 같은 `t`에 같은 frame, 0.75초 넘게 멈춘 구간, 첫 frame과 마지막 frame의 차이, 글이 frame 안에 있고 읽을 시간만큼 떠 있는지를 봅니다. `render`는 check를 통과한 뒤 고치지 않은 flow만 받아 `out/`에 `poster.png`, `flow.mp4`(30 fps, 끝에서 1.2초 멈춤), `flow.gif`(960 px, 15 fps, ffmpeg가 있을 때만), `texts.json`을 씁니다. 절차는 `skills/flow/SKILL.md`, theme 추가 방법은 `skills/flow/references/themes.md`에 있습니다.
 

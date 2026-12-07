@@ -15,6 +15,7 @@ After the appeal table is agreed and the scenes are drafted as text (a service's
 - `Key flow`: the one path through the product the content is built around. Where the user starts, what they do, what they hold at the end, with the real value you saw. Then one line on why this flow and not the runner-up, naming the runner-up.
 - `Direction`: the scenes in order, one line each with why it sits there. Who the viewer is and what should have changed in their mind by the last scene.
 - `What will be made`: the page, the frames and their formats, a key visual and which condition of `keyvisual.md` calls for it, a clip. For each, the scene or piece it is built from.
+- `Theme`: for a run that draws flows, the theme the user chose and the candidates whose starter frames they were shown (`skills/flow/references/themes.md`). `None` when nothing is drawn. A run with flows and no `Theme` fails G16.
 - `Left out`: what the product does that this content will not show, and why.
 - `Not sure`: the one or two choices you would make differently on the user's word. This is what they should look at first.
 

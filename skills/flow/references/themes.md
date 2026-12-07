@@ -13,7 +13,16 @@
 4. Still tied: the first in `flow/themes/index.json`.
 5. All flows of one page use one theme. Choose once, from the page's core workflow.
 
-Say the choice and the reason in one line. When the user names a theme, use it.
+## Showing the candidates
+
+The user chooses the theme; you recommend. Every time, before any flow is started:
+
+1. Take the two or three themes that survive steps 1 to 3 above. When only one survives, add the runner-up so there is a choice.
+2. Render each one's starter frame (`node S/flow.mjs still T/<slug>/starter`) and show the images, the recommended theme first, each with one line: what it fits here and what it costs (ground, formats it lacks).
+3. Wait for the user's choice. A theme the user named beforehand is used as it is; show its starter frame and go on.
+4. In a run with a `direction.md`, write the chosen theme and the candidates shown under `Theme` before the direction is confirmed. `direction.mjs` (G16) fails a run that has flows and no `Theme`.
+
+Nobody can be asked (an unattended run): take the recommendation, say so in the report, and write under `Theme` that no one chose it.
 
 ## Adding a theme
 

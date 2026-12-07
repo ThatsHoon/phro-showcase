@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
@@ -26,6 +26,23 @@ test("a direction is confirmed only as written text with the user's words, and o
   assert.match(directionProblems(run)[0], /changed after the user confirmed it/);
   writeFileSync(join(run, "direction.md"), TEXT.replace("## Direction\n\nThe result first, then how little it takes.", "## Direction\n"));
   assert.match(directionProblems(run)[0], /"Direction" is empty/);
+});
+
+test("a run that draws flows needs the theme the user chose in its direction", () => {
+  const run = fresh();
+  writeFileSync(join(run, "direction.md"), TEXT);
+  confirmDirection(run, "ok, go");
+  assert.deepEqual(directionProblems(run), []);
+  mkdirSync(join(run, "flows", "need"), { recursive: true });
+  writeFileSync(join(run, "flows", "need", "flow.js"), "");
+  assert.match(directionProblems(run)[0], /"Theme" is empty/);
+  writeFileSync(join(run, "direction.md"), `${TEXT}\n## Theme\n\nswiss-motion, chosen by the user. Shown: swiss-motion, dark-keynote.\n`);
+  assert.match(directionProblems(run)[0], /changed after the user confirmed it/);
+  confirmDirection(run, "Swiss로 진행");
+  assert.deepEqual(directionProblems(run), []);
+  const untouched = fresh();
+  initDirection(untouched);
+  assert.match(directionProblems(untouched).join("\n"), /"Theme" still holds the template's note/);
 });
 
 test("G16 stops the build of a run whose direction nobody confirmed", () => {

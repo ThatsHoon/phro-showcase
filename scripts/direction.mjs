@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
@@ -9,7 +9,7 @@ import { pathToFileURL } from "node:url";
 // Editing direction.md afterwards (a new key flow, a key visual added) asks for their word again.
 // `references/confirm.md` says what to write and how to ask.
 
-export const SECTIONS = ["Key flow", "Direction", "What will be made", "Left out", "Not sure"];
+export const SECTIONS = ["Key flow", "Direction", "What will be made", "Theme", "Left out", "Not sure"];
 const REQUIRED = SECTIONS.slice(0, 3);
 
 const TEMPLATE = `# Direction
@@ -25,6 +25,10 @@ const TEMPLATE = `# Direction
 ## What will be made
 
 (The page, the frames with their formats, a key visual and which condition calls for it, a clip. Name the piece or the scene each one is built from.)
+
+## Theme
+
+(For drawn flows: the theme the user chose, and the candidates whose starter frames they were shown, the recommended one first. "None" when the run draws no flow.)
 
 ## Left out
 
@@ -47,6 +51,8 @@ export function sectionsOf(text) {
   return Object.fromEntries(Object.entries(out).map(([k, v]) => [k, v.trim()]));
 }
 
+const hasFlows = (run) => existsSync(join(run, "flows")) && readdirSync(join(run, "flows")).some((d) => existsSync(join(run, "flows", d, "flow.js")));
+
 // What still stands between this run and making anything. Empty when the user confirmed the text as it is now.
 export function directionProblems(run) {
   if (!existsSync(join(run, "direction.md"))) return ["no direction.md: write the key flow and the direction (direction.mjs init), show it to the user and record their word (direction.mjs confirm)"];
@@ -56,6 +62,10 @@ export function directionProblems(run) {
     if (!body) problems.push(`direction.md: "${name}" is empty`);
     else if (/^\(.*\)$/s.test(body)) problems.push(`direction.md: "${name}" still holds the template's note`);
   }
+  // A run that draws flows names the theme the user picked from the candidates they were shown.
+  const theme = sections.Theme;
+  if (theme !== undefined && /^\(.*\)$/s.test(theme)) problems.push(`direction.md: "Theme" still holds the template's note`);
+  else if (!theme && hasFlows(run)) problems.push('direction.md: "Theme" is empty: show the candidate themes\' starter frames, write the one the user chose and the ones shown, and confirm again');
   if (problems.length) return problems;
   if (!existsSync(join(run, "direction.json"))) return ["the direction is not confirmed: show direction.md to the user, then direction.mjs confirm <run> \"<their words>\""];
   let record;

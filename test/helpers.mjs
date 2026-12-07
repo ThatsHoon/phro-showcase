@@ -119,7 +119,7 @@ export function addFlow(dir, id, { checked = true, video = true } = {}) {
 
 // A run whose direction the user confirmed, as every run that makes something needs.
 export function confirmed(dir) {
-  writeFileSync(join(dir, "direction.md"), "# Direction\n\n## Key flow\n\nAdd a task, move it, see it done.\n\n## Direction\n\nThe board first, then how little it takes.\n\n## What will be made\n\nThe page.\n");
+  writeFileSync(join(dir, "direction.md"), "# Direction\n\n## Key flow\n\nAdd a task, move it, see it done.\n\n## Direction\n\nThe board first, then how little it takes.\n\n## What will be made\n\nThe page.\n\n## Theme\n\ndark-keynote, chosen by the user. Shown: dark-keynote, whiteboard.\n");
   confirmDirection(dir, "좋아, 진행해");
   return dir;
 }
