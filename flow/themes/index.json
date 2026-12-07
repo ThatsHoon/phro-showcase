@@ -45,5 +45,19 @@
     "formats": [
       "wide"
     ]
+  },
+  {
+    "slug": "swiss-motion",
+    "name": "Swiss Motion Graphics",
+    "ground": "light",
+    "fits": "a tool or a method shown as a programme: rules, steps or checks applied one by one on a grid; flat bars, giant numerals beside small notes, one signal colour for the thing that matters",
+    "avoid": "real UI screens, photographs, anything soft or glowing, a dark page",
+    "engine": [
+      "themes/swiss-motion/engine.js"
+    ],
+    "from": "lemo-opuscar styles/swiss-motion",
+    "formats": [
+      "wide"
+    ]
   }
 ]
