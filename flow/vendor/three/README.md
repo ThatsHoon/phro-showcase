@@ -1,0 +1,1 @@
+three 0.170.0 (MIT), from the npm registry. build/three.module.js and only the examples/jsm add-ons the themes import, with the files those add-ons import in turn. A theme that needs another add-on copies it, and what it imports, from the same release into jsm/ at the same path.

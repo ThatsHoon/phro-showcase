@@ -1,0 +1,7 @@
+/* The demo's font subsets are not available. These faces give its family names to fonts installed on this machine,
+   so kit.js keeps its font strings. Noto CJK KR carries Korean, kana and Latin. */
+@font-face { font-family: 'SansSC'; font-weight: 900; src: local('Noto Sans CJK KR Black'), local('NotoSansCJKkr-Black'); }
+@font-face { font-family: 'SerifSC'; font-weight: 900; src: local('Noto Serif CJK KR Black'), local('NotoSerifCJKkr-Black'); }
+@font-face { font-family: 'Dela'; src: local('Noto Sans CJK KR Black'), local('NotoSansCJKkr-Black'); }
+@font-face { font-family: 'Barlow'; font-weight: 800; src: local('Liberation Sans Narrow Bold'), local('LiberationSansNarrow-Bold'); }
+@font-face { font-family: 'Barlow'; font-weight: 600; src: local('Liberation Sans Narrow'), local('LiberationSansNarrow'); }

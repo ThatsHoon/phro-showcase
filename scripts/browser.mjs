@@ -57,7 +57,7 @@ class Cdp {
       setTimeout(() => {
         const i = this.waiters.indexOf(waiter);
         if (i >= 0) { this.waiters.splice(i, 1); fail(new Error(`${method} not seen in ${timeoutMs}ms`)); }
-      }, timeoutMs);
+      }, timeoutMs).unref();   // a seen event must not keep the process alive until the timeout
     });
   }
 }

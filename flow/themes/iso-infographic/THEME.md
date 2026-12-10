@@ -44,7 +44,21 @@ World axes: x runs down-right, y down-left, z up. Things with a larger `x + y + 
 | `cloud(g,x,y,r)` | Flat two-tone cloud in screen space. |
 | `clamp lerp seg ss eo eio back hash TAU C30 S30 rgb css mix hex normal` | Maths and colour helpers. |
 
-## Native moves
+## Moves
+
+Names for the brief's `move` (the style's own, `STYLE.md` §8; its camera table is §6).
+
+| Move | The picture | It says |
+|---|---|---|
+| `cutaway` | A cut line, the near skin slides away, hatched rims remain. | What is inside. |
+| `isotype count` | Identical icons pop in, one per beat, into a shape that is the number. | A quantity made countable. |
+| `focus and context` | Everything greys except one subject. | This one among all. |
+| `inset` | A leader grows into a circular close-up. | A detail without leaving the whole. |
+| `scale reveal` | The camera pulls back until the last frame is the finished infographic. | The system at once. |
+| `tracked subject` | One piece in the reserved hue rides a route with a ring around it. | A real route; at most two flows on a page. |
+| `strata` | The board's edge shows layers being added or removed. | Depth, history, a stack. |
+
+## How the moves are done
 
 - A dashed route drawn slightly ahead of the piece that follows it; the piece turns with the route.
 - A tracked piece in the one reserved hue with a ring around it; it changes form inside a station (sheet in, bound report out).

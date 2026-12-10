@@ -278,6 +278,18 @@ test("text drawn inside a flow is part of the copy, so editing it makes the revi
   assert.notEqual(copyOf(dir).hash, before.hash);
 });
 
+test("G10 fails a page where three flows use the same move", () => {
+  const spec = baseline();
+  const ids = spec.storyboard.shots.slice(1, 4).map((s) => s.id);
+  spec.storyboard.shots.slice(1, 4).forEach((s) => { s.flow = `flows/${s.id}`; });
+  const dir = writeRun(spec);
+  ids.forEach((id, i) => { const base = addFlow(dir, id); writeFileSync(join(base, "flow.md"), `- concept: x\n- move: ${i < 2 ? "route" : "snap grid"}\n`); utimesSync(join(base, "flow.md"), 1000, 1000); });
+  const g10 = () => checkRun(dir).find((r) => r.gate === "G10").problems.join(" ");
+  assert.doesNotMatch(g10(), /use the move/);
+  writeFileSync(join(dir, "flows", ids[2], "flow.md"), "- concept: x\n- move: Route\n"); utimesSync(join(dir, "flows", ids[2], "flow.md"), 1000, 1000);
+  assert.match(g10(), /3 flows use the move "route"/);
+});
+
 test("G10 passes a checked and rendered flow and fails one that is unchecked, edited since, unrendered or misnamed", () => {
   const g10 = (dir) => checkRun(dir).find((r) => r.gate === "G10");
   const make = (play, opts) => {

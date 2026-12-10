@@ -3,7 +3,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, statSync, writeFileSy
 import { tmpdir } from "node:os";
 import { join, resolve, sep } from "node:path";
 import { test } from "node:test";
-import { LIMITS, ROOT, checkFlow, findFfmpeg, flowHash, initFlow, readNeed, renderFlow, themes } from "../scripts/flow.mjs";
+import { LIMITS, ROOT, checkFlow, findFfmpeg, flowHash, initFlow, readBrief, readNeed, renderFlow, themes } from "../scripts/flow.mjs";
 import { resolveRequest } from "../scripts/flow-serve.mjs";
 
 const PAGE = `<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0"><canvas id="c" width="1920" height="1080"></canvas><script type="module" src="flow.js"></script></body></html>`;
@@ -65,6 +65,15 @@ test("check passes a moving 3 second flow and records the hash it checked", asyn
   assert.equal(saved.ok, true);
   assert.equal(saved.hash, flowHash(dir));
   assert.deepEqual(saved.texts.map((t) => t.text), ["완료"]);
+});
+
+test("check refuses a brief with no concept or move, and accepts one that names both", async () => {
+  const dir = makeFlow(MOVING);
+  writeFileSync(join(dir, "flow.md"), "# x\n- in: a file\n- move: route\n");
+  assert.match((await checkFlow(dir)).problems.join(" "), /flow\.md has no "concept"/);
+  writeFileSync(join(dir, "flow.md"), "# x\n- concept: tiles snap into a grid\n- move: Snap grid\n");
+  assert.deepEqual((await checkFlow(dir)).problems, []);
+  assert.equal(readBrief(dir).move, "snap grid");
 });
 
 test("check refuses a flow longer than 5 seconds", async () => {

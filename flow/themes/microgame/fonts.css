@@ -1,0 +1,11 @@
+/* The demo's font files are not available. These faces give its family names to fonts installed on this machine,
+   so the engine files keep their font strings. Noto Sans CJK KR also carries Korean for command words and cards. */
+@font-face { font-family: 'Titan'; src: local('Noto Sans CJK KR Black'), local('NotoSansCJKkr-Black'); }
+@font-face { font-family: 'Lilita'; src: local('Noto Sans CJK KR Bold'), local('NotoSansCJKkr-Bold'); }
+@font-face { font-family: 'Gochi'; src: local('Noto Sans CJK KR Medium'), local('NotoSansCJKkr-Medium'); }
+@font-face { font-family: 'Arch'; src: local('Noto Sans CJK KR'), local('NotoSansCJKkr-Regular'); }
+@font-face { font-family: 'VT'; src: local('DejaVu Sans Mono'), local('DejaVuSansMono'); size-adjust: 84%; }
+@font-face { font-family: 'Silk'; font-weight: 400; src: local('DejaVu Sans Mono'), local('DejaVuSansMono'); }
+@font-face { font-family: 'Silk'; font-weight: 700; src: local('DejaVu Sans Mono Bold'), local('DejaVuSansMono-Bold'); }
+@font-face { font-family: 'Inter'; font-weight: 100 599; src: local('Liberation Sans'), local('LiberationSans'); }
+@font-face { font-family: 'Inter'; font-weight: 600 900; src: local('Liberation Sans Bold'), local('LiberationSans-Bold'); }

@@ -4,6 +4,7 @@ import { pathToFileURL } from "node:url";
 import { evidenceOf, lookOf } from "./review.mjs";
 import { copyOf } from "./copy.mjs";
 import { directionProblems } from "./direction.mjs";
+import { readBrief } from "./flow.mjs";
 import {
   DISPLAY_WIDTH, MIN_SCALE, MAX_ANNOTATIONS, MAX_CAPTION_CHARS,
   MIN_WORKFLOW_SHOTS, PASSING_GRADES, STRONG_VISUALS, JOINERS, PLACEHOLDERS, MOBILE_WIDTH, MOBILE_SCALE, FLOW_WIDTH, MAX_PARTS, MIN_PART_WIDTH, MAX_ORIGIN_PARAGRAPHS } from "./spec.mjs";
@@ -220,6 +221,12 @@ function drawnFlows(dir, board) {
       if (!existsSync(join(out, name)) || statSync(join(out, name)).mtimeMs < checked) problems.push(`${shot.id}: ${name} is missing or older than the check; run flow.mjs render on ${shot.flow}`);
     }
   }
+  const moves = new Map();
+  for (const shot of (board.shots ?? []).filter((s) => s.flow)) {
+    const move = readBrief(join(dir, shot.flow))?.move;
+    if (move) moves.set(move, [...(moves.get(move) ?? []), shot.id]);
+  }
+  for (const [move, ids] of moves) if (ids.length > 2) problems.push(`${ids.join(", ")}: ${ids.length} flows use the move "${move}"; a page that repeats one move reads as one diagram, redraw all but two with another`);
   return problems;
 }
 

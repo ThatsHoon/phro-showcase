@@ -32,7 +32,21 @@ Fonts: `"Liberation Sans"` (a neo-grotesque with Helvetica's metrics) for Latin 
 | `cut(g, x, y, w, h, p, draw)` | Knife cut: a line crosses the box, then the box folds to its midline. |
 | `cam(g, [cx, cy, zoom, rot])` | 2D camera; `g.restore()` after. |
 
-## Native moves
+## Moves
+
+Names for the brief's `move` (the style's own, `STYLE.md` §8; its camera table is §6).
+
+| Move | The picture | It says |
+|---|---|---|
+| `grid as quantity` | Columns and rows stand for a count and fill module by module. | The amount is the layout. |
+| `snap on the beat` | Every arrival lands on a beat, a group rippling nearest first. | A list, a countdown. |
+| `programme` | Rules applied one by one to one artifact, then to many. | A method, not a result. |
+| `scale contrast` | A giant numeral or word beside tiny notes. | The one figure. |
+| `exception` | One element in the signal colour moves linearly and leaves the grid. | The outlier, the thing that matters. |
+| `knife cut` | A line crosses an element and it collapses to its midline. | Removed, refused. |
+| `re-flow` | Everything rearranges around a change, nearest first. | The system adapts. |
+
+## How the moves are done
 
 - The frame is a spread: a left page with the programme (the numeral, the rule, notes) and a right page with the artifact.
 - Every arrival is a `snap` landing on a beat (0.5 s at 120 BPM); a group ripples one sixteenth apart, nearest first.

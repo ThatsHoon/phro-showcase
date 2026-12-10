@@ -14,8 +14,11 @@ export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..", "flow
 export const W = 1920, H = 1080;
 export const MIN_DURATION = 3, MAX_DURATION = 5;
 export const HOLD = 1.2;
-export const LIMITS = { evaluateMs: 30000 };
-const GPU = ["--font-render-hinting=none", "--enable-gpu", "--ignore-gpu-blocklist"];
+// textsMs: the reading-time pass redraws every step of the flow inside one page call, so it gets a longer limit.
+export const LIMITS = { evaluateMs: 30000, textsMs: 180000 };
+// Flows render in software. With the GPU on, the same canvas frame came out with different pixels from one render to
+// the next (stacked shadows, clipped fills), which fails "draws the same frame twice". SwiftShader keeps WebGL available.
+const GPU = ["--font-render-hinting=none", "--disable-gpu", "--enable-unsafe-swiftshader"];
 
 const ask = (cdp, tab, fn, arg) => evaluate(cdp, tab, fn, arg, LIMITS.evaluateMs);
 
@@ -150,6 +153,20 @@ function problemsOfState(state, errors) {
   return problems;
 }
 
+/** A brief (`flow.md`) names the picture and its move before anything is drawn; a flow without a brief file is not held to it. */
+export function readBrief(dir) {
+  const file = join(dir, "flow.md");
+  if (!existsSync(file)) return null;
+  const field = (name) => (readFileSync(file, "utf8").match(new RegExp(`^- ${name}:[ \\t]*(.+)$`, "m"))?.[1] ?? "").trim();
+  return { concept: field("concept"), move: field("move").toLowerCase() };
+}
+
+function briefProblems(dir) {
+  const brief = readBrief(dir);
+  if (!brief) return [];
+  return ["concept", "move"].filter((k) => !brief[k]).map((k) => `flow.md has no "${k}": write the picture and its move before drawing (skills/flow/references/direction.md, "Concept")`);
+}
+
 export async function checkFlow(dir, { hold = HOLD } = {}) {
   const result = await withFlow(dir, async ({ cdp, tab, state, errors, frame }) => {
     const problems = problemsOfState(state, errors);
@@ -170,7 +187,7 @@ export async function checkFlow(dir, { hold = HOLD } = {}) {
     }
     if (still !== null) report(still, state.dur - 0.5);
     if (shots[0][1] === shots.at(-1)[1]) problems.push("the first and the last frame are the same; the flow has to end in a finished state that differs from its start");
-    const texts = await ask(cdp, tab, ({ step, w, h }) => {
+    const texts = await evaluate(cdp, tab, ({ step, w, h }) => {
       const seen = new Map();
       for (let t = 0; t <= window.DUR + 1e-9; t += step) {
         const visible = new Set();
@@ -184,7 +201,7 @@ export async function checkFlow(dir, { hold = HOLD } = {}) {
         for (const [key, s] of seen) if (!visible.has(key)) s.done = true;
       }
       return [...seen.values()].map((s) => ({ ...s, toEnd: !s.done }));
-    }, { step: 0.1, w: state.w, h: state.h });
+    }, { step: 0.1, w: state.w, h: state.h }, LIMITS.textsMs);
     if (texts.length === 0) problems.push("no text was registered with read(...), so reading time was not checked; a flow with no words still registers its labels");
     for (const s of texts) {
       const need = readNeed(s.text), stay = s.run + (s.toEnd ? hold : 0);
@@ -193,6 +210,7 @@ export async function checkFlow(dir, { hold = HOLD } = {}) {
     }
     return { problems, dur: state.dur, state, texts: texts.map((s) => ({ id: s.id, text: s.text, from: s.t0, stay: s.run + (s.toEnd ? hold : 0) })) };
   });
+  result.problems.push(...briefProblems(dir));
   const report = { ok: result.problems.length === 0, problems: result.problems, duration: result.dur, format: result.state.format, width: result.state.w, height: result.state.h, hash: flowHash(dir), texts: result.texts };
   mkdirSync(join(dir, "out"), { recursive: true });
   writeFileSync(join(dir, "out", "check.json"), JSON.stringify(report, null, 2));
@@ -283,7 +301,7 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
   const flag = (name) => { const i = process.argv.indexOf(`--${name}`); return i > 0 ? Number(process.argv[i + 1]) : undefined; };
   const dir = dirArg && resolve(dirArg);
   const fail = (err) => { console.error(err.message); process.exitCode = 1; };
-  if (mode === "themes") for (const t of themes()) console.log(`${t.slug}\t${t.ground}\t${(t.formats ?? ["wide"]).join(",")}\t${t.fits}`);
+  if (mode === "themes") for (const t of themes()) console.log(`${t.slug}\t${t.category ?? ""}\t${t.ground}\t${(t.formats ?? ["wide"]).join(",")}\t${t.fits}`);
   else if (mode === "formats") for (const [k, f] of Object.entries(FORMATS)) console.log(`${k}\t${f.ratio}\t${f.width}x${f.height}\t${f.slot}`);
   else if (mode === "init" && dir && extra) {
     const format = third && !third.startsWith("--") ? third : "wide";

@@ -35,7 +35,21 @@ Load it as `import * as B from '/themes/whiteboard/engine.js'`. World units are 
 | `drawEraser(g, eraser, t, c)` | The felt eraser riding an entry of `tl.erasers`. |
 | `ribbon`, `resample`, `chaikin` | Low-level stroke fill and path helpers. |
 
-## Native moves
+## Moves
+
+Names for the brief's `move` (the style's own, `STYLE.md` §8; its camera table is §6).
+
+| Move | The picture | It says |
+|---|---|---|
+| `stroke order` | A formula or a figure written part by part, in the order it is explained. | The reveal is the explanation. |
+| `pen leads` | The pen draws a line and the camera rides it to the next region. | One idea leads to the next. |
+| `magnet` | One magnet carries the subject: it slides, lifts, drops, sinks. | The one thing that moves through the system. |
+| `eraser rewind` | The eraser wipes a trail backwards; a ghost stays. | Undo; what if it had not happened. |
+| `two pens` | Two pens draw two quantities at once. | A comparison, live. |
+| `ghost` | A faint earlier drawing becomes the point. | What was replaced; the first draft. |
+| `full board` | The camera pulls back until every region is one picture. | The whole system. |
+
+## How the moves are done
 
 - Put the stage on the board before t=0: draw it with a pen you never render, at a negative time. Frame 0 then shows a lesson already begun.
 - Write labels and draw arrows live, each in a `{by}` window, in the order the workflow runs. The reveal is the explanation.

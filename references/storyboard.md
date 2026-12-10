@@ -21,10 +21,13 @@ Sections on sound, music, voices and film length do not apply.
 
 Written to `shots.md` in the run. One row per capture or flow:
 
-| # | id | appeal point | framing | move | seconds | why this frame |
-|---|----|--------------|---------|------|---------|----------------|
+| # | id | appeal point | concept | move | framing | seconds | why this frame |
+|---|----|--------------|---------|------|---------|---------|----------------|
 
 - Framing: wide (the whole surface), medium (one panel), close (one value or one control). Three wides in a row is a slideshow; change the framing between neighbours.
+- Concept: the picture in a few words, an event and not a diagram (`${CLAUDE_PLUGIN_ROOT}/skills/flow/references/direction.md`, "Concept"). Move: the theme's move that carries it.
+- No move appears more than twice on a page, and neighbours differ in move, layout and camera. Read the `move` column down: a column of one word is a page of one diagram.
+- Across the page the pace changes too: a busy flow next to a quiet one, one flow that is a single number or a single tile. A page of five or more flows uses at least three camera behaviours.
 - One signature shot: the frame a viewer remembers, built on the strongest core point.
 - At the key moment the subject fills at least a third of the frame height.
 - A capture of a live service has no camera of its own; its framing is the crop and its move is the page's own (the tilted hero, the scroll-linked step).
@@ -34,7 +37,7 @@ Written to `shots.md` in the run. One row per capture or flow:
 A drawn shot is a flow: one workflow in 3 to 5 seconds, made with the `phro-showcase:flow` skill.
 
 1. From the beat sheet take the workflows worth drawing: every core appeal point's workflow, then the need. A beat that is only a state (the finished report, a list of modes) is still a flow, shown with `play: "still"` when its motion adds nothing.
-2. Write one brief per flow to `flows/<shot id>/flow.md`, in the form the `phro-showcase:flow` skill asks for (`in`, `beats`, `end`, `notice`, `words`, `shown`). `words` come from the repository, each with its `path:line`. `end` is the payoff named in `appeal.json`.
+2. Write one brief per flow to `flows/<shot id>/flow.md`, in the form the `phro-showcase:flow` skill asks for (`concept`, `move`, `in`, `beats`, `end`, `notice`, `words`, `shown`). `words` come from the repository, each with its `path:line`. `end` is the payoff named in `appeal.json`.
 3. A workflow with more than three beats is two shots.
 4. One theme for the whole page. The same accent in every flow, the one in `style.json`.
 

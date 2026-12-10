@@ -103,7 +103,7 @@ node scripts/record.mjs cut <run> <shot id> <name> 29-32.5 32.5-42.5@3 ... [--po
 
 ## 문구 review
 
-페이지에 나가는 문구는 쓴 쪽이 스스로 고르지 않습니다. `scripts/copy.mjs`가 문구를 한 파일로 뽑고, 대화 맥락을 물려받지 않은 reviewer가 `references/copy-review.md`의 지침으로 AI가 쓴 티가 나는 줄을 짚습니다. 고친 뒤에는 새 reviewer가 다시 읽고, 지적이 없을 때까지(최대 3회) 되풀이합니다. 문구를 고치면 hash가 달라져 다시 review를 받아야 build됩니다.
+페이지에 나가는 문구는 쓴 쪽이 스스로 고르지 않습니다. `scripts/copy.mjs`가 문구를 한 파일로 뽑고, 대화 맥락을 물려받지 않은 reviewer가 `references/copy-review.md`의 지침으로 AI가 쓴 티가 나는 줄을 짚습니다. 고친 뒤에는 새 reviewer가 다시 읽고, 지적이 없을 때까지(최대 3회) 되풀이합니다. 문구를 고치면 hash가 달라져 다시 review를 받아야 build됩니다. 문구는 제품을 처음 보는 사람이 한 번 읽고 이해하도록 일상어로 짧게 씁니다. 실행 이름, 파일 이름, 통계 용어, 숫자 나열은 본문에 넣지 않고, 정확한 값은 이미지와 숫자 칸, `claim`에 둡니다.
 
 ## 어필 포인트
 
